@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What makes a ballot harder to mark? · RCV-IRV Library</title>
+<meta name="description" content="Compare equal ranks, skipped columns and the effort of marking instant runoff, Ranked Robin and STAR ballots.">
+<link rel="canonical" href="https://masiarek.github.io/rcv-irv-library/ballot-usability.html"><meta name="theme-color" content="#124e47">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="library.css">
+<script defer src="library.js"></script></head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame mast">
+<a class="brand" href="index.html"><img src="mark.svg" width="34" height="34" alt="">RCV-IRV Library</a>
+<nav aria-label="Main"><a href="index.html#guides">All guides</a><a href="fairvote.html">FairVote claims</a><a href="audits.html">Local counts</a><a href="glossary.html">Glossary</a></nav>
+</div></header>
+<main id="main"><div class="frame article">
+<aside><div class="rail"><a class="back" href="index.html#guides">← All guides</a>
+<nav aria-label="In this guide"><p class="eyebrow">In this guide</p><a href="#what-does-the-voter-have-to-keep-track-of">What does the voter have to keep track of?</a><a href="#can-i-skip-a-rank">Can I skip a rank?</a><a href="#how-much-extra-mental-effort-is-there">How much extra mental effort is there?</a><a href="#how-often-do-mistakes-cost-a-vote">How often do mistakes cost a vote?</a></nav>
+<a class="source" href="https://github.com/masiarek/rcv-irv-library/blob/main/guides/ballot-usability.md">Page source ↗</a></div></aside>
+<article>
+<div class="kicker"><span>Ballot limits and exhaustion</span> <span>4 min read</span></div>
+<h1>What makes a ballot harder to mark?</h1><p class="intro">Most respondents in <a href="vote-splitting.html">Alaska’s August 2022 survey</a> found ranking easy. A voter who knows exactly whom they like can still put a mark in the wrong column. The design determines which slips matter.</p>
+<p>On many U.S. <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a> ballots for instant runoff voting, you check <strong>both rows and columns</strong>. Each candidate gets at most one rank, and each rank goes to at most one candidate. On STAR Voting and Ranked Robin ballots, different candidates can share a column.</p>
+<h2 id="what-does-the-voter-have-to-keep-track-of">What does the voter have to keep track of?</h2>
+<p>Imagine that Ava and Ben are your joint favorites. You prefer both to Cam. You leave Dee blank.</p>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Ballot</th>
+<th scope="col">How you could mark it</th>
+<th scope="col">What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.elections.alaska.gov/RCV.php/">RCV-IRV with strict ranks</a></td>
+<td>Ava 1st, Ben 2nd, Cam 3rd</td>
+<td>You have to break the tie to list both. Check each row and each rank. Start at 1 and use consecutive ranks to avoid gaps.</td>
+</tr>
+<tr>
+<td><a href="https://www.equal.vote/ranked_robin/">Ranked Robin (RR)</a></td>
+<td>Ava and Ben both 1st, Cam 2nd</td>
+<td>Each candidate gets at most one rank. You still order the groups. Blank names come after all ranked names.</td>
+</tr>
+<tr>
+<td><a href="https://www.starvoting.org/voters_guide">STAR Voting</a></td>
+<td>Ava and Ben both 5 stars, Cam 3 stars</td>
+<td>Each candidate gets at most one score. You choose the strength of support on a 0–5 scale. A blank counts as zero.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Marking two candidates in the same column</strong> can be an overvote on the first ballot and a completely valid expression of equal support on the other two. Marking two columns for the <strong>same candidate</strong> is a different mistake on all three forms.</p>
+<h2 id="can-i-skip-a-rank">Can I skip a rank?</h2>
+<p><strong>Stopping and skipping are different.</strong> If you rank only Ava, you have stopped. Where partial rankings are allowed, that is a valid choice. If you put Ava first and Ben fourth with nothing in between, you have skipped two ranks.</p>
+<p>Assume Ava leaves while Ben is still in the race. <a href="https://www.elections.alaska.gov/RCV.php/">Alaska</a> moves past one blank rank but stops at two consecutive blanks. <a href="https://www.portland.gov/vote/ranked-choice-voting-rcv/learn-more-about-rcv">Portland, Oregon</a> moves Ben up across either gap. In both places, the vote for Ava counted first.</p>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">What you mark</th>
+<th scope="col">Alaska</th>
+<th scope="col">Portland mayoral election</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ava 1st, then stop</td>
+<td>No backup</td>
+<td>No backup</td>
+</tr>
+<tr>
+<td>Ava 1st, Ben 3rd</td>
+<td>Transfer to Ben</td>
+<td>Transfer to Ben</td>
+</tr>
+<tr>
+<td>Ava 1st, Ben 4th</td>
+<td>No transfer past two blanks</td>
+<td>Transfer to Ben</td>
+</tr>
+</tbody>
+</table></div>
+<p>In <a href="https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/rr_blank_means_last.html">Ranked Robin</a>, Ava first and Ben fourth still puts Ava above Ben. The distance between ranks carries no weight. In STAR, giving Ava 5 stars and Ben 2 is valid. You can leave 3 and 4 unused. The two scores contribute different amounts to the score totals.</p>
+<h2 id="how-much-extra-mental-effort-is-there">How much extra mental effort is there?</h2>
+<p><strong>Cognitive load</strong> means the mental effort a task takes. On a strict ranking grid, even an easy decision can mean keeping track of which positions you have already used. Try changing your mind on three otherwise identical ballots.</p>
+<p>Suppose you prefer <strong>Ava over Ben over Cam</strong>. Now you want to add Dee between Ava and Ben.</p>
+<ul>
+<li><strong>On either ranked form</strong>, if you used ranks 1, 2 and 3, Ben and Cam each need to move down a place to make room. Ranked Robin helps when you want a tie. It still takes work to insert a distinct rank.</li>
+<li><strong>On STAR</strong>, if you gave Ava 5 stars, Ben 3 and Cam 1, give Dee 4. The other marks can stay. If you gave Ava 5 and Ben 4, there is no score between them. You would need to reconsider at least one score.</li>
+</ul>
+<p>The grid matters too. <a href="https://journals.sagepub.com/doi/10.1177/21695067231192592">Stewart, Kortum and Byrne</a> found that changing the layout of a paper ranking task affected completion time and errors, even though participants gave the formats similar usability ratings.</p>
+<h2 id="how-often-do-mistakes-cost-a-vote">How often do mistakes cost a vote?</h2>
+<p><a href="https://link.springer.com/article/10.1007/s11109-025-10028-4">Pettigrew and Radley</a> found an average of <strong>4.8%</strong> of vote attempts with at least one unusual mark across 165 ranked races. About <strong>2.0%</strong> had a skipped rank. Skips are included in the 4.8%. Roughly nine in ten attempts with an unusual mark still counted in the final round.</p>
+<p>In six election events with ranked and non-ranked contests on the same ballots, the researchers reported average rejection rates of <strong>0.35%</strong> in the first ranked round and <strong>0.04%</strong> in non-ranked races. That comparison does not give us error rates for STAR or Ranked Robin. <a href="marks.html">See how rejections are counted</a>.</p>
+<p>A <a href="https://link.springer.com/article/10.1007/s11127-025-01361-7">Czech ballot experiment</a> found more errors with mandatory full ranking than with rating candidates. Allowing incomplete rankings when rechecking the ballots more than halved the invalid rate. <a href="https://www.cogitatiopress.com/politicsandgovernance/article/view/3938">A U.S. experiment</a> also found that more violations of instructions need not mean more entirely unusable votes.</p>
+<p>I found no direct three-way study establishing which of these exact ballots takes the most mental effort. The concrete advantage of Ranked Robin and STAR is that an honest tie is easy to record. The <a href="vote-splitting.html">vote-splitting problem</a> is separate. It can arise on perfectly completed ballots.</p>
+<div class="next"><span class="eyebrow">Read next</span><a href="post-its.html">How can 9 of 20 win? The Post-it election →</a></div>
+</article></div></main>
+<footer><div class="frame"><div><b>RCV-IRV Library</b><p>An independent guide to single-winner instant runoff.</p></div>
+<nav aria-label="More"><a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">Terminology</a><a href="https://github.com/masiarek/rcv-irv-library">GitHub</a><a href="https://github.com/masiarek/rcv-irv-library/issues">Suggest a correction</a></nav></div></footer>
+</body></html>

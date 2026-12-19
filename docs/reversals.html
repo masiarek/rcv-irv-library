@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Can more support make a winner lose? · RCV-IRV Library</title>
-<meta name="description" content="Test monotonicity in Alaska and San Francisco, then examine center squeeze in Burlington.">
+<title>Non-monotonicity · Can more support make a winner lose? · RCV-IRV Library</title>
+<meta name="description" content="Move X up on two ballots. See who wins, then check Alaska, San Francisco and Burlington.">
 <link rel="canonical" href="https://masiarek.github.io/rcv-irv-library/reversals.html"><meta name="theme-color" content="#124e47">
 <link rel="icon" href="mark.svg"><link rel="stylesheet" href="library.css">
 <script defer src="library.js"></script></head>
@@ -14,12 +14,96 @@
 </div></header>
 <main id="main"><div class="frame article">
 <aside><div class="rail"><a class="back" href="index.html#guides">← All guides</a>
-<nav aria-label="In this guide"><p class="eyebrow">In this guide</p><a href="#upward-reversal-in-alaska">Upward reversal in Alaska</a><a href="#downward-reversal-in-san-francisco">Downward reversal in San Francisco</a><a href="#burlington-and-the-compromise-candidate">Burlington and the compromise candidate</a><a href="#does-adding-a-backup-hurt-my-favorite">Does adding a backup hurt my favorite?</a></nav>
+<nav aria-label="In this guide"><p class="eyebrow">In this guide</p><a href="#try-it-with-17-voters">Try it with 17 voters</a><a href="#is-this-also-a-condorcet-failure">Is this also a Condorcet failure?</a><a href="#upward-reversal-in-alaska">Upward reversal in Alaska</a><a href="#downward-reversal-in-san-francisco">Downward reversal in San Francisco</a><a href="#burlington-and-the-compromise-candidate">Burlington and the compromise candidate</a><a href="#does-adding-a-backup-hurt-my-favorite">Does adding a backup hurt my favorite?</a><a href="#how-common-is-it">How common is it?</a><a href="#two-more-elections-to-check">Two more elections to check</a></nav>
 <a class="source" href="https://github.com/masiarek/rcv-irv-library/blob/main/guides/reversals.md">Page source ↗</a></div></aside>
 <article>
-<div class="kicker"><span>Elections and counterexamples</span> <span>2 min read</span></div>
-<h1>Can more support make a winner lose?</h1><p class="intro">Yes. Raising a candidate can change who gets eliminated first. The winner may then face a rival who can beat them. Lowering a loser can reverse the effect.</p>
+<div class="kicker"><span>Elections and counterexamples</span> <span>7 min read</span></div>
+<h1>Non-monotonicity · Can more support make a winner lose?</h1><p class="intro"><strong>X wins with six first choices. Two voters move X up to first place. Now X loses.</strong> No one joined or left, and nobody changed their mind about Y versus Z. The extra support changed which rival X had to face.</p>
 <p><strong>Monotonicity</strong> is the expectation that moving a winner higher on some ballots while preserving everyone else's relative order should never cost that candidate the election. These are hypothetical changes to published counts. They show what <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a> can do. They supply no evidence that voters tried to engineer the outcome.</p>
+<h2 id="try-it-with-17-voters">Try it with 17 voters</h2>
+<p>Read each row from favorite to last. Six voters start with Y. Two of them hear a convincing speech by X. Those two move X from last to first, keeping Y ahead of Z.</p>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Voters</th>
+<th scope="col">Before</th>
+<th scope="col">After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><strong>2</strong></td>
+<td>Y → Z → <strong>X</strong></td>
+<td><strong>X</strong> → Y → Z</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>Y → Z → X</td>
+<td>unchanged</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>X → Y → Z</td>
+<td>unchanged</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>Z → X → Y</td>
+<td>unchanged</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="lab" id="reversal" hidden>
+  <figcaption>Move X to the top of two ballots</figcaption>
+  <div role="group" class="lab-controls" aria-label="How many voters raise X?">
+    <button type="button" aria-pressed="true">Original</button>
+    <button type="button" aria-pressed="false">One voter</button>
+    <button type="button" aria-pressed="false">Both voters</button>
+  </div>
+  <div role="status" aria-atomic="true">
+    <div id="move-ballots"></div>
+    <div class="ballot-bar-title">First choices</div>
+    <div class="ballot-bar"><span class="green-vote"></span><span class="gold"></span><span class="sky"></span></div>
+    <p id="move-explain"></p>
+    <strong id="move-result"></strong>
+  </div>
+</figure>
+
+
+<p><strong>Before the speech.</strong> X and Y each have six first choices. Z has five and drops out. All five Z voters put X next. X wins <strong>11–6</strong> over Y.</p>
+<p><strong>After the speech.</strong> X has eight first choices, one short of a majority. Y falls to four. Z still has five. Now Y leaves. All four remaining Y voters put Z next, so Z wins <strong>9–8</strong> over X.</p>
+<p>This is an <strong>upward monotonicity failure</strong>. Read it backwards and you have a <strong>downward failure</strong>. A losing X becomes a winner when two people rank X lower. One changed ballot alone would leave Y and Z tied at five, so the two-ballot example avoids relying on any tie rule.</p>
+<p>The key is that X used to win with help from Z’s voters. When Z survives, those voters stick with Z. <a href="https://staff.science.uva.nl/u.endriss/pubs/files/EndrissLPT2011.pdf#page=10">Endriss’s Example 2, page 10</a>, has the same count with Y and Z relabeled. It describes a two-round runoff. With three candidates and unchanged preferences, that produces the same result here.</p>
+<p>Even <a href="https://plato.stanford.edu/archives/fall2019/entries/voting-methods/#FailMono">a one-place move</a> works. Start the two changing voters at Y → X → Z instead. The first choices and the decisive transfers in both elections stay the same.</p>
+<h2 id="is-this-also-a-condorcet-failure">Is this also a Condorcet failure?</h2>
+<p><strong>No.</strong> A Condorcet winner would defeat every rival one on one. Look at the pairs, counting every voter who ranks one name above the other.</p>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Direct contest</th>
+<th style="text-align: right;">Before</th>
+<th style="text-align: right;">After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>X beats Y</td>
+<td style="text-align: right;">11–6</td>
+<td style="text-align: right;">13–4</td>
+</tr>
+<tr>
+<td>Y beats Z</td>
+<td style="text-align: right;">12–5</td>
+<td style="text-align: right;">12–5</td>
+</tr>
+<tr>
+<td>Z beats X</td>
+<td style="text-align: right;">11–6</td>
+<td style="text-align: right;">9–8</td>
+</tr>
+</tbody>
+</table></div>
+<p>The preferences form a <a href="pairs.html">cycle</a> both times. No candidate beats both rivals, so there is no Condorcet winner to miss. X actually improves against <strong>both</strong> opponents and loses the election.</p>
 <h2 id="upward-reversal-in-alaska">Upward reversal in Alaska</h2>
 <p>In the <a href="alaska.html">August 2022 special election</a>, Peltola won. In a <a href="https://arxiv.org/pdf/2209.04764#page=3">researchers’ experiment, page 3</a>, change 6,000 Palin-only rankings to Peltola first, Palin second. Everyone else stays in place.</p>
 <div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
@@ -48,17 +132,53 @@
 </tr>
 </tbody>
 </table></div>
-<p>Now Palin goes out. Peltola gains 3,652 transfers and reaches 85,451. Begich takes 34,049 and reaches 87,859. <strong>Peltola loses after gaining support.</strong> The new opponent is the key.</p>
+<p>Now Palin goes out. Peltola gains 3,652 transfers and reaches 85,451. Begich takes 34,049 and reaches 87,859. <strong>Peltola loses after gaining support.</strong> The new opponent is the key. <a href="https://arxiv.org/pdf/2301.12075#page=3">Graham-Squire and McCune, pages 3–4</a>, also describe the 6,000-ballot change. In their version of Alaska’s rankings neither losing candidate could win by being moved down. For that direction, look at San Francisco.</p>
 <h2 id="downward-reversal-in-san-francisco">Downward reversal in San Francisco</h2>
 <p><a href="https://arxiv.org/pdf/2301.12075#page=4">Graham-Squire and McCune, Table 2</a> examine District 7 in 2020 after four candidates have left. In their three-candidate profile, Engardio has 14,119, Melgar 11,652 and Nguyen 10,855. Nguyen leaves. Melgar beats Engardio 18,561–16,370.</p>
 <p>Move Engardio <strong>down</strong> one place on 800 ballots that rank Engardio, Nguyen, Melgar. The new totals are Engardio 13,319, Nguyen 11,655 and Melgar 11,652. Just three votes separate the bottom two. Now Melgar leaves. Of those ballots, 4,050 transfer to Engardio, 5,708 to Nguyen and 1,894 stop. <strong>Engardio wins 17,369–17,363</strong> despite losing support.</p>
-<p>This is a recount of the paper's reduced profile. The <a href="https://www.sfelections.org/results/20201103/data/20201201/d7/20201201_d7_detail.pdf">city’s official results</a> describe the actual election.</p>
+<p>These calculations use the paper’s reduced profile. The <a href="https://www.sfelections.org/results/20201103/data/20201201/d7/20201201_d7_detail.pdf">city’s official results</a> describe the actual election. <a href="https://cjerdonek.github.io/rcv-results-reporter/rcv-snippets/2020-11-03/round-pages/20201201_d7_short-rounds-en.html">Read the totals round by round</a>.</p>
 <h2 id="burlington-and-the-compromise-candidate">Burlington and the compromise candidate</h2>
 <p>In the <a href="https://arxiv.org/pdf/2301.12075#page=9">2009 mayoral reconstruction, Table 4</a>, the last three are Wright with 3,297, Kiss with 2,982 and Montroll with 2,554. Montroll drops out. In this reduced dataset Kiss beats Wright 4,314–4,064.</p>
 <p>Compare the same preferences directly. Montroll beats Kiss 4,067–3,477 and Wright 4,597–3,668. The method eliminated the candidate who could win either contest. This demonstrates <strong>center squeeze</strong> without any hypothetical voter changing a mark. It is a different test from monotonicity.</p>
+<p>Now change the ballots. Move Kiss to first on 450 Wright-only ballots and 300 Wright → Kiss → Montroll ballots. Kiss rises to 3,732 votes. Wright falls to 2,547, seven behind Montroll. When Wright leaves, 195 of his votes reach Kiss, 1,513 reach Montroll and 839 stop. <strong>Montroll defeats Kiss 4,067–3,927.</strong> Here both problems appear in the same election.</p>
 <h2 id="does-adding-a-backup-hurt-my-favorite">Does adding a backup hurt my favorite?</h2>
 <p>Under ordinary instant runoff, simply adding valid lower choices beneath an unchanged first choice cannot hurt that favorite. The ballot stays with the favorite until that person is eliminated or the count ends. This property is called <strong>later-no-harm</strong>. Reordering names can change who gets eliminated. That is why later-no-harm can hold even while monotonicity fails.</p>
-<p><a href="https://arxiv.org/pdf/2301.12075#page=12">Table 7 of the U.S. study</a> reports upward and downward vulnerabilities in 1.6% and 1.1% respectively of its 182 contests. These are properties of the observed profiles under hypothetical changes. They do not estimate attempts at manipulation.</p>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Test</th>
+<th scope="col">Change one ballot</th>
+<th scope="col">What must stay fixed?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Monotonicity</td>
+<td>Y → X → Z becomes X → Y → Z</td>
+<td>Y still outranks Z.</td>
+</tr>
+<tr>
+<td>Later-no-harm</td>
+<td>X alone becomes X → Y → Z</td>
+<td>X stays on top. Only new choices appear below X.</td>
+</tr>
+<tr>
+<td>Participation</td>
+<td>A new voter submits X → Y → Z</td>
+<td>All previous ballots stay unchanged. <a href="paradoxes.html">See the no-show paradox</a>.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What about STAR Voting?</strong> If a winning finalist gets more stars and every other score stays fixed, that finalist stays in the top two. The strongest other finalist stays the same, and no ballot moves away from the winner in that runoff. This proves monotonicity for the ordinary single-winner rule with a fixed tie order. The same reasoning about total support is even simpler for Approval and Score voting.</p>
+<p><a href="https://www.starvoting.org/later_no_harm">STAR can fail later-no-harm</a>. Giving more stars to a backup can put that backup into the runoff against your favorite. That changes a different candidate’s score. These two tests protect different actions.</p>
+<h2 id="how-common-is-it">How common is it?</h2>
+<p><a href="https://sites.lsa.umich.edu/ornstein/wp-content/uploads/sites/157/2014/09/Ornstein-Norman-2014.pdf#page=6">Ornstein and Norman</a> placed simulated voters and candidates on a map. In their competitive three-way contests, even the last-place candidate had more than roughly a quarter of the first choices. The model produced upward failures in <strong>15% to 51%</strong> of competitive contests across the scenarios tested, excluding ties. The 15% figure is a model result. <a href="https://userpages.umbc.edu/~nmiller/MONFAILURE.R2.NRM.pdf">Miller’s analysis</a> also explains why closeness matters.</p>
+<p><a href="https://arxiv.org/pdf/2301.12075#page=12">Table 7 of the U.S. study</a> reports upward and downward vulnerabilities in 1.6% and 1.1% respectively of its 182 contests. These are properties of the observed profiles under hypothetical changes. The <a href="majoritarian-failure.html">182-election sample</a> excluded first-round majority wins but included different field sizes and margins. The authors could miss some reversals in more complicated races. Neither study measures how many people deliberately changed their votes or how often a winner was “wrong.”</p>
+<h2 id="two-more-elections-to-check">Two more elections to check</h2>
+<ul>
+<li><strong>21 voters.</strong> Eight rank A → B → C, seven C → B → A and six B → A → C. B leaves and A wins 14–7. Now two C voters move A to the top, keeping C ahead of B. First choices become A 10, B 6 and C 5. C leaves and B wins 11–10.</li>
+<li><strong>200 voters.</strong> Start with the <a href="https://www.youtube.com/watch?v=OI232JSDwDg&amp;t=1s">video’s table</a>. There are 74 A → B → C, 48 B → C → A, 24 B → A → C and 54 C → A → B. C leaves. A wins 128–72. For our variation, move A to first on 20 of the 24 B → A → C ballots. A now leads 94–54–52 over C and B. B leaves. Four move to A and 48 to C, so C wins 102–98.</li>
+</ul>
 <div class="next"><span class="eyebrow">Read next</span><a href="paradoxes.html">Can a candidate win by losing support? →</a></div>
 </article></div></main>
 <footer><div class="frame"><div><b>RCV-IRV Library</b><p>An independent guide to single-winner instant runoff.</p></div>

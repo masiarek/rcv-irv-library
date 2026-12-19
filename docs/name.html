@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Why “ranked choice voting” gets confusing · RCV-IRV Library</title>
-<meta name="description" content="Separate the ranked ballot from the way it is counted. Try equal ranks.">
+<title>RCV is an umbrella term. Which counting rule do you mean? · RCV-IRV Library</title>
+<meta name="description" content="See the family of ranked methods and how different rules count the same nine ballots.">
 <link rel="canonical" href="https://masiarek.github.io/rcv-irv-library/name.html"><meta name="theme-color" content="#124e47">
 <link rel="icon" href="mark.svg"><link rel="stylesheet" href="library.css">
 <script defer src="library.js"></script></head>
@@ -14,15 +14,48 @@
 </div></header>
 <main id="main"><div class="frame article">
 <aside><div class="rail"><a class="back" href="index.html#guides">← All guides</a>
-<nav aria-label="In this guide"><p class="eyebrow">In this guide</p><a href="#same-nine-ballots-three-winners">Same nine ballots, three winners</a><a href="#what-if-i-like-two-candidates-equally">What if I like two candidates equally?</a><a href="#names-you-may-encounter">Names you may encounter</a><a href="#other-ways-to-count-rankings">Other ways to count rankings</a></nav>
+<nav aria-label="In this guide"><p class="eyebrow">In this guide</p><a href="#which-methods-fit-under-the-rcv-umbrella">Which methods fit under the RCV umbrella?</a><a href="#same-nine-ballots-three-winners">Same nine ballots, three winners</a><a href="#what-if-i-like-two-candidates-equally">What if I like two candidates equally?</a><a href="#names-you-may-encounter">Names you may encounter</a><a href="#other-ways-to-count-rankings">Other ways to count rankings</a></nav>
 <a class="source" href="https://github.com/masiarek/rcv-irv-library/blob/main/guides/name.md">Page source ↗</a></div></aside>
 <article>
-<div class="kicker"><span>Start here</span> <span>4 min read</span></div>
-<h1>Why “ranked choice voting” gets confusing</h1><p class="intro">You can like ranked ballots and object to the way instant runoff counts them. Ask two questions. What can voters mark? How do those marks select the winner?</p>
-<p>My view is that <strong>equal ranks make a ranked ballot more useful</strong>. They let a voter say exactly where a preference ends. The biggest weakness in instant runoff is the elimination rule. It can remove the one candidate a majority would choose over every rival.</p>
-<p>This library uses <strong>RCV</strong> for the family of ranked choice methods. <strong><a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a></strong> means a single winner chosen by instant runoff voting. It is our shorthand. In a U.S. election guide, “RCV” alone often means this particular count. Always check the local definition.</p>
+<div class="kicker"><span>Start here</span> <span>5 min read</span></div>
+<h1>RCV is an umbrella term. Which counting rule do you mean?</h1><p class="intro"><strong>Ranked choice voting (RCV)</strong> is our name for the family of methods that let voters put candidates in order. <strong><a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a></strong> is one member of that family. It uses instant runoff voting to choose a single winner.</p>
+<p>In U.S. election guides, “RCV” often means instant runoff. <a href="https://arxiv.org/pdf/2301.12075#page=2">Graham-Squire and McCune explain this difference in terminology on page 2 of their study</a>. Elsewhere the same label can include multi-seat elections or any method that uses rankings. That makes a question like “Does RCV eliminate the compromise candidate?” hard to answer until we know <strong>how the rankings are counted</strong>.</p>
+<h2 id="which-methods-fit-under-the-rcv-umbrella">Which methods fit under the RCV umbrella?</h2>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">What the count does</th>
+<th scope="col">Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Eliminate one candidate at a time</td>
+<td><strong>Instant runoff (RCV-IRV)</strong> drops the candidate with the fewest current first choices. Coombs uses the most last choices.</td>
+</tr>
+<tr>
+<td>Compare every pair</td>
+<td><strong>Ranked Robin</strong>, <strong>Ranked Pairs</strong>, Schulze and Condorcet Minimax elect a candidate who beats every rival head-to-head whenever one exists.</td>
+</tr>
+<tr>
+<td>Give points for rank</td>
+<td><strong>Borda count</strong> awards more points for higher positions.</td>
+</tr>
+<tr>
+<td>Include more ranks until someone has a majority</td>
+<td><strong>Bucklin</strong> counts first choices, then first and second choices together, and continues as needed.</td>
+</tr>
+<tr>
+<td>Fill several seats by transferring votes</td>
+<td><strong>Single transferable vote (STV)</strong> uses a threshold for election and transfers surplus votes and votes for eliminated candidates.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>STAR Voting</strong> uses scores from zero to five stars. <strong>Approval Voting</strong> lets you mark each candidate you approve. Both let you support several candidates without submitting an ordered list. We describe them separately from ranked voting.</p>
+<p>You can like rankings and disagree with a particular count. I favor <strong>equal ranks</strong> because they let voters express a tie. I also favor comparing candidates head-to-head. The next example shows why those are two separate decisions.</p>
 <h2 id="same-nine-ballots-three-winners">Same nine ballots, three winners</h2>
 <p>Here is a complete election you can count on paper. Every voter ranks all three candidates. No ballot exhausts.</p>
+<p><a href="https://bettervoting.com/jxq634/results">Check the nine ballots on BetterVoting · BV2308 ↗</a>. The two ranked races use the orders below. The choose-one race uses only the first name on each ballot.</p>
 <div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
 <thead>
 <tr>
@@ -118,15 +151,10 @@
 </table></div>
 <p>The name was already in use in <a href="https://archive.fairvote.org/rcv/brochures/SF_Research_IRV_Success.pdf#page=1">San Francisco’s 2004 election</a>. A later change in an organization's marketing would not establish where the name originated. Celeste Landry’s <a href="https://lwvbc.clubexpress.com/content.aspx?page_id=5&amp;club_id=629866&amp;item_id=63120">What Is RCV Anyway?</a> documents how even advocates draw different boundaries.</p>
 <h2 id="other-ways-to-count-rankings">Other ways to count rankings</h2>
-<ul>
-<li><strong>Borda</strong> assigns points by position. With two, one and zero points on our nine ballots, Cam gets 11, Ava 8 and Ben 8.</li>
-<li><strong>Bucklin</strong> adds support at successively deeper ranks until a majority threshold is reached. Specify what happens if several candidates reach it together.</li>
-<li><strong>Coombs</strong> uses last-place opposition for elimination. <a href="https://pref-voting.readthedocs.io/en/stable/iterative_methods.html">Compare the elimination rules</a>.</li>
-<li><strong>Ranked Robin, Ranked Pairs, Schulze and Condorcet Minimax</strong> all elect a candidate who beats every rival when one exists. They can differ when preferences form a cycle. See <a href="alternatives.html">alternatives</a>.</li>
-</ul>
-<p><strong>Approval</strong> asks whom you approve. <strong>STAR Voting</strong> asks for scores in stars. Neither requires ranking names in order. A criticism of how instant runoff eliminates candidates needs its own evidence before applying it to another rule.</p>
+<p>Keep the nine rankings above. With <strong>Borda</strong>, award two points for first, one for second and zero for third. Cam gets 11 points, Ava 8 and Ben 8. With <strong>Bucklin</strong>, no one has five first choices. Counting the first two ranks on each ballot gives Cam 9, Ben 5 and Ava 4. Under the version choosing the largest total at that depth, Cam wins.</p>
+<p>The methods agree about Cam here for different reasons. They can disagree on other ballots. Compare <a href="https://pref-voting.readthedocs.io/en/stable/iterative_methods.html">elimination rules including Coombs</a>, <a href="pairs.html">how Ranked Pairs handles a cycle</a> and <a href="ballot-usability.html">how the ballot rules affect what voters can express</a>.</p>
 <p>For a deeper discussion of polarization and the limits of estimating a political center from voters’ rankings, see <a href="https://illinoislawreview.org/wp-content/uploads/2024/11/Atkinson-Foley-Ganz.pdf">Atkinson, Foley and Ganz</a>. Winning every head-to-head comparison alone does not tell us a candidate’s ideology.</p>
-<div class="next"><span class="eyebrow">Read next</span><a href="rules.html">What happens in each round? →</a></div>
+<div class="next"><span class="eyebrow">Read next</span><a href="vote-splitting.html">Ranking can be easy. Can the vote still split? →</a></div>
 </article></div></main>
 <footer><div class="frame"><div><b>RCV-IRV Library</b><p>An independent guide to single-winner instant runoff.</p></div>
 <nav aria-label="More"><a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">Terminology</a><a href="https://github.com/masiarek/rcv-irv-library">GitHub</a><a href="https://github.com/masiarek/rcv-irv-library/issues">Suggest a correction</a></nav></div></footer>

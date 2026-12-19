@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What 182 U.S. elections tell us about majority claims · RCV-IRV Library</title>
+<meta name="description" content="Read Graham-Squire and McCune’s study of 182 elections. Why did 95 winners finish at or below half?">
+<link rel="canonical" href="https://masiarek.github.io/rcv-irv-library/majoritarian-failure.html"><meta name="theme-color" content="#124e47">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="library.css">
+<script defer src="library.js"></script></head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame mast">
+<a class="brand" href="index.html"><img src="mark.svg" width="34" height="34" alt="">RCV-IRV Library</a>
+<nav aria-label="Main"><a href="index.html#guides">All guides</a><a href="fairvote.html">FairVote claims</a><a href="audits.html">Local counts</a><a href="glossary.html">Glossary</a></nav>
+</div></header>
+<main id="main"><div class="frame article">
+<aside><div class="rail"><a class="back" href="index.html#guides">← All guides</a>
+<nav aria-label="In this guide"><p class="eyebrow">In this guide</p><a href="#what-counts-as-a-majoritarian-failure">What counts as a majoritarian failure?</a><a href="#two-elections-calculated-both-ways">Two elections, calculated both ways</a><a href="#the-strongest-difference-involved-ranking-limits">The strongest difference involved ranking limits</a><a href="#what-else-did-the-researchers-find">What else did the researchers find?</a><a href="#a-useful-standard-for-reporting-results">A useful standard for reporting results</a></nav>
+<a class="source" href="https://github.com/masiarek/rcv-irv-library/blob/main/guides/majoritarian-failure.md">Page source ↗</a></div></aside>
+<article>
+<div class="kicker"><span>Ballot limits and exhaustion</span> <span>5 min read</span></div>
+<h1>What 182 U.S. elections tell us about majority claims</h1><p class="intro"><strong>In 95 of 182 contests, the winner finished with half or less of the original vote.</strong> Missing a candidate who could beat every rival head-to-head was much rarer. The researchers found two such cases. The two tests ask different questions.</p>
+<p>Adam Graham-Squire and David McCune examined single-winner <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a> elections in <a href="https://arxiv.org/pdf/2301.12075.pdf"><em>An Examination of Ranked Choice Voting in the United States, 2004–2022</em></a>. This guide follows the March 2023 version of the paper. Their <a href="https://arxiv.org/pdf/2301.12075#page=5">sample, pages 5–6</a>, covers mostly local offices. Every contest required counting beyond first choices. First-round majority wins were excluded.</p>
+<h2 id="what-counts-as-a-majoritarian-failure">What counts as a majoritarian failure?</h2>
+<p>The researchers carry the count down to two candidates. They divide the winning finalist’s votes by the number of votes in the <strong>first round</strong>. A share of <strong>50% or less</strong> is what they call a <em>majoritarian failure</em>. Tallying the same votes against the smaller final total can give a majority. <a href="majority.html">Try it with 1,000 votes</a>.</p>
+<p>That label describes a shortfall against a particular benchmark. It does not establish a counting error. When neither finalist appears on a ballot, we may have no evidence of a preference between them.</p>
+<h2 id="two-elections-calculated-both-ways">Two elections, calculated both ways</h2>
+<p>The table uses the <strong>authors’ stated totals</strong> on <a href="https://arxiv.org/pdf/2301.12075#page=3">pages 3–5</a>. The official counts differ slightly. Each source gives the same conclusion about the majority.</p>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Contest</th>
+<th style="text-align: right;">Winner’s final votes</th>
+<th style="text-align: right;">Share of final active votes</th>
+<th style="text-align: right;">Share of original votes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alaska, August 2022 U.S. House special election</td>
+<td style="text-align: right;">Peltola 91,277</td>
+<td style="text-align: right;">91,277 ÷ 177,321 = <strong>51.5%</strong></td>
+<td style="text-align: right;">91,277 ÷ 188,583 = <strong>48.4%</strong></td>
+</tr>
+<tr>
+<td>San Francisco, 2020 District 7 supervisor</td>
+<td style="text-align: right;">Melgar 18,561</td>
+<td style="text-align: right;">18,561 ÷ 34,931 = <strong>53.1%</strong></td>
+<td style="text-align: right;">18,561 ÷ 39,322 = <strong>47.2%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Alaska.</strong> The <a href="https://www.elections.alaska.gov/results/22SSPG/RcvDetailedReport.pdf#page=2">state report, page 2</a> gives Peltola <strong>91,266</strong> of <strong>177,292</strong> final active votes, with <strong>188,582</strong> initially active. <a href="alaska.html">Follow that count separately</a>. The paper acknowledges processing differences in <a href="https://arxiv.org/pdf/2301.12075#page=2">footnote 2</a>. Also, adding the nine groups printed in Table 1 gives 188,571, twelve fewer than the text’s 188,583. All three versions give 48.4% to one decimal place.</li>
+<li><strong>San Francisco.</strong> The <a href="https://media.api.sf.gov/documents/Results_Reporting_Memo_Jerdonek_vs4A7Dl.pdf#page=16">city’s certification table, reproduced on page 16</a> starts at <strong>39,332</strong> active votes, ten more than the paper’s 39,322. Either gives Melgar 47.2%. The <a href="https://cjerdonek.github.io/rcv-results-reporter/rcv-snippets/2020-11-03/round-pages/20201201_d7_short-rounds-en.html">round-by-round report</a> accounts for the full drop of 4,401 votes as 4,366 exhausted and 35 additional overvotes. <a href="reversals.html#downward-reversal-in-san-francisco">Table 2 starts after four eliminations</a>, when 36,626 votes remain active.</li>
+</ul>
+<h2 id="the-strongest-difference-involved-ranking-limits">The strongest difference involved ranking limits</h2>
+<p>With five candidates and only three ranks, a voter can use every rank correctly and still miss both finalists. With four candidates and three ranks, a voter who uses all three must include at least one finalist. That is why the paper groups races by whether the number of candidates exceeds the number of available ranks <strong>by at least two</strong>.</p>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Ballot design</th>
+<th style="text-align: right;">At or below half the original vote</th>
+<th style="text-align: right;">Rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>At least two names must be omitted</td>
+<td style="text-align: right;">57 of 72</td>
+<td style="text-align: right;"><strong>79.2%</strong></td>
+</tr>
+<tr>
+<td>At most one name must be omitted</td>
+<td style="text-align: right;">38 of 110</td>
+<td style="text-align: right;"><strong>34.5%</strong></td>
+</tr>
+<tr>
+<td>Both groups</td>
+<td style="text-align: right;">95 of 182</td>
+<td style="text-align: right;"><strong>52.2%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="https://arxiv.org/pdf/2301.12075#page=13">Pages 13–14</a> report average winner shares of <strong>43.9%</strong> and <strong>47.7%</strong> respectively <em>among those failures</em>. The lowest share was <strong>24.3%</strong> in San Francisco’s 2010 District 10 contest. The groups differ in field size and other ways. These data cannot tell us how many voters would have used more ranks if offered.</p>
+<p><strong>A small discrepancy in the paper.</strong> <a href="https://arxiv.org/pdf/2301.12075#page=11">Section 6</a> gives 95 cases, consistent with 57 + 38. <a href="https://arxiv.org/pdf/2301.12075#page=12">Table 7</a> prints 52.5%. Dividing the stated counts gives 52.2% to one decimal place.</p>
+<h2 id="what-else-did-the-researchers-find">What else did the researchers find?</h2>
+<p>Only <strong>eight contests</strong> showed any of the other six problems the authors tested. A single contest can appear in several rows. These percentages from Table 7 overlap.</p>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Test</th>
+<th scope="col">What could happen?</th>
+<th style="text-align: right;">Reported rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="clelland.html">Condorcet failure</a></td>
+<td>A candidate who beats every rival head-to-head loses.</td>
+<td style="text-align: right;">1.1% of 181 contests with such a candidate</td>
+</tr>
+<tr>
+<td><a href="vote-splitting.html">Spoiler</a></td>
+<td>Removing one or more losers changes the winner.</td>
+<td style="text-align: right;">1.6%</td>
+</tr>
+<tr>
+<td><a href="reversals.html#upward-reversal-in-alaska">Upward reversal</a></td>
+<td>Raising the winner makes that candidate lose.</td>
+<td style="text-align: right;">1.6%</td>
+</tr>
+<tr>
+<td><a href="reversals.html#downward-reversal-in-san-francisco">Downward reversal</a></td>
+<td>Lowering a loser makes that candidate win.</td>
+<td style="text-align: right;">1.1%</td>
+</tr>
+<tr>
+<td><a href="paradoxes.html">Truncation paradox</a></td>
+<td>Some voters can get a result they prefer by shortening or withholding their ballots.</td>
+<td style="text-align: right;">0.5%</td>
+</tr>
+<tr>
+<td>Compromise</td>
+<td>Some voters can get a preferred result by moving a compromise choice up.</td>
+<td style="text-align: right;">3.8%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last two tests concern changes to ballots. A printing limit that forces voters to omit names is a separate issue. The authors tested hypothetical changes to observed elections, with limits on which changes they could search. A possible strategy can be difficult to predict or coordinate in advance.</p>
+<h2 id="a-useful-standard-for-reporting-results">A useful standard for reporting results</h2>
+<p>Ask two questions. <strong>How many votes were still active? How many supported the winner?</strong> Publish both numbers alongside the initial count. Investigate missing transfers separately. <a href="exhaustion.html">A valid ballot can run out of choices</a>, and a voter can also deliberately leave a contest between two unwanted finalists undecided. Neither the winner’s percentage nor the exhaustion total alone tells us which happened.</p>
+<div class="next"><span class="eyebrow">Read next</span><a href="exhaustion.html">Where did my second choice go? →</a></div>
+</article></div></main>
+<footer><div class="frame"><div><b>RCV-IRV Library</b><p>An independent guide to single-winner instant runoff.</p></div>
+<nav aria-label="More"><a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">Terminology</a><a href="https://github.com/masiarek/rcv-irv-library">GitHub</a><a href="https://github.com/masiarek/rcv-irv-library/issues">Suggest a correction</a></nav></div></footer>
+</body></html>

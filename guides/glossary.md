@@ -22,7 +22,7 @@ When someone says a vote was “wasted,” ask what happened to it. Was there a 
 
 ## Deciding the winner
 
-- **Majority** means more than half of the stated total. **Plurality** means the largest vote total. The **majority criterion** protects a candidate who already has more than half the first choices. [Try three denominators](maine.md).
+- **Majority** means more than half of the stated total. **Plurality** means the largest vote total. The **majority criterion** protects a candidate who already has more than half the first choices. [Try three denominators](maine.md). A [majoritarian failure](majoritarian-failure.md) in the study’s sense means the winner’s final votes are at most half the original count. [Try the percentage calculator](majority.md).
 - A **pairwise comparison** asks which of two candidates voters prefer. A **Condorcet winner** beats every other candidate in such comparisons. **Center squeeze** can eliminate a compromise candidate with few first choices despite that support. [See Alaska](alaska.md).
 - A **cycle** occurs when A beats B, B beats C and C beats A. A winner then depends on the method’s rules. [Work through a cycle](pairs.md).
 - A **spoiler** in one common test is a losing candidate whose removal changes the winner while the other rankings stay fixed. [Definitions differ](fairvote.md).

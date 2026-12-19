@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ranking can be easy. Can the vote still split? · RCV-IRV Library</title>
+<meta name="description" content="Eleven voters rank everyone. A compromise candidate loses and a losing candidate changes the winner.">
+<link rel="canonical" href="https://masiarek.github.io/rcv-irv-library/vote-splitting.html"><meta name="theme-color" content="#124e47">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="library.css">
+<script defer src="library.js"></script></head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame mast">
+<a class="brand" href="index.html"><img src="mark.svg" width="34" height="34" alt="">RCV-IRV Library</a>
+<nav aria-label="Main"><a href="index.html#guides">All guides</a><a href="fairvote.html">FairVote claims</a><a href="audits.html">Local counts</a><a href="glossary.html">Glossary</a></nav>
+</div></header>
+<main id="main"><div class="frame article">
+<aside><div class="rail"><a class="back" href="index.html#guides">← All guides</a>
+<nav aria-label="In this guide"><p class="eyebrow">In this guide</p><a href="#eleven-voters-three-candidates">Eleven voters, three candidates</a><a href="#what-if-purple-had-stayed-out">What if Purple had stayed out?</a><a href="#how-do-ranked-robin-and-star-compare">How do Ranked Robin and STAR compare?</a><a href="#does-honest-voting-always-pay">Does honest voting always pay?</a><a href="#what-i-take-from-this">What I take from this</a></nav>
+<a class="source" href="https://github.com/masiarek/rcv-irv-library/blob/main/guides/vote-splitting.md">Page source ↗</a></div></aside>
+<article>
+<div class="kicker"><span>Start here</span> <span>4 min read</span></div>
+<h1>Ranking can be easy. Can the vote still split?</h1><p class="intro">Yes. You can find it easy to put three names in order, fill out every rank correctly and still see your compromise candidate eliminated before your vote can reach them.</p>
+<p><a href="https://fairvote.org/new-poll-shows-alaskans-understand-ranked-choice-voting/">FairVote makes a good point about ease of use</a>. In an <a href="https://mckinleyresearch.com/wp-content/uploads/2023/04/MRG-Alaska-Voter-Perceptions-Report-Mar2023.pdf#page=21">Alaska survey after the August 2022 election, page 21</a>, 57% of respondents said filling out the ballot was very simple and 28% said somewhat simple. That makes <strong>85%</strong>. The survey asked how easy it was to mark the ballot. The election results raise a different question.</p>
+<p><strong>Which preferences decide who stays in the race?</strong> In <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a>, or instant runoff voting, each ballot supports its highest remaining choice. A candidate can have enough support to beat every rival and still finish last in first choices.</p>
+<h2 id="eleven-voters-three-candidates">Eleven voters, three candidates</h2>
+<p>Picture Purple on one side, Yellow on the other and Green in the middle. Everyone ranks all three. All 11 ballots stay active to the end.</p>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Voters</th>
+<th scope="col">First</th>
+<th scope="col">Second</th>
+<th scope="col">Third</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">5</td>
+<td>Purple</td>
+<td>Green</td>
+<td>Yellow</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>Green</td>
+<td>Yellow</td>
+<td>Purple</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>Yellow</td>
+<td>Green</td>
+<td>Purple</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="lab eleven" aria-labelledby="eleven-caption">
+  <figcaption id="eleven-caption">The same 11 voters, counted three ways</figcaption>
+  <div class="ballot-bar-title">First choices</div>
+  <div class="ballot-bar"><span class="purple" style="flex:5">Purple <b>5</b></span><span class="green-vote" style="flex:2">Green <b>2</b></span><span class="gold" style="flex:4">Yellow <b>4</b></span></div>
+  <div class="ballot-bar-title">Instant runoff · Green’s two votes move to Yellow</div>
+  <div class="ballot-bar"><span class="purple" style="flex:5">Purple 5</span><span class="gold" style="flex:6">Yellow 6</span></div>
+  <div class="ballot-bar-title">Green vs Yellow · Compare the two directly</div>
+  <div class="ballot-bar"><span class="green-vote" style="flex:7">Green 7</span><span class="gold" style="flex:4">Yellow 4</span></div>
+</figure>
+
+
+<p><strong>Choose-one plurality elects Purple.</strong> With one vote each for their favorites, five choose Purple, four Yellow and two Green. Without Green, those two Green voters would choose Yellow. Yellow would beat Purple 6–5. Adding Green splits those six first choices.</p>
+<p><strong>RCV-IRV elects Yellow.</strong> Green has the fewest first choices. Both Green ballots transfer to Yellow. That repairs the split which let Purple win under plurality.</p>
+<p><strong>A different split remains.</strong> Seven voters prefer Green to Yellow. Five of them put Purple first and two put Green first. Purple stays until the final, so those five votes never transfer to Green. Once Green is out, there is no way back.</p>
+<h2 id="what-if-purple-had-stayed-out">What if Purple had stayed out?</h2>
+<p>Cross Purple off each row. Keep everyone’s order of Green and Yellow unchanged. Green now wins <strong>7–4</strong>. With Purple running, Yellow wins <strong>6–5</strong>. Purple lost but changed who won. That is a <strong>spoiler effect</strong> under the test of removing a losing candidate.</p>
+<p><a href="https://fairvote.org/defining-the-spoiler-effect/">FairVote uses a narrower definition</a> focused on a majority bloc. If all seven voters put both Green and Purple above Yellow, their support could consolidate on the survivor. Here the two Green voters prefer Yellow to Purple. Calling all seven a unified bloc would miss that fact.</p>
+<p>This is also <strong><a href="center-squeeze.html">center squeeze</a></strong>. Green is the second choice of all nine voters who start elsewhere. That support arrives too late to keep Green in contention.</p>
+<h2 id="how-do-ranked-robin-and-star-compare">How do Ranked Robin and STAR compare?</h2>
+<p><strong><a href="https://www.equal.vote/ranked_robin/">Ranked Robin</a> elects Green</strong> on these rankings. Green beats Yellow 7–4 and Purple 6–5. A candidate who beats every opponent directly is called the <strong>Condorcet winner</strong>. These comparisons use the rankings the voters already supplied.</p>
+<p><strong><a href="alternatives.html">STAR Voting</a> elects Green with these scores.</strong> We need separate information about how many stars the voters give each candidate. Here is one possible set consistent with every ranking above.</p>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Voters</th>
+<th style="text-align: right;">Purple</th>
+<th style="text-align: right;">Green</th>
+<th style="text-align: right;">Yellow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5 stars</td>
+<td style="text-align: right;">3 stars</td>
+<td style="text-align: right;">0 stars</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0 stars</td>
+<td style="text-align: right;">5 stars</td>
+<td style="text-align: right;">4 stars</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0 stars</td>
+<td style="text-align: right;">2 stars</td>
+<td style="text-align: right;">5 stars</td>
+</tr>
+<tr>
+<td style="text-align: right;">Total</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">28</td>
+</tr>
+</tbody>
+</table></div>
+<p>Green and Yellow have the most stars. The automatic runoff counts a vote for whichever finalist each voter scored higher. Green wins <strong>7–4</strong>.</p>
+<p>That result depends on the scores. Suppose the five Purple voters give Green one star apiece instead of three. Everyone's ranking is unchanged. Green falls from 33 to 23 stars. Yellow and Purple advance, and Yellow wins 6–5. Ranked Robin still elects Green.</p>
+<h2 id="does-honest-voting-always-pay">Does honest voting always pay?</h2>
+<p>No single example can establish that guarantee. In this example, the original Purple voters like Green better than Yellow. If two of them swap their top two ranks, Purple falls to three first choices while Green and Yellow have four each. Purple goes out and Green wins 7–4. Those two voters get a result they prefer by putting their second choice first.</p>
+<p>The STAR example also permits a strategic change. Suppose three Yellow voters who prefer Green to Purple give Yellow 5, Purple 2 and Green 0. Purple now has 31 stars, Yellow 28 and Green 27. Yellow beats Purple 6–5. Those voters get their favorite by reversing their lower preferences. These exercises establish a possibility, without telling us how often voters could anticipate it.</p>
+<h2 id="what-i-take-from-this">What I take from this</h2>
+<p>I would keep the ranked ballot and let voters express ties. I favor comparing every pair because I want a candidate who beats each rival to win whenever one exists. <a href="pairs.html">Cycles</a> still need a rule. The <a href="ballot-usability.html">ballot design</a> deserves its own usability test.</p>
+<p>For an actual election, see <a href="alaska.html">Alaska’s special election</a> and <a href="clelland.html">what Clelland could infer about STAR and Approval</a>.</p>
+<div class="next"><span class="eyebrow">Read next</span><a href="fairvote.html">Which FairVote claims hold up? →</a></div>
+</article></div></main>
+<footer><div class="frame"><div><b>RCV-IRV Library</b><p>An independent guide to single-winner instant runoff.</p></div>
+<nav aria-label="More"><a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">Terminology</a><a href="https://github.com/masiarek/rcv-irv-library">GitHub</a><a href="https://github.com/masiarek/rcv-irv-library/issues">Suggest a correction</a></nav></div></footer>
+</body></html>

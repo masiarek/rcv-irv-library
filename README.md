@@ -4,17 +4,20 @@
 
 A critical guide to single-winner [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html), or instant runoff voting. We use RCV for ranked choice voting more broadly. A ranked ballot can be counted in many ways.
 
-**Try nine ballots with three counting rules.** When every voter ranks everyone, the instant runoff can still eliminate a candidate who would beat each rival. The [opening example](https://masiarek.github.io/rcv-irv-library/) lets you compare the winners.
+**Try nine ballots with three counting rules.** When every voter ranks everyone, the instant runoff can still eliminate a candidate who would beat each rival. The [opening example](https://masiarek.github.io/rcv-irv-library/) lets you compare the winners. [See the nine synthetic ballots on BetterVoting](https://bettervoting.com/jxq634/results).
 
 ## Start here
 
+- [RCV as an umbrella term](guides/name.md) · [Vote splitting](guides/vote-splitting.md) · [Interactive center squeeze](https://masiarek.github.io/rcv-irv-library/center-squeeze.html)
+- [Seven common claims](guides/misconceptions.md) · [Utah’s majority claim](guides/utah.md) · [Ballot usability](guides/ballot-usability.md)
 - [Which FairVote claims hold up?](https://masiarek.github.io/rcv-irv-library/fairvote.html) Check what “next choice,” “majority” and “spoiler” mean.
-- [Why the names get confusing](guides/name.md) · [Counting each round](guides/rules.md) · [Glossary](guides/glossary.md)
+- [Counting each round](guides/rules.md) · [Glossary](guides/glossary.md)
 - [Four paths through the count](https://masiarek.github.io/rcv-irv-library/exhaustion.html) · [Ranking limits](https://masiarek.github.io/rcv-irv-library/truncation.html) · [Decision chart](guides/intent.md)
 - [Reading reports](guides/reports.md) · [Overvotes and spoiled ballots](guides/marks.md)
-- [Alaska](guides/alaska.md) · [Maine](guides/maine.md) · [Monotonicity](guides/reversals.md) · [Three small elections](guides/paradoxes.md)
+- [Alaska](guides/alaska.md) · [Clelland’s paper](guides/clelland.md) · [Maine](guides/maine.md) · [Monotonicity](guides/reversals.md) · [Three small elections](guides/paradoxes.md)
 - [Equal ranks, Ranked Robin and STAR Voting](guides/alternatives.md) · [Local counting and audits](guides/audits.md) · [Ranked Pairs](guides/pairs.md)
-- [Video fact-check](guides/claims.md)
+- [Majority of which votes?](guides/majority.md) · [An examination of 182 elections](guides/majoritarian-failure.md)
+- [Equal Vote’s Post-it video and interactive count](guides/post-its.md) · [Instant runoff vs choose-one video](guides/claims.md)
 
 ## How to read the evidence
 

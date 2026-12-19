@@ -4,6 +4,12 @@ Losing your first choice doesn’t guarantee a vote for your second. A winner ca
 
 These are checks of specific statements about single-winner [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html). FairVote's short explanations and its detailed research sometimes say different things. The verdicts below apply to the claims as identified.
 
+## Is ranking easy?
+
+[FairVote has a point](https://fairvote.org/new-poll-shows-alaskans-understand-ranked-choice-voting/). In [Alaska’s August 2022 survey, page 21](https://mckinleyresearch.com/wp-content/uploads/2023/04/MRG-Alaska-Voter-Perceptions-Report-Mar2023.pdf#page=21), **85%** said marking the ballot was very or somewhat simple. A voter can rank everyone correctly and still see [a split in first choices eliminate the compromise candidate](vote-splitting.md).
+
+For other organizations’ wording, see [Utah Ranked Choice Voting](utah.md) and [Better Ballot North Carolina](misconceptions.md#does-everyone-get-to-vote-again).
+
 ## Does my next choice get my vote?
 
 **False as an unconditional promise.** In the opening answer about how counting works, [FairVote’s FAQ](https://fairvote.org/ranked-choice-voting-faq/) says that when your first choice has no chance, “your vote counts for your next choice.” That leaves out two conditions. The count must continue, and a usable choice must remain.
@@ -39,7 +45,7 @@ FairVote calls the first category *voluntary abstention* and the second *ranking
 
 ## Does the winner have a majority?
 
-**The denominator matters.** [The FAQ’s majority section](https://fairvote.org/ranked-choice-voting-faq/) acknowledges that a winner can finish below half the original votes. In [Maine’s 2018 Second District](maine.md), Jared Golden had **50.62% of final active votes** and **49.18% of initial active votes**. Calling the first number a majority is accurate. Substituting the second denominator would make it false.
+**[The denominator matters](majority.md).** [The FAQ’s majority section](https://fairvote.org/ranked-choice-voting-faq/) acknowledges that a winner can finish below half the original votes. In [Maine’s 2018 Second District](maine.md), Jared Golden had **50.62% of final active votes** and **49.18% of initial active votes**. Calling the first number a majority is accurate. Substituting the second denominator would make it false.
 
 The same section refers to the winner's “strongest opponent.” If that means the other finalist, the comparison holds in an untied two-person final. If it means the rival most likely to beat the winner head-to-head, the claim fails. In [Alaska’s 2022 special election](alaska.md), Peltola beat Palin in the final. Begich, eliminated earlier, beat Peltola **87,859 to 79,451** in a reconstruction of their direct matchup.
 

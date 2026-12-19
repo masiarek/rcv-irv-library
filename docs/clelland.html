@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Alaska’s rankings tell us about STAR and Approval · RCV-IRV Library</title>
+<meta name="description" content="Explore 81,456 second choices in Clelland’s Alaska study. Check the assumptions behind her predictions.">
+<link rel="canonical" href="https://masiarek.github.io/rcv-irv-library/clelland.html"><meta name="theme-color" content="#124e47">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="library.css">
+<script defer src="library.js"></script></head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame mast">
+<a class="brand" href="index.html"><img src="mark.svg" width="34" height="34" alt="">RCV-IRV Library</a>
+<nav aria-label="Main"><a href="index.html#guides">All guides</a><a href="fairvote.html">FairVote claims</a><a href="audits.html">Local counts</a><a href="glossary.html">Glossary</a></nav>
+</div></header>
+<main id="main"><div class="frame article">
+<aside><div class="rail"><a class="back" href="index.html#guides">← All guides</a>
+<nav aria-label="In this guide"><p class="eyebrow">In this guide</p><a href="#one-election-four-ways-to-count">One election, four ways to count</a><a href="#the-81456-preferences-that-never-transferred">The 81,456 preferences that never transferred</a><a href="#why-the-star-model-favors-begich">Why the STAR model favors Begich</a><a href="#checking-the-approval-threshold">Checking the Approval threshold</a><a href="#november-was-different">November was different</a></nav>
+<a class="source" href="https://github.com/masiarek/rcv-irv-library/blob/main/guides/clelland.md">Page source ↗</a></div></aside>
+<article>
+<div class="kicker"><span>Elections and counterexamples</span> <span>5 min read</span></div>
+<h1>What Alaska’s rankings tell us about STAR and Approval</h1><p class="intro">Nick Begich came last in first choices and would have beaten either rival in a direct contest. That follows from the published reconstruction of Alaska’s August 2022 special U.S. House election. What voters would have scored or approved requires assumptions.</p>
+<p>Jeanne N. Clelland examines the difference in <a href="https://arxiv.org/html/2303.00108v2"><em>Ranked Choice Voting and Condorcet Failure in the Alaska 2022 Special Election</em></a> (<a href="https://arxiv.org/pdf/2303.00108v2">13-page PDF</a>). This guide uses version 2, dated April 11, 2024.</p>
+<h2 id="one-election-four-ways-to-count">One election, four ways to count</h2>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Method</th>
+<th scope="col">Winner</th>
+<th scope="col">How we know</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a>, or instant runoff</td>
+<td>Mary Peltola</td>
+<td><a href="https://www.elections.alaska.gov/results/22SSPG/RcvDetailedReport.pdf#page=2">Official result</a>. She beat Sarah Palin 91,266–86,026 after Begich left.</td>
+</tr>
+<tr>
+<td>Ranked Robin</td>
+<td>Nick Begich</td>
+<td>Applying the head-to-head rule to Clelland’s Table 4 gives Begich two wins. This is our calculation.</td>
+</tr>
+<tr>
+<td>STAR Voting</td>
+<td>Begich favored in Clelland’s model</td>
+<td>His strong second-place support usually puts him in the automatic runoff under her assumptions. His actual scores are unknown.</td>
+</tr>
+<tr>
+<td>Approval Voting</td>
+<td>Peltola favored in Clelland’s assessment</td>
+<td>She starts ahead if everyone approves only their first choice. The outcome depends on who approves a second candidate.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-81456-preferences-that-never-transferred">The 81,456 preferences that never transferred</h2>
+<p><a href="https://arxiv.org/html/2303.00108v2#S3.T4">Table 4</a> groups the rankings. Of the voters who put Palin first, 34,049 put Begich next. Of those who put Peltola first, 47,407 put Begich next. Together that makes <strong>81,456 second choices</strong>. Those ballots counted for their favorites through the final. Begich was already out.</p>
+<p>Compare each pair directly, treating a listed candidate as preferred to an omitted one. A ballot with neither candidate ranked takes no side.</p>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Comparison</th>
+<th scope="col">How Begich gets his total</th>
+<th style="text-align: right;">Opponent</th>
+<th style="text-align: right;">Begich’s share among those expressing a preference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Begich vs Peltola</td>
+<td>53,810 + 34,049 = 87,859</td>
+<td style="text-align: right;">79,451</td>
+<td style="text-align: right;">52.51%</td>
+</tr>
+<tr>
+<td>Begich vs Palin</td>
+<td>53,810 + 47,407 = 101,217</td>
+<td style="text-align: right;">63,618</td>
+<td style="text-align: right;">61.41%</td>
+</tr>
+</tbody>
+</table></div>
+<p>This makes Begich the <strong>Condorcet winner</strong>, the candidate who beats each rival head-to-head. The table uses reconstructed comparisons. Only Peltola and Palin met in the official final. See <a href="alaska.html">the official count and the reconstruction</a>.</p>
+<p>The <strong>11,290</strong> Begich-first votes that did not transfer are a separate issue. The official report splits them into 11,243 exhausted and 47 overvotes. They account for the difference between Peltola’s 51.48% of final active votes and 48.40% of initial active votes.</p>
+<h2 id="why-the-star-model-favors-begich">Why the STAR model favors Begich</h2>
+<p>In <a href="https://arxiv.org/html/2303.00108v2#S5">Section 5</a>, Clelland assumes five stars for a favorite, zero for a last or omitted candidate and one to four for a second choice. The two highest score totals advance. A ballot then supports whichever finalist it scored higher. With those assumptions, every recorded comparison is preserved.</p>
+<p>Begich starts with 53,810 × 5 = <strong>269,050 stars</strong>. Palin can reach at most <strong>421,657</strong>. If Begich’s 81,456 second-place voters give him an average of at least 1.88 stars, he beats even that ceiling. He must then make the runoff, where he beats either rival.</p>
+<p>That is a <strong>sufficient condition</strong>. He can win with less. If every second choice gets one star, Begich still outpoints Palin 350,506 to 326,563. But if Begich gets one star when second while both rivals get four when second, he misses the runoff and Peltola wins. <a href="alternatives.html#would-star-have-changed-alaska">Compare the full scores</a>.</p>
+<p>Clelland considers a large difference in scoring habits unlikely. That is a judgment about voter behavior. The rankings cannot supply a numerical probability.</p>
+<h2 id="checking-the-approval-threshold">Checking the Approval threshold</h2>
+<p>In <a href="https://arxiv.org/html/2303.00108v2#S4">Section 4</a>, each person approves their favorite. The 56,309 people who ranked only one name stop there. The remaining 132,273 may approve a second candidate. All three candidates can win under different patterns of approval.</p>
+<p>For the paper’s simpler model, let <em>p</em> be the same fraction of each group with a second choice who approve it. The model gives Begich <strong>53,810 + 81,456 × p</strong> approvals and Peltola <strong>75,799 + 19,119 × p</strong>. Palin starts behind Peltola and cannot catch her at any common rate from zero through 100%.</p>
+<p>Begich must close a gap of 21,989. He has 62,337 more second choices. The break-even rate is <strong>21,989 ÷ 62,337 ≈ 35.27%</strong> of voters who listed a second choice. Just above that rate, Begich leads.</p>
+<p><strong>Our arithmetic check.</strong> The paper reports approximately 1.36 approvals per ballot. At a 36% rate, that is the mean for voters who listed a second choice. Across all 188,582 ballots, including those with just one name, the mean is <strong>1 + 0.36 × 132,273 ÷ 188,582 ≈ 1.25</strong>. At the exact break-even rate it is about 1.247. This distinction matters when comparing the threshold with overall averages from other cities. It leaves the head-to-head counts unchanged.</p>
+<h2 id="november-was-different">November was different</h2>
+<p><a href="https://arxiv.org/html/2303.00108v2#S6">Section 6</a> examines the November general election. Comparing the same three main candidates, Peltola now beats Palin <strong>54.96%</strong> to <strong>45.04%</strong> and Begich <strong>55.41%</strong> to <strong>44.59%</strong> among voters with a preference. The official winner was also the head-to-head winner.</p>
+<p>The author emphasizes the rarity of this failure in <a href="https://arxiv.org/html/2303.00108v2#S7">the sample discussed in Section 7</a>. Of <a href="majoritarian-failure.html">182 U.S. elections studied</a>, 181 had a head-to-head winner and two missed that winner. The August result disproves a guarantee. It does not tell us what will happen in every competitive race.</p>
+<p>For a small election you can count by hand, see <a href="vote-splitting.html">the eleven-voter example</a> and <a href="center-squeeze.html">the center squeeze diagram</a>.</p>
+<div class="next"><span class="eyebrow">Read next</span><a href="maine.html">Maine’s “one third” of which ballots? →</a></div>
+</article></div></main>
+<footer><div class="frame"><div><b>RCV-IRV Library</b><p>An independent guide to single-winner instant runoff.</p></div>
+<nav aria-label="More"><a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">Terminology</a><a href="https://github.com/masiarek/rcv-irv-library">GitHub</a><a href="https://github.com/masiarek/rcv-irv-library/issues">Suggest a correction</a></nav></div></footer>
+</body></html>

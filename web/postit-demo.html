@@ -1,0 +1,21 @@
+<figure id="postits" class="lab" hidden>
+  <figcaption>Follow all 20 ballots</figcaption>
+  <div class="lab-controls" role="group" aria-label="Choose a stage of the count">
+    <button type="button" aria-pressed="true">First choices</button>
+    <button type="button" aria-pressed="false">Pink out</button>
+    <button type="button" aria-pressed="false">Blue out</button>
+    <button type="button" aria-pressed="false">What if Green left?</button>
+  </div>
+  <div class="stacks" aria-hidden="true">
+    <div class="stack"><b>Purple</b><span class="purple"></span><strong></strong></div>
+    <div class="stack"><b>Blue</b><span class="sky"></span><strong></strong></div>
+    <div class="stack"><b>Green</b><span class="green-vote"></span><strong></strong></div>
+    <div class="stack"><b>Pink</b><span class="pink-vote"></span><strong></strong></div>
+    <div class="stack"><b>Inactive</b><span class="inactive"></span><strong></strong></div>
+  </div>
+  <div role="status" aria-atomic="true">
+    <span class="sr-only" id="stack-totals"></span>
+    <strong id="stack-result"></strong>
+    <p id="stack-explain"></p>
+  </div>
+</figure>

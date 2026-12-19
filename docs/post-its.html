@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How can 9 of 20 win? The Post-it election · RCV-IRV Library</title>
+<meta name="description" content="Watch Equal Vote’s Post-it video, follow 20 ballots and try the alternate final between Blue and Purple.">
+<link rel="canonical" href="https://masiarek.github.io/rcv-irv-library/post-its.html"><meta name="theme-color" content="#124e47">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="library.css">
+<script defer src="library.js"></script></head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame mast">
+<a class="brand" href="index.html"><img src="mark.svg" width="34" height="34" alt="">RCV-IRV Library</a>
+<nav aria-label="Main"><a href="index.html#guides">All guides</a><a href="fairvote.html">FairVote claims</a><a href="audits.html">Local counts</a><a href="glossary.html">Glossary</a></nav>
+</div></header>
+<main id="main"><div class="frame article">
+<aside><div class="rail"><a class="back" href="index.html#guides">← All guides</a>
+<nav aria-label="In this guide"><p class="eyebrow">In this guide</p><a href="#count-the-stacks">Count the stacks</a><a href="#why-didnt-my-second-choice-count">Why didn’t my second choice count?</a><a href="#what-happens-if-blue-faces-purple">What happens if Blue faces Purple?</a><a href="#what-the-demonstration-proves">What the demonstration proves</a><a href="#compare-a-variation-on-bettervoting">Compare a variation on BetterVoting</a></nav>
+<a class="source" href="https://github.com/masiarek/rcv-irv-library/blob/main/guides/post-its.md">Page source ↗</a></div></aside>
+<article>
+<div class="kicker"><span>Ballot limits and exhaustion</span> <span>4 min read</span></div>
+<h1>How can 9 of 20 win? The Post-it election</h1><p class="intro"><strong>Purple wins with nine votes.</strong> All 20 ballots counted at the start. Where did the other eleven go? Eight still support Green. Three have run out of choices. That distinction explains both the result and a surprise about Blue.</p>
+<p><a href="https://youtu.be/Vte4nly_Neg">Watch <em>How does RCV work? – With Post-its!</em> on YouTube ↗</a> · Equal Vote Coalition · 5 minutes</p>
+<p>The team is picking a color. Each voter stacks up to three Post-its, favorite on top. The video calls the method RCV. The rule it demonstrates is <strong><a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a></strong>, or instant runoff. Only the top color still in the race counts on each stack. <a href="name.html">Other rules can use the same rankings differently</a>.</p>
+<h2 id="count-the-stacks">Count the stacks</h2>
+<figure id="postits" class="lab" hidden>
+  <figcaption>Follow all 20 ballots</figcaption>
+  <div class="lab-controls" role="group" aria-label="Choose a stage of the count">
+    <button type="button" aria-pressed="true">First choices</button>
+    <button type="button" aria-pressed="false">Pink out</button>
+    <button type="button" aria-pressed="false">Blue out</button>
+    <button type="button" aria-pressed="false">What if Green left?</button>
+  </div>
+  <div class="stacks" aria-hidden="true">
+    <div class="stack"><b>Purple</b><span class="purple"></span><strong></strong></div>
+    <div class="stack"><b>Blue</b><span class="sky"></span><strong></strong></div>
+    <div class="stack"><b>Green</b><span class="green-vote"></span><strong></strong></div>
+    <div class="stack"><b>Pink</b><span class="pink-vote"></span><strong></strong></div>
+    <div class="stack"><b>Inactive</b><span class="inactive"></span><strong></strong></div>
+  </div>
+  <div role="status" aria-atomic="true">
+    <span class="sr-only" id="stack-totals"></span>
+    <strong id="stack-result"></strong>
+    <p id="stack-explain"></p>
+  </div>
+</figure>
+
+
+<ol>
+<li><strong><a href="https://youtu.be/Vte4nly_Neg?t=71">First choices · 1:11</a></strong>. Purple has 7, Blue 5, Green 5 and Pink 3. Eleven votes would be a majority of 20. No one has eleven. Pink is last.</li>
+<li><strong><a href="https://youtu.be/Vte4nly_Neg?t=83">Take off Pink · 1:23</a></strong>. One stack reveals Green, another reveals Purple and one has nothing underneath. That last ballot is <strong>exhausted</strong>. Purple now has 8, Green 6 and Blue 5. Ten would win among the 19 active ballots.</li>
+<li><strong><a href="https://youtu.be/Vte4nly_Neg?t=97">Take off Blue · 1:37</a></strong>. Two votes move to Green and one moves to Purple. The other two voters listed Blue then Pink. Pink is already out. Those two ballots also exhaust.</li>
+<li><strong><a href="https://youtu.be/Vte4nly_Neg?t=112">Count the final · 1:52</a></strong>. Purple beats Green <strong>9–8</strong>. Each of the 20 ballots is accounted for. Nine is <strong>52.9% of 17 active ballots</strong> and <strong>45% of the original 20</strong>. A report that gives only the first percentage hides the change in the total. <a href="majority.html">Explore both majorities</a>.</li>
+</ol>
+<h2 id="why-didnt-my-second-choice-count">Why didn’t my second choice count?</h2>
+<p>At <a href="https://youtu.be/Vte4nly_Neg?t=135">2:15</a>, a Green voter asks about Blue. Compare two stacks.</p>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Your stack, favorite first</th>
+<th scope="col">What your vote did</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blue → Pink</td>
+<td>Counted for Blue. When Blue left, Pink was already out. Your ballot exhausted.</td>
+</tr>
+<tr>
+<td>Green → Blue → Pink</td>
+<td>Counted for Green through the final. Green lost, but your ballot stayed active. Blue never received it.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Losing in the final is different from being eliminated while counting continues.</strong> There is no later round in which Green’s supporters can transfer to Blue. The promise that a backup will count whenever a favorite loses overlooks this case.</p>
+<h2 id="what-happens-if-blue-faces-purple">What happens if Blue faces Purple?</h2>
+<p><a href="https://youtu.be/Vte4nly_Neg?t=197">At 3:17 the video rewinds</a> to the 8–6–5 count. It sets Green aside instead of Blue. Five of Green’s six votes go to Blue and one goes to Purple. Now <strong>Blue beats Purple 10–9</strong>. Only the Pink-only ballot lacks a choice. The two Blue → Pink ballots stay in play because Blue survives.</p>
+<p>This is a useful <strong>what-if</strong>. The counting rule requires eliminating Blue with five at that stage. Blue can defeat Purple directly even though Blue never reaches that contest. To call Blue the <a href="glossary.html">Condorcet winner</a>, we would also have to establish that Blue beats every other color. This one comparison cannot do that.</p>
+<h2 id="what-the-demonstration-proves">What the demonstration proves</h2>
+<p>At <a href="https://youtu.be/Vte4nly_Neg?t=226">3:46</a> the presenters argue that some voters have more power. You can see that some backups matter and others never get used. Each active stack still contributes exactly one vote per round. Whether that gives voters equal influence is a separate question, and the video gives no measure of influence.</p>
+<p>At <a href="https://youtu.be/Vte4nly_Neg?t=258">4:18</a> they recommend <a href="alternatives.html">STAR Voting</a>. Voters give each candidate zero to five stars. The two highest score totals advance, then each ballot supports whichever finalist it scored higher. The Post-its give an order. They cannot tell us whether a voter would give a second choice one star or four. We need actual scores or explicit assumptions to predict the finalists.</p>
+<h2 id="compare-a-variation-on-bettervoting">Compare a variation on BetterVoting</h2>
+<p><a href="https://bettervoting.com/p8dp28/results">Open the three counts on BetterVoting · BV2176 ↗</a>. This related example starts with <strong>7 Purple, 4 Blue, 6 Green and 3 Pink</strong>. The video starts with <strong>7, 5, 5 and 3</strong>. Both produce Purple’s 9–8 victory, but the transfers differ. The variation supplies full ballot groups and illustrative scores so you can also check <a href="https://masiarek.github.io/star-voting-library/method_comparisons/postit_rcv_example/bv2176_p8dp28_postit_rcv_example.html">Ranked Robin and STAR</a>.</p>
+<p>Try counting again with <a href="vote-splitting.html">all voters ranking every candidate</a>. Exhaustion disappears. The order in which candidates leave can still change the winner.</p>
+<div class="next"><span class="eyebrow">Read next</span><a href="majority.html">An artificial majority? Ask which votes count →</a></div>
+</article></div></main>
+<footer><div class="frame"><div><b>RCV-IRV Library</b><p>An independent guide to single-winner instant runoff.</p></div>
+<nav aria-label="More"><a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">Terminology</a><a href="https://github.com/masiarek/rcv-irv-library">GitHub</a><a href="https://github.com/masiarek/rcv-irv-library/issues">Suggest a correction</a></nav></div></footer>
+</body></html>
