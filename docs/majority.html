@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An artificial majority? Ask which votes count · RCV-IRV Library</title>
+<meta name="description" content="How can 55% be 46.2%? Test an artificial majority, the majority criterion and Oregon’s ballot title.">
+<link rel="canonical" href="https://masiarek.github.io/rcv-irv-library/majority.html"><meta name="theme-color" content="#124e47">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="library.css">
+<script defer src="library.js"></script></head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame mast">
+<a class="brand" href="index.html"><img src="mark.svg" width="34" height="34" alt="">RCV-IRV Library</a>
+<nav aria-label="Main"><a href="index.html#guides">All guides</a><a href="fairvote.html">FairVote claims</a><a href="audits.html">Local counts</a><a href="glossary.html">Glossary</a></nav>
+</div></header>
+<main id="main"><div class="frame article">
+<aside><div class="rail"><a class="back" href="index.html#guides">← All guides</a>
+<nav aria-label="In this guide"><p class="eyebrow">In this guide</p><a href="#one-winner-two-percentages">One winner, two percentages</a><a href="#where-did-those-voters-go">Where did those voters go?</a><a href="#does-instant-runoff-pass-the-majority-criterion">Does instant runoff pass the majority criterion?</a><a href="#how-often-does-the-gap-matter">How often does the gap matter?</a><a href="#what-oregons-court-required">What Oregon’s court required</a><a href="#a-clearer-way-to-explain-the-rule">A clearer way to explain the rule</a></nav>
+<a class="source" href="https://github.com/masiarek/rcv-irv-library/blob/main/guides/majority.md">Page source ↗</a></div></aside>
+<article>
+<div class="kicker"><span>Ballot limits and exhaustion</span> <span>5 min read</span></div>
+<h1>An artificial majority? Ask which votes count</h1><p class="intro"><strong>A candidate can win 55% of the final vote with just 46.2% of the votes that started the count.</strong> Both percentages can be correct. The illusion comes from hearing “a majority” and assuming everyone who voted in the contest is still in the total.</p>
+<p>In <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a>, or instant runoff voting, your vote goes to your highest-ranked candidate still in the race. If no valid choice remains, your ballot becomes <strong>exhausted</strong> for this contest. Its earlier votes still counted. It drops out of the total used to calculate the next majority.</p>
+<p><a href="post-its.html">Watch 20 Post-its become 17 active votes</a> or try the numbers below.</p>
+<h2 id="one-winner-two-percentages">One winner, two percentages</h2>
+<p>Suppose 1,000 ballots count in round one. By the final, 160 have no remaining choice. Ana beats Bo <strong>462–378</strong>. The same 462 votes give Ana two different shares.</p>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">What are we measuring?</th>
+<th scope="col">Calculation</th>
+<th style="text-align: right;">Ana’s share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Support among voters with a finalist left</td>
+<td>462 ÷ 840</td>
+<td style="text-align: right;"><strong>55%</strong></td>
+</tr>
+<tr>
+<td>Support among all who started the contest</td>
+<td>462 ÷ 1,000</td>
+<td style="text-align: right;"><strong>46.2%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<figure id="majority-lab" class="lab" hidden>
+  <figcaption>Ana wins 55% of the final vote</figcaption>
+  <label for="dropout">What percentage of the original 1,000 ballots becomes inactive?</label>
+  <input id="dropout" type="range" min="0" max="40" value="16" step="2">
+  <div class="transfer-readout"><span>0%</span><b id="inactive-rate">16% inactive</b><span>40%</span></div>
+  <div class="majority-bar" aria-hidden="true"><span class="green-vote"></span><span class="sky"></span><span class="inactive"></span></div>
+  <div role="status" aria-atomic="true">
+    <div id="final-counts" class="tally"></div>
+    <strong id="initial-share"></strong>
+    <p id="majority-note"></p>
+  </div>
+  <button type="button" id="reset-majority">Return to 16%</button>
+</figure>
+
+
+<p>Ana would need <strong>501 votes</strong> for an original majority. With 840 active votes, that means 501 ÷ 840, about <strong>59.64%</strong>. Rounding that threshold to 60% is convenient, but changes the exact cutoff.</p>
+<p>The shortcut for one election is <strong>final share × fraction still active</strong>. Here, 55% × 84% gives 46.2%. To estimate an average across elections, calculate the product for each contest first. Multiplying two averages can give a different answer.</p>
+<h2 id="where-did-those-voters-go">Where did those voters go?</h2>
+<ul>
+<li><strong>A voter used every space.</strong> On a three-rank ballot with five candidates, all three names can leave before the final. <a href="exhaustion.html#yellow">Watch a correctly marked ballot exhaust</a>. With four candidates and three distinct valid ranks, at least one of the final two must be listed.</li>
+<li><strong>A voter chose to stop early.</strong> A person who ranks only one candidate may genuinely have no preference between the eventual finalists. The mark alone cannot tell us why they stopped.</li>
+<li><strong>A mark interrupted the ranking.</strong> Depending on <a href="rules.html">local rules</a>, two names at one rank or a gap may block later marks. Election reports may list these separately from exhausted choices. <a href="reports.html">Check an actual report</a>.</li>
+</ul>
+<p>A valid, strict ranking of <strong>every candidate</strong> always includes the finalists. Such a ballot can still have a backup that never receives a vote. If your first choice loses the final, your ballot counted all the way through. <a href="exhaustion.html#blue">Compare the two paths</a>.</p>
+<h2 id="does-instant-runoff-pass-the-majority-criterion">Does instant runoff pass the majority criterion?</h2>
+<p><strong>Yes.</strong> The majority criterion asks whether a candidate with more than half the first choices must win. Such a candidate wins the first round. The criterion says nothing about the share a winner will obtain when nobody starts above half.</p>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Question</th>
+<th scope="col">Answer under ordinary instant runoff</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Does the winner have more than half of the votes still active in an untied, two-person final?</td>
+<td>Yes.</td>
+</tr>
+<tr>
+<td>Must the winner get more than half of the original valid votes?</td>
+<td>No. In <a href="utah.html">Utah’s Cottonwood Heights race</a>, the winner fell seven votes short of that threshold.</td>
+</tr>
+<tr>
+<td>Must the winner beat every rival head-to-head?</td>
+<td>No. In the <a href="name.html#same-nine-ballots-three-winners">nine-ballot election</a>, all nine ballots count in the final and Ben wins. Five prefer Cam to Ben.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>An inactive ballot tells us little about opposition to the winner.</strong> To establish majority opposition, show how voters ranked a specific alternative. The nine-ballot example does exactly that.</p>
+<h2 id="how-often-does-the-gap-matter">How often does the gap matter?</h2>
+<p>Graham-Squire and McCune found <strong>95 of 182</strong> U.S. contests without an initial majority ended with the winner at or below half the original count. That is <strong>52.2%</strong>. A <a href="https://mainepolicy.org/wp-content/uploads/RCV-Final-Booklet-.pdf#page=15">different study of 96 multi-round races</a> reported <strong>61%</strong>. Each percentage belongs to its own sample.</p>
+<p><a href="majoritarian-failure.html">Read the 182-election study guide</a> for the link to ranking limits, both Alaska and San Francisco calculations, and the less frequent problems the researchers tested.</p>
+<h2 id="what-oregons-court-required">What Oregon’s court required</h2>
+<p>In <a href="https://law.justia.com/cases/oregon/supreme-court/2024/s070879.html"><em>Sasinowski v. Legislative Assembly</em>, 372 Or 292, 298–299 (2024)</a>, the Oregon Supreme Court required changes to the caption and the “yes” statement for Legislative Referral 403. Voters needed enough context to understand that the majority refers to votes for candidates still active in the final round.</p>
+<p>The court accepted the summary and the “no” statement. <a href="https://ojd.contentdm.oclc.org/digital/api/collection/p17027coll3/id/11436/download#page=7">Footnotes 6 and 7 of the opinion</a> explain why the court did not require specific language about active votes or exhaustion. The ruling concerns the wording of that ballot title. Questions about <a href="audits.html">where votes are counted and how to audit them</a> need separate evidence.</p>
+<h2 id="a-clearer-way-to-explain-the-rule">A clearer way to explain the rule</h2>
+<blockquote>
+<p>If your candidate is eliminated and counting continues, your vote moves to your highest-ranked remaining valid choice. If none remains, your ballot stops counting in this contest. In an untied final between two candidates, the winner has more than half of the votes still active and may have half or less of the votes counted at the start.</p>
+</blockquote>
+<p>For results, publish the first-round total, the final active total, each finalist’s votes and the reasons ballots became inactive. Readers can then check both percentages.</p>
+<div class="next"><span class="eyebrow">Read next</span><a href="majoritarian-failure.html">What 182 U.S. elections tell us about majority claims →</a></div>
+</article></div></main>
+<footer><div class="frame"><div><b>RCV-IRV Library</b><p>An independent guide to single-winner instant runoff.</p></div>
+<nav aria-label="More"><a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">Terminology</a><a href="https://github.com/masiarek/rcv-irv-library">GitHub</a><a href="https://github.com/masiarek/rcv-irv-library/issues">Suggest a correction</a></nav></div></footer>
+</body></html>

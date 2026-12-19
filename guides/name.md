@@ -1,14 +1,28 @@
-# Why “ranked choice voting” gets confusing
+# RCV is an umbrella term. Which counting rule do you mean?
 
-You can like ranked ballots and object to the way instant runoff counts them. Ask two questions. What can voters mark? How do those marks select the winner?
+**Ranked choice voting (RCV)** is our name for the family of methods that let voters put candidates in order. **[RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html)** is one member of that family. It uses instant runoff voting to choose a single winner.
 
-My view is that **equal ranks make a ranked ballot more useful**. They let a voter say exactly where a preference ends. The biggest weakness in instant runoff is the elimination rule. It can remove the one candidate a majority would choose over every rival.
+In U.S. election guides, “RCV” often means instant runoff. [Graham-Squire and McCune explain this difference in terminology on page 2 of their study](https://arxiv.org/pdf/2301.12075#page=2). Elsewhere the same label can include multi-seat elections or any method that uses rankings. That makes a question like “Does RCV eliminate the compromise candidate?” hard to answer until we know **how the rankings are counted**.
 
-This library uses **RCV** for the family of ranked choice methods. **[RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html)** means a single winner chosen by instant runoff voting. It is our shorthand. In a U.S. election guide, “RCV” alone often means this particular count. Always check the local definition.
+## Which methods fit under the RCV umbrella?
+
+| What the count does | Examples |
+| --- | --- |
+| Eliminate one candidate at a time | **Instant runoff (RCV-IRV)** drops the candidate with the fewest current first choices. Coombs uses the most last choices. |
+| Compare every pair | **Ranked Robin**, **Ranked Pairs**, Schulze and Condorcet Minimax elect a candidate who beats every rival head-to-head whenever one exists. |
+| Give points for rank | **Borda count** awards more points for higher positions. |
+| Include more ranks until someone has a majority | **Bucklin** counts first choices, then first and second choices together, and continues as needed. |
+| Fill several seats by transferring votes | **Single transferable vote (STV)** uses a threshold for election and transfers surplus votes and votes for eliminated candidates. |
+
+**STAR Voting** uses scores from zero to five stars. **Approval Voting** lets you mark each candidate you approve. Both let you support several candidates without submitting an ordered list. We describe them separately from ranked voting.
+
+You can like rankings and disagree with a particular count. I favor **equal ranks** because they let voters express a tie. I also favor comparing candidates head-to-head. The next example shows why those are two separate decisions.
 
 ## Same nine ballots, three winners
 
 Here is a complete election you can count on paper. Every voter ranks all three candidates. No ballot exhausts.
+
+[Check the nine ballots on BetterVoting · BV2308 ↗](https://bettervoting.com/jxq634/results). The two ranked races use the orders below. The choose-one race uses only the first name on each ballot.
 
 | Voters | First | Second | Third |
 | --- | --- | --- | --- |
@@ -50,11 +64,8 @@ The name was already in use in [San Francisco’s 2004 election](https://archive
 
 ## Other ways to count rankings
 
-- **Borda** assigns points by position. With two, one and zero points on our nine ballots, Cam gets 11, Ava 8 and Ben 8.
-- **Bucklin** adds support at successively deeper ranks until a majority threshold is reached. Specify what happens if several candidates reach it together.
-- **Coombs** uses last-place opposition for elimination. [Compare the elimination rules](https://pref-voting.readthedocs.io/en/stable/iterative_methods.html).
-- **Ranked Robin, Ranked Pairs, Schulze and Condorcet Minimax** all elect a candidate who beats every rival when one exists. They can differ when preferences form a cycle. See [alternatives](alternatives.md).
+Keep the nine rankings above. With **Borda**, award two points for first, one for second and zero for third. Cam gets 11 points, Ava 8 and Ben 8. With **Bucklin**, no one has five first choices. Counting the first two ranks on each ballot gives Cam 9, Ben 5 and Ava 4. Under the version choosing the largest total at that depth, Cam wins.
 
-**Approval** asks whom you approve. **STAR Voting** asks for scores in stars. Neither requires ranking names in order. A criticism of how instant runoff eliminates candidates needs its own evidence before applying it to another rule.
+The methods agree about Cam here for different reasons. They can disagree on other ballots. Compare [elimination rules including Coombs](https://pref-voting.readthedocs.io/en/stable/iterative_methods.html), [how Ranked Pairs handles a cycle](pairs.md) and [how the ballot rules affect what voters can express](ballot-usability.md).
 
 For a deeper discussion of polarization and the limits of estimating a political center from voters’ rankings, see [Atkinson, Foley and Ganz](https://illinoislawreview.org/wp-content/uploads/2024/11/Atkinson-Foley-Ganz.pdf). Winning every head-to-head comparison alone does not tell us a candidate’s ideology.

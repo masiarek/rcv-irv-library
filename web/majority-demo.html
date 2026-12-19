@@ -1,0 +1,13 @@
+<figure id="majority-lab" class="lab" hidden>
+  <figcaption>Ana wins 55% of the final vote</figcaption>
+  <label for="dropout">What percentage of the original 1,000 ballots becomes inactive?</label>
+  <input id="dropout" type="range" min="0" max="40" value="16" step="2">
+  <div class="transfer-readout"><span>0%</span><b id="inactive-rate">16% inactive</b><span>40%</span></div>
+  <div class="majority-bar" aria-hidden="true"><span class="green-vote"></span><span class="sky"></span><span class="inactive"></span></div>
+  <div role="status" aria-atomic="true">
+    <div id="final-counts" class="tally"></div>
+    <strong id="initial-share"></strong>
+    <p id="majority-note"></p>
+  </div>
+  <button type="button" id="reset-majority">Return to 16%</button>
+</figure>

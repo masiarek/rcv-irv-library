@@ -67,6 +67,8 @@ In both exercises, give the first name five stars and the last or omitted names 
 
 One extra star per affected ballot changes who advances. **Both are hypothetical.** Even though voters' orders stay the same, their scores can lead to different elections. A claim that STAR certainly would have elected Begich goes beyond the data.
 
+[Read Clelland’s analysis](clelland.md) for a condition that would guarantee Begich a place in the runoff under this scoring model and a separate check of the Approval calculation.
+
 ## Would opposite ballots cancel?
 
 The Equal Vote Coalition proposes a [test of balance](https://www.equal.vote/equalvote). One instructive check is to add a ranking and its exact reverse. Every head-to-head margin stays unchanged. In STAR, pairing each score with five minus that score adds five stars per candidate and cancels the pairwise margins. This describes the main count before any special tiebreaker.

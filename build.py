@@ -17,12 +17,24 @@ GROUPS = [
         "Start here",
         [
             (
+                "name",
+                "See the family of ranked methods and how different rules count the same nine ballots.",
+            ),
+            (
+                "vote-splitting",
+                "Eleven voters rank everyone. A compromise candidate loses and a losing candidate changes the winner.",
+            ),
+            (
                 "fairvote",
                 "Check the promises about backups, majorities and spoilers against actual counts.",
             ),
             (
-                "name",
-                "Separate the ranked ballot from the way it is counted. Try equal ranks.",
+                "misconceptions",
+                "Check seven common claims and the promise that everyone gets to vote again.",
+            ),
+            (
+                "utah",
+                "Check Utah RCV’s majority and spoiler claims against a local election and a fully ranked example.",
             ),
             (
                 "rules",
@@ -34,6 +46,22 @@ GROUPS = [
     (
         "Ballot limits and exhaustion",
         [
+            (
+                "ballot-usability",
+                "Compare equal ranks, skipped columns and the effort of marking instant runoff, Ranked Robin and STAR ballots.",
+            ),
+            (
+                "post-its",
+                "Watch Equal Vote’s Post-it video, follow 20 ballots and try the alternate final between Blue and Purple.",
+            ),
+            (
+                "majority",
+                "How can 55% be 46.2%? Test an artificial majority, the majority criterion and Oregon’s ballot title.",
+            ),
+            (
+                "majoritarian-failure",
+                "Read Graham-Squire and McCune’s study of 182 elections. Why did 95 winners finish at or below half?",
+            ),
             (
                 "exhaustion",
                 "Follow four voters through four rounds. See when a preference goes unused and when a ballot stops.",
@@ -60,8 +88,16 @@ GROUPS = [
         "Elections and counterexamples",
         [
             (
+                "center-squeeze",
+                "Move one transfer among 100 voters and see who wins after the compromise candidate leaves.",
+            ),
+            (
                 "alaska",
                 "Reconstruct the 2022 special election, then compare Begich separately with Palin and Peltola.",
+            ),
+            (
+                "clelland",
+                "Explore 81,456 second choices in Clelland’s Alaska study. Check the assumptions behind her predictions.",
             ),
             (
                 "maine",
@@ -69,7 +105,7 @@ GROUPS = [
             ),
             (
                 "reversals",
-                "Test monotonicity in Alaska and San Francisco, then examine center squeeze in Burlington.",
+                "Move X up on two ballots. See who wins, then check Alaska, San Francisco and Burlington.",
             ),
             (
                 "paradoxes",
@@ -169,8 +205,17 @@ def guide(slug):
     group, desc = INDEX[slug]
     md = Markdown(extensions=["tables", "toc", "sane_lists"])
     html = md.convert(body)
-    if "<!-- limit -->" in html:
-        html = html.replace("<!-- limit -->", (BASE / "web" / "limit.html").read_text())
+    for widget in (
+        "limit",
+        "eleven",
+        "squeeze-demo",
+        "reversal-demo",
+        "majority-demo",
+        "postit-demo",
+    ):
+        marker = f"<!-- {widget} -->"
+        if marker in html:
+            html = html.replace(marker, (BASE / "web" / f"{widget}.html").read_text())
     html = re.sub(r'<p>(<a id="\w+"></a>)</p>', r"\1", html)
     html = re.sub(r"<!-- trace (\w+) -->", lambda m: trace(m.group(1)), html)
     html = re.sub(r'href="([\w-]+)\.md(?=[#"])', r'href="\1.html', html)

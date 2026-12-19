@@ -192,3 +192,57 @@ details li {margin:0}
 .limit select {display:block;margin:11px 0;padding:10px 12px;background:var(--paper);color:var(--ink);border:1px solid #789589;border-radius:5px;max-width:100%;font:inherit;font-size:16px}
 .limit output {font-weight:650;color:var(--green)}
 @media print {.hint,.limit {display:none}}
+
+.demo-links {display:flex;flex-wrap:wrap;gap:7px 20px;justify-content:space-between}
+.lab {margin:1.5em 0;padding:clamp(16px,3vw,27px);background:#f6f7f1;border-radius:10px;border:1px solid var(--rule);font:16px/1.48 var(--sans);font-variant-numeric:tabular-nums}
+.lab figcaption {font-weight:690;font-size:20px;line-height:1.22;letter-spacing:-.02em;color:var(--green)}
+.lab button {background:var(--paper);border:1px solid #8ba9a0;border-radius:6px;font:600 15px/1.25 var(--sans);min-height:44px;padding:9px 13px;cursor:pointer}
+.lab button:hover {background:#e2eee4}
+.lab button[aria-pressed="true"] {background:var(--green);color:white;border-color:var(--green)}
+.lab-controls {display:flex;gap:6px;flex-wrap:wrap;margin:15px 0}
+.lab-controls button {flex:auto}
+.lab p {margin-top:8px;color:var(--muted)}
+.lab [role="status"]>strong,.lab output {display:block;font:690 20px/1.27 var(--sans);letter-spacing:-.02em;color:var(--green);margin-top:13px}
+.lab label {display:block;margin:17px 0 5px;font-weight:600}
+.lab input[type="range"] {display:block;width:100%;margin:0;accent-color:var(--green);cursor:pointer;height:34px}
+.transfer-readout,.tally {display:flex;justify-content:space-between;gap:4px;font-size:15px;color:var(--muted)}
+.transfer-readout b {color:var(--ink)}
+.ballot-bar-title {font-size:15px;font-weight:570;line-height:1.35;margin-top:17px}
+.ballot-bar,.majority-bar {display:flex;width:100%;border-radius:6px;overflow:hidden;font-weight:660;text-align:center;margin:8px auto}
+.ballot-bar span {display:block;min-width:0;padding:11px 0}
+.purple {--fill:#d3c1f3}
+.green-vote {--fill:#a5dbb9}
+.gold {--fill:#f9d572}
+.sky {--fill:#acd3f4}
+.pink-vote {--fill:#f6b9d7}
+.inactive {--fill:#d3d9d6}
+.ballot-bar span,.majority-bar span,.first-bars span,.stack i {background:var(--fill)}
+.first-bars {display:flex;justify-content:center;gap:5%;text-align:center;font-weight:630;margin:18px 0}
+.first-bars>div {display:flex;flex-direction:column;justify-content:end;width:25%;max-width:110px;gap:5px}
+.first-bars span {display:grid;place-items:center;border-radius:6px 6px 0 0}
+.first-bars .green-vote {border:2px dashed var(--green)}
+.squeeze .ballot-bar {margin-top:13px}
+.majority-bar {position:relative;height:34px;margin-top:35px;overflow:visible;border:1px solid var(--rule)}
+.majority-bar::before {content:"50%";position:absolute;top:-23px;left:50%;transform:translateX(-50%);font-size:13px}
+.majority-bar::after {content:"";position:absolute;top:-4px;bottom:-4px;left:50%;width:2px;background:var(--ink)}
+.majority-bar span:first-child {border-radius:5px 0 0 5px}
+.majority-bar .inactive {border-radius:0 5px 5px 0;background:repeating-linear-gradient(125deg,#f0f0ed 0 4px,#d3d9d6 4px 7px)}
+#reset-majority {margin-top:15px}
+.stacks {display:grid;gap:8px;margin:20px 0}
+.stack {display:grid;grid-template-columns:4.3em minmax(0,1fr) 1.35em;gap:9px;align-items:center}
+.stack span {display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(2px,.55vw,7px)}
+.stack i {aspect-ratio:1;max-height:38px;border-radius:2px;box-shadow:inset 0 -3px 0 #172e3016}
+.stack .inactive i {background:linear-gradient(135deg,transparent 46%,#6a7873 47% 53%,transparent 54%),var(--fill)}
+.stack strong {text-align:right}
+.sr-only {position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px;white-space:nowrap}
+@media(max-width:580px){
+  .lab {font-size:15px}
+  .lab-controls button,.lab button {font-size:14px;padding:8px}
+  .ballot-bar {font-size:14px}
+  .transfer-readout,.tally {font-size:14px}
+  .eleven .ballot-bar span {line-height:1.2;padding:8px 0}
+  .eleven .ballot-bar b {display:block;margin-top:2px}
+  .stack {grid-template-columns:4em minmax(0,1fr) 1.2em;gap:5px}
+  #postits .lab-controls {display:grid;grid-template-columns:1fr 1fr}
+}
+@media print {.lab button,.lab input {display:none!important}}

@@ -4,6 +4,8 @@ Your ballot can count for three rounds and have no say between the finalists. It
 
 In [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html), the instant runoff version of ranked choice voting, each ballot supports **one candidate at a time**. If that candidate leaves and counting continues, look for the next valid choice still in the race. Keep looking past candidates who are already out. If no usable name remains, the ballot is **exhausted** in that contest.
 
+[Follow the 20 Post-its in Equal Vote’s video](post-its.md) or [see how an exhausted ballot changes the majority threshold](majority.md).
+
 ## One ballot, two endings
 
 Imagine you rank Cam first and Dee second. Eli goes out, then Dee, then Cam. Ava and Ben remain. Your third mark makes all the difference.

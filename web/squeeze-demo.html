@@ -1,0 +1,18 @@
+<figure id="squeeze" class="lab squeeze" hidden>
+  <figcaption>100 voters · Choose the first-round totals</figcaption>
+  <div role="group" aria-label="First choices for Left, Center and Right" class="lab-controls">
+    <button type="button" aria-pressed="true" data-split="35,30,35,15">35 · 30 · 35</button>
+    <button type="button" aria-pressed="false" data-split="33,32,35,22">33 · 32 · 35</button>
+  </div>
+  <div class="first-bars">
+    <div><b id="left-count"></b><span class="gold"></span>Left</div>
+    <div><b id="center-count"></b><span class="green-vote">Out</span>Center</div>
+    <div><b id="right-count"></b><span class="sky"></span>Right</div>
+  </div>
+  <label for="transfers">How many Center voters put Left second?</label>
+  <input id="transfers" min="0" max="30" value="15" type="range">
+  <div class="transfer-readout"><span id="to-left"></span><span id="to-right"></span></div>
+  <div class="ballot-bar"><span id="left-final" class="gold"></span><span id="right-final" class="sky"></span></div>
+  <output id="squeeze-result" for="transfers" aria-live="polite"></output>
+  <p id="pair-summary"></p>
+</figure>

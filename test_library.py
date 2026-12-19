@@ -64,9 +64,197 @@ class Counts(unittest.TestCase):
         self.assertEqual(
             [sum(n * (2 - s.index(c)) for s, n in p.items()) for c in "ABC"], [8, 8, 11]
         )
+        self.assertEqual(
+            [sum(n for s, n in p.items() if c in s[:2]) for c in "ABC"], [4, 5, 9]
+        )
         alt = {"ABC": 4, "BAC": 3, "CBA": 2}
         self.check(alt, dict(A=4, B=5))
         self.assertEqual(matrix(alt)["BC"], (7, 2))
+
+    def test_post_it_video_and_variation(self):
+        # K = Pink and P = Purple. These are possible completions of visible
+        # transfers, not claims about rankings hidden under a note.
+        video = dict(P=7, GBK=5, BK=2, BGP=2, BP=1, KGP=1, KP=1, K=1)
+        self.check(video, dict(P=9, G=8), 3)
+        self.assertEqual(
+            counts.count(video)[:2],
+            [
+                (dict(P=7, B=5, G=5, K=3), 0, "K"),
+                (dict(P=8, B=5, G=6), 1, "B"),
+            ],
+        )
+        self.assertEqual(matrix(video, "BP")["BP"], (10, 9))
+        self.assertEqual([n // 2 + 1 for n in [20, 19, 17, 19]], [11, 10, 9, 10])
+        self.assertEqual(round(900 / 17, 1), 52.9)
+        self.assertEqual(900 / 20, 45)
+        variant = dict(P=7, GBK=6, BK=2, BGK=1, BP=1, KGP=1, KP=1, K=1)
+        self.assertEqual(counts.count(variant)[1], (dict(P=8, B=4, G=7), 1, "B"))
+        self.check(variant, dict(P=9, G=8), 3)
+
+    def test_eleven_ballots(self):
+        p = dict(PGY=5, GYP=2, YGP=4)
+        self.check(p, dict(P=5, Y=6))
+        self.assertEqual(matrix(p, "PGY"), dict(PG=(5, 6), PY=(5, 6), GY=(7, 4)))
+        self.check(dict(p, PGY=3, GPY=2), dict(G=7, Y=4))
+
+        # Score vectors are in Purple, Green, Yellow order.
+        for rows, scores, final in [
+            (
+                [(5, (5, 3, 0)), (2, (0, 5, 4)), (4, (0, 2, 5))],
+                (25, 33, 28),
+                dict(G=7, Y=4),
+            ),
+            (
+                [(5, (5, 1, 0)), (2, (0, 5, 4)), (4, (0, 2, 5))],
+                (25, 23, 28),
+                dict(P=5, Y=6),
+            ),
+            (
+                [(5, (5, 3, 0)), (2, (0, 5, 4)), (1, (0, 2, 5)), (3, (2, 0, 5))],
+                (31, 27, 28),
+                dict(P=5, Y=6),
+            ),
+        ]:
+            totals = tuple(sum(n * s[i] for n, s in rows) for i in range(3))
+            self.assertEqual(totals, scores)
+            pair = sorted(range(3), key=totals.__getitem__)[-2:]
+            runoff = Counter()
+            for n, s in rows:
+                runoff["PGY"[max(pair, key=s.__getitem__)]] += n
+            self.assertEqual(runoff, final)
+
+    def test_center_squeeze(self):
+        for left, center, right in [(35, 30, 35), (33, 32, 35)]:
+            for change in range(center + 1):
+                p = dict(LCR=left, RCL=right, CLR=change, CRL=center - change)
+                self.assertEqual(
+                    results(p), {"C": (dict(L=left + change, R=100 - left - change), 0)}
+                )
+                self.assertEqual(matrix(p, "CLR")["CL"], (100 - left, left))
+                self.assertEqual(matrix(p, "CLR")["CR"], (100 - right, right))
+        p = dict(LCR=33, RCL=35, CLR=22, CRL=10)
+        self.assertEqual(
+            [sum(n * (5, 3, 0)[s.index(c)] for s, n in p.items()) for c in "CLR"],
+            [364, 231, 205],
+        )
+        self.assertEqual(matrix(dict(LCR=36, RCL=34, CLR=30), "CL")["CL"], (64, 36))
+
+    def test_monotonicity(self):
+        before = dict(XYZ=6, YZX=6, ZXY=5)
+        self.check(before, dict(X=11, Y=6))
+        self.check(dict(XYZ=6, YZX=4, YXZ=2, ZXY=5), dict(X=11, Y=6))
+        self.assertEqual(
+            results(dict(XYZ=7, YZX=5, ZXY=5)),
+            {"Y": (dict(X=7, Z=10), 0), "Z": (dict(X=12, Y=5), 0)},
+        )
+        after = dict(XYZ=8, YZX=4, ZXY=5)
+        self.check(after, dict(X=8, Z=9))
+        self.assertEqual(
+            matrix(before, "XYZ"), dict(XY=(11, 6), XZ=(6, 11), YZ=(12, 5))
+        )
+        self.assertEqual(matrix(after, "XYZ"), dict(XY=(13, 4), XZ=(8, 9), YZ=(12, 5)))
+        self.check(dict(ABC=8, CBA=7, BAC=6), dict(A=14, C=7))
+        self.check(dict(ABC=8, CBA=5, BAC=6, ACB=2), dict(A=10, B=11))
+        self.check(dict(ABC=74, BCA=48, BAC=24, CAB=54), dict(A=128, B=72))
+        self.check(dict(ABC=94, BCA=48, BAC=4, CAB=54), dict(A=98, C=102))
+        raised = Counter(counts.BURLINGTON)
+        raised.subtract(dict(W=450, WKM=300))
+        raised.update(dict(KW=450, KWM=300))
+        self.assertEqual(
+            counts.count(raised)[0], (dict(K=3732, M=2554, W=2547), 0, "W")
+        )
+        self.check(dict(raised), dict(K=3927, M=4067), 839)
+
+    def test_majority_denominators(self):
+        for rate in range(0, 41, 2):
+            active = 1000 - rate * 10
+            won = active * 11 // 20
+            self.assertEqual(100 * won, 55 * active)
+            self.assertEqual(won > 500, rate <= 8)
+        self.assertEqual(462 + 378, 1000 - 160)
+        self.assertEqual(round(50100 / 840, 2), 59.64)
+        self.assertEqual(round(462 / 10, 1), 46.2)
+        for won, runner, initial, inactive, shares in [
+            (91277, 86044, 188583, 11262, [51.5, 48.4]),
+            (18561, 16370, 39322, 4391, [53.1, 47.2]),
+        ]:
+            self.assertEqual(initial - won - runner, inactive)
+            self.assertEqual(
+                [round(100 * won / n, 1) for n in (won + runner, initial)], shares
+            )
+        self.assertEqual(
+            [sum(counts.SF.values()), 39322 - sum(counts.SF.values())], [36626, 2696]
+        )
+        table_one = dict(
+            BSM=27070,
+            BMS=15478,
+            B=11262,
+            SBM=34078,
+            SMB=3659,
+            S=21237,
+            MBS=47407,
+            MSB=4647,
+            M=23733,
+        )
+        self.assertEqual(sum(table_one.values()), 188583 - 12)
+        self.check(table_one, dict(M=91265, S=86044), 11262)
+        self.assertEqual(round(100 * 91265 / sum(table_one.values()), 1), 48.4)
+        self.assertEqual(39332 - 34931, 4366 + (159 - 124))
+        self.assertEqual(round(100 * 18561 / 39332, 1), 47.2)
+        self.assertEqual((57 + 38, 72 + 110), (95, 182))
+        self.assertEqual(
+            [round(100 * x / n, 1) for x, n in [(57, 72), (38, 110), (95, 182)]],
+            [79.2, 34.5, 52.2],
+        )
+
+    def test_utah_rounds(self):
+        active = [9251, 9206, 9151, 8736]
+        self.assertEqual([n // 2 + 1 for n in active], [4626, 4604, 4576, 4369])
+        for n, exhausted, over in zip(active, [0, 44, 99, 513], [9, 10, 10, 11]):
+            self.assertEqual(n + exhausted + over + 37, 9297)
+        self.assertEqual(9251 - 8736, 513 + 2)
+        self.assertEqual(899 + 751 + 414 + 1, 2065)
+        self.assertEqual(4619 + 4117, active[-1])
+        self.assertEqual([round(461900 / n, 2) for n in [8736, 9251]], [52.87, 49.93])
+        self.assertEqual(9251 // 2 + 1 - 4619, 7)
+
+    def test_clelland_models(self):
+        p = counts.ALASKA
+        first = counts.count(p)[0][0]
+        second = {c: sum(n for s, n in p.items() if s[1:2] == c) for c in "BSM"}
+        self.assertEqual(first, dict(B=53810, S=58973, M=75799))
+        self.assertEqual(second, dict(B=81456, S=31698, M=19119))
+        self.assertEqual(sum(second.values()), 132273)
+        self.assertEqual(sum(p.values()) - sum(second.values()), 56309)
+        gap = first["M"] - first["B"]
+        lead = second["B"] - second["M"]
+        self.assertEqual((gap, lead), (21989, 62337))
+        self.assertEqual(round(100 * gap / lead, 2), 35.27)
+        self.assertEqual(round(1 + 0.36 * 132273 / 188582, 2), 1.25)
+        self.assertEqual(round(1 + gap / lead * 132273 / 188582, 3), 1.247)
+        self.assertEqual([first[c] * 5 + second[c] for c in "BS"], [350506, 326563])
+        self.assertGreater(
+            first["B"] * 5 + 1.88 * second["B"], first["S"] * 5 + 4 * second["S"]
+        )
+        nov = dict(
+            B=13950,
+            BSM=43072,
+            BMS=7477,
+            S=22751,
+            SBM=42941,
+            SMB=3707,
+            M=66349,
+            MBS=55013,
+            MSB=8424,
+        )
+        pairs = matrix(nov, "MSB")
+        self.assertEqual(
+            (pairs["MS"], pairs["MB"]), ((137263, 112471), (133493, 107440))
+        )
+        self.assertEqual(
+            [round(100 * pairs[key][0] / sum(pairs[key]), 2) for key in ["MS", "MB"]],
+            [54.96, 55.41],
+        )
 
     def test_four_paths(self):
         expected = {
@@ -273,7 +461,13 @@ class Site(unittest.TestCase):
                     self.assertIn(
                         url.fragment, pages[url.path or name].ids, (name, href)
                     )
-            self.assertNotIn("<!-- trace", (root / name).read_text())
+            html = (root / name).read_text()
+            self.assertNotIn("<!-- trace", html)
+            for widget in (root.parent / "web").glob("*.html"):
+                self.assertNotIn(f"<!-- {widget.stem} -->", html)
+        self.assertIn("https://youtu.be/Vte4nly_Neg", pages["post-its.html"].paths)
+        for file in ["name.html", "index.html"]:
+            self.assertIn("https://bettervoting.com/jxq634/results", pages[file].paths)
 
 
 if __name__ == "__main__":

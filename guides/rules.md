@@ -9,7 +9,7 @@ In the single-winner [RCV-IRV](https://masiarek.github.io/star-voting-library/06
 3. Remove that candidate. Look through **all the ballots in that pile**, including transfers from earlier rounds. Move each to the next valid continuing choice, or record why it cannot move.
 4. Recount the active piles. Check that active and inactive ballots together still account for the starting total. Repeat the majority check.
 
-“First choice” is a position on a ballot. “First round” is a stage of the count. A ballot can support its first choice for several rounds. A ballot reaching its third choice in round two has still cast only one vote in that round. [Follow four examples](exhaustion.md).
+“First choice” is a position on a ballot. “First round” is a stage of the count. A ballot can support its first choice for several rounds. A ballot reaching its third choice in round two has still cast only one vote in that round. [Follow four examples](exhaustion.md) or [count 20 Post-its with the video](post-its.md).
 
 ## The local rules can change a transfer
 

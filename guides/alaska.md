@@ -32,6 +32,8 @@ For example, 53,810 Begich-first voters plus 34,049 who put Palin ahead of Begic
 
 **Ranked Robin would elect Begich** on this profile. He wins every matchup, making him the Condorcet winner. His elimination illustrates *center squeeze*. It describes a pattern of support, without locating him on a political spectrum. See [how the same result arises on nine simple ballots](name.md).
 
+[Clelland’s analysis](clelland.md) identifies 81,456 second choices for Begich. Those ballots stayed active for the two finalists. They are separate from the 11,290 Begich-first ballots that stopped transferring.
+
 ## Did a losing candidate change who won?
 
 Remove Palin and preserve every voter's order of the other two names. Begich wins 87,859–79,451. With Palin present, Peltola wins. That is a **spoiler effect** under this fixed-ranking test. [FairVote uses a narrower definition](fairvote.md) tied to splitting a majority bloc. A real campaign with different candidates might have changed turnout or preferences.
@@ -40,6 +42,6 @@ A related incentive is visible here. If 5,164 voters who preferred Palin to Begi
 
 ## How common is this?
 
-[An examination of 182 U.S. contests, sections 6–7 and Table 7](https://arxiv.org/pdf/2301.12075#page=12), studied elections without an initial majority. Of the 181 with a head-to-head winner, instant runoff missed that winner in **two**, Alaska and [Burlington](reversals.md). Most of the time the results agreed. The same paper found **95 of 182** winners short of a majority of the original count under its definition. These measure very different shortcomings.
+[Graham-Squire and McCune](https://arxiv.org/pdf/2301.12075#page=12) studied 182 U.S. contests without an initial majority. Of the 181 with a head-to-head winner, instant runoff missed that winner in **two**, Alaska and [Burlington](reversals.md). Most of the time the results agreed. The same paper found [**95 of 182** winners](majoritarian-failure.md) short of a majority of the original count under its definition. These measure very different shortcomings.
 
 Do not mix this race with the [November 2022 general election](https://www.elections.alaska.gov/results/22GENR/US%20REP.pdf). For teaching, the [Equal Vote walkthrough](https://realrcv.equal.vote/?/alaska22) illustrates the mechanism on a reduced scale. The calculations here use the full aggregate profile. Try [changing the scores for STAR](alternatives.md) or [raising the winner on some ballots](reversals.md).

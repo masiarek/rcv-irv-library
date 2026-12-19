@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How does the center get squeezed out? · RCV-IRV Library</title>
+<meta name="description" content="Move one transfer among 100 voters and see who wins after the compromise candidate leaves.">
+<link rel="canonical" href="https://masiarek.github.io/rcv-irv-library/center-squeeze.html"><meta name="theme-color" content="#124e47">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="library.css">
+<script defer src="library.js"></script></head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame mast">
+<a class="brand" href="index.html"><img src="mark.svg" width="34" height="34" alt="">RCV-IRV Library</a>
+<nav aria-label="Main"><a href="index.html#guides">All guides</a><a href="fairvote.html">FairVote claims</a><a href="audits.html">Local counts</a><a href="glossary.html">Glossary</a></nav>
+</div></header>
+<main id="main"><div class="frame article">
+<aside><div class="rail"><a class="back" href="index.html#guides">← All guides</a>
+<nav aria-label="In this guide"><p class="eyebrow">In this guide</p><a href="#move-the-center-voters-second-choices">Move the Center voters’ second choices</a><a href="#a-winner-without-a-tie">A winner without a tie</a><a href="#is-this-the-same-as-vote-splitting">Is this the same as vote splitting?</a><a href="#how-much-can-one-election-tell-us">How much can one election tell us?</a></nav>
+<a class="source" href="https://github.com/masiarek/rcv-irv-library/blob/main/guides/center-squeeze.md">Page source ↗</a></div></aside>
+<article>
+<div class="kicker"><span>Elections and counterexamples</span> <span>3 min read</span></div>
+<h1>How does the center get squeezed out?</h1><p class="intro">Left and Right each have 35 first choices. Center has 30. Yet <strong>65 of the 100 voters prefer Center to Left, and 65 prefer Center to Right</strong>. Which question should decide the election?</p>
+<p><a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a>, the instant runoff method, eliminates Center for having the fewest first choices. In this example, everyone on the left and right ranks Center second. Those 70 ballots still count for their favorites when Center leaves. This is <strong>center squeeze</strong>.</p>
+<h2 id="move-the-center-voters-second-choices">Move the Center voters’ second choices</h2>
+<p>All voters rank all three names. The Left voters rank Center ahead of Right. The Right voters rank Center ahead of Left. In the first example the 30 Center voters divide evenly between Left and Right as their next choice.</p>
+<figure id="squeeze" class="lab squeeze" hidden>
+  <figcaption>100 voters · Choose the first-round totals</figcaption>
+  <div role="group" aria-label="First choices for Left, Center and Right" class="lab-controls">
+    <button type="button" aria-pressed="true" data-split="35,30,35,15">35 · 30 · 35</button>
+    <button type="button" aria-pressed="false" data-split="33,32,35,22">33 · 32 · 35</button>
+  </div>
+  <div class="first-bars">
+    <div><b id="left-count"></b><span class="gold"></span>Left</div>
+    <div><b id="center-count"></b><span class="green-vote">Out</span>Center</div>
+    <div><b id="right-count"></b><span class="sky"></span>Right</div>
+  </div>
+  <label for="transfers">How many Center voters put Left second?</label>
+  <input id="transfers" min="0" max="30" value="15" type="range">
+  <div class="transfer-readout"><span id="to-left"></span><span id="to-right"></span></div>
+  <div class="ballot-bar"><span id="left-final" class="gold"></span><span id="right-final" class="sky"></span></div>
+  <output id="squeeze-result" for="transfers" aria-live="polite"></output>
+  <p id="pair-summary"></p>
+</figure>
+
+
+<p><strong>The starting picture gives a 50–50 tie.</strong> Left gets 35 + 15 and Right gets 35 + 15. A tie rule would decide the final. Center has already lost. Move just one of those 15 transfers from Right to Left and Left wins 51–49. Center still beats either side 65–35 in a direct comparison.</p>
+<h2 id="a-winner-without-a-tie">A winner without a tie</h2>
+<p>In this <a href="https://rangevoting.org/IrvCenterSqueeze.html">second 100-voter example</a>, the first choices are closer. Center loses by one vote in the first elimination.</p>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Voters</th>
+<th scope="col">First</th>
+<th scope="col">Second</th>
+<th scope="col">Third</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">35</td>
+<td>Right</td>
+<td>Center</td>
+<td>Left</td>
+</tr>
+<tr>
+<td style="text-align: right;">33</td>
+<td>Left</td>
+<td>Center</td>
+<td>Right</td>
+</tr>
+<tr>
+<td style="text-align: right;">22</td>
+<td>Center</td>
+<td>Left</td>
+<td>Right</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>Center</td>
+<td>Right</td>
+<td>Left</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>First choices</strong> give Right 35, Left 33 and Center 32.</li>
+<li><strong>The final</strong> gives Left 33 + 22 = 55 and Right 35 + 10 = 45.</li>
+<li><strong>Center against Right</strong> gets all 32 Center voters plus 33 Left voters. Center wins 65–35.</li>
+<li><strong>Center against Left</strong> gets all 32 Center voters plus 35 Right voters. Center wins 67–33.</li>
+</ul>
+<p>Both Center groups count in both direct comparisons. <a href="alternatives.html">Ranked Robin</a> therefore elects Center. A STAR result needs scores. For instance, if all voters give their first choice 5 stars, second choice 3 and last choice 0, Center scores 364, Left 231 and Right 205. Center then beats Left 67–33 in the automatic runoff.</p>
+<h2 id="is-this-the-same-as-vote-splitting">Is this the same as vote splitting?</h2>
+<p>The terms describe different questions. <strong>Vote splitting</strong> asks how support divides across first choices. <strong>Center squeeze</strong> describes a broadly acceptable candidate who cannot survive that first-choice competition. A <strong>spoiler test</strong> asks whether removing someone who lost changes which remaining candidate wins.</p>
+<p>In the 55–45 example, removing Right leaves Center beating Left 67–33. So the example also passes that test for a spoiler. The <a href="vote-splitting.html">eleven-voter comparison</a> shows how transfers can resolve one split while leaving another.</p>
+<p>A political spectrum is a useful way to imagine these ballots. The arithmetic only requires knowing the voters’ order of preference. A bell curve, a candidate's political label or the three first-choice totals alone cannot establish who would win each comparison. For example, if Left has 36 first choices, Right 34 and Center 30, and all Right voters put Center above Left, Center has 64 against Left. We still need to know how Left voters compare Center and Right.</p>
+<h2 id="how-much-can-one-election-tell-us">How much can one election tell us?</h2>
+<p>A <strong>Condorcet failure</strong> occurs when a candidate who would win every head-to-head contest loses. The August 2022 Alaska special election provides <a href="clelland.html">a real example</a>. The November general election with the same three main candidates did not. The August result alone cannot tell us whether changing the rule would reduce political polarization.</p>
+<p>For more examples, see <a href="https://voting-in-the-abstract.medium.com/the-center-squeeze-a-deep-dive-under-several-voting-methods-911495ba2ed9">a comparison of center squeeze across methods</a> and <a href="https://masiarek.github.io/star-voting-library/method_comparisons/center_squeeze_bv2137/bv2137_ywckmg_center_squeeze.html">the STAR Voting Library’s four-way comparison</a>.</p>
+<div class="next"><span class="eyebrow">Read next</span><a href="alaska.html">Alaska eliminated the head-to-head winner →</a></div>
+</article></div></main>
+<footer><div class="frame"><div><b>RCV-IRV Library</b><p>An independent guide to single-winner instant runoff.</p></div>
+<nav aria-label="More"><a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">Terminology</a><a href="https://github.com/masiarek/rcv-irv-library">GitHub</a><a href="https://github.com/masiarek/rcv-irv-library/issues">Suggest a correction</a></nav></div></footer>
+</body></html>

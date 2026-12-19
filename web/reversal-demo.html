@@ -1,0 +1,15 @@
+<figure class="lab" id="reversal" hidden>
+  <figcaption>Move X to the top of two ballots</figcaption>
+  <div role="group" class="lab-controls" aria-label="How many voters raise X?">
+    <button type="button" aria-pressed="true">Original</button>
+    <button type="button" aria-pressed="false">One voter</button>
+    <button type="button" aria-pressed="false">Both voters</button>
+  </div>
+  <div role="status" aria-atomic="true">
+    <div id="move-ballots"></div>
+    <div class="ballot-bar-title">First choices</div>
+    <div class="ballot-bar"><span class="green-vote"></span><span class="gold"></span><span class="sky"></span></div>
+    <p id="move-explain"></p>
+    <strong id="move-result"></strong>
+  </div>
+</figure>
