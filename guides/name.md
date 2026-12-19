@@ -36,6 +36,21 @@ Here is a complete election you can count on paper. Every voter ranks all three 
 
 Cam is the **Condorcet winner**, the candidate who would beat every rival one on one. The elimination rule discards Cam before either of those matchups can decide the election. This is a strong reason to prefer Ranked Robin if the goal is to elect such a candidate whenever one exists. [Alaska shows why it matters](alaska.md).
 
+## What does second place mean?
+
+Seven of the nine voters put Cam second. Was Cam almost as good as their favorite, or barely better than their last choice? Both **RCV-IRV** and **Ranked Robin** use the order on the ballot. Neither asks voters to say how big the gap is.
+
+Try two hypothetical **STAR Voting** counts. Give each voter’s first choice 5 stars and last choice 0. On the two ballots with Cam first, give Ben 2 stars both times. Change only the score for Cam on the seven ballots with Cam second.
+
+| Cam when second | Ava | Ben | Cam | STAR runoff |
+| --- | ---: | ---: | ---: | --- |
+| 1 star | 20 | 19 | 17 | Ben beats Ava 5–4 |
+| 4 stars | 20 | 19 | 38 | Cam beats Ava 5–4 |
+
+**Every ranking stays the same.** Cam gains 21 stars and replaces Ben in the runoff. STAR uses the two highest star totals to pick the finalists, then gives one vote to the higher-scored finalist on each ballot that distinguishes them.
+
+The difference between Ben winning under RCV-IRV and Cam winning under Ranked Robin comes from **how they count rankings**. Predicting STAR’s winner requires **additional information from voters**. See [Preference vs. Support](https://masiarek.github.io/star-voting-library/07_Concepts/scores_and_ranks/preference_vs_support.html) for another example.
+
 ## What if I like two candidates equally?
 
 A **strict ranking** puts one name ahead of the other. An **equal rank** lets you say “I like Ava and Cam equally, and I prefer both to Ben.” Standard U.S. instant runoff ballots generally require distinct ranks. Under [Alaska’s 2022 instructions, page 16](https://www.elections.alaska.gov/doc/mp/2022/2022Primary%26SpecialGeneral.pdf#page=16), marking two names at the same rank creates an overvote that can stop the count there.

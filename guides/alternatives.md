@@ -38,6 +38,8 @@ The forms make different tradeoffs. The five-rank cap is a local choice. A full 
 | 4 stars | 4 stars | Equal support |
 | Blank | 0 stars | Equal support under blank-as-zero rules |
 
+The first two voters both prefer Ava to Ben. The first gives Ava a one-star advantage and the second gives her a five-star advantage. Each still contributes one vote for Ava in the runoff. See [how the same nine rankings can produce two different STAR winners](name.md#what-does-second-place-mean).
+
 If those are the only two candidates, Ava has 15 stars and Ben 12. **Ava wins the runoff 2–1. Two ballots show equal support.** The fourth voter gave each finalist four stars. The fifth added zero to both. Each adds zero to the runoff margin for a different reason. Report the number of equal-score ballots. A tie on the form cannot tell us how strongly the voter felt or whether the tie was intentional.
 
 A [no-preference vote](https://masiarek.github.io/star-voting-library/01_STAR/04_Real_Elections/abstain_bugs/bv11_6xhfp8_full_equal_support.html) in this runoff and an [exhausted ranked ballot](exhaustion.md) can both leave the margin unchanged. The distinction is whether a usable comparison was recorded and what the rules did with the rest of the ballot.
