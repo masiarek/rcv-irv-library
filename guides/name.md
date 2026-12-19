@@ -10,11 +10,11 @@ In U.S. election guides, “RCV” often means instant runoff. [Graham-Squire an
 | --- | --- |
 | Eliminate one candidate at a time | **Instant runoff (RCV-IRV)** drops the candidate with the fewest current first choices. Coombs uses the most last choices. |
 | Compare every pair | **[Ranked Robin](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/ranked_robin.html)**, **[Ranked Pairs](pairs.md#why-a-wins-a-cycle)**, **[Schulze](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/cycle_resolution.html#the-cycle-resolution-methods-same-ballots-different-rule)** and **[Condorcet Minimax](https://masiarek.github.io/star-voting-library/07_Concepts/voting_paradoxes/minimax.html)** elect a candidate who beats every rival head-to-head whenever one exists. |
-| Give points for rank | **Borda count** awards more points for higher positions. |
+| Give points for rank | **[Borda count](https://masiarek.github.io/star-voting-library/06_Other/other_ranked_methods/borda.html)** awards more points for higher positions. |
 | Include more ranks until someone has a majority | **Bucklin** counts first choices, then first and second choices together, and continues as needed. |
 | Fill several seats by transferring votes | **Single transferable vote (STV)** uses a threshold for election and transfers surplus votes and votes for eliminated candidates. |
 
-**STAR Voting** uses scores from zero to five stars. **Approval Voting** lets you mark each candidate you approve. Both let you support several candidates without submitting an ordered list. We describe them separately from ranked voting.
+**STAR Voting** uses scores from zero to five stars. **[Approval Voting](https://masiarek.github.io/star-voting-library/04_Approval/01_Learn/approval_voting.html)** lets you mark each candidate you approve. Both let you support several candidates without submitting an ordered list. We describe them separately from ranked voting.
 
 You can like rankings and disagree with a particular count. I favor **equal ranks** because they let voters express a tie. I also favor comparing candidates head-to-head. The next example shows why those are two separate decisions.
 
@@ -64,7 +64,7 @@ The name was already in use in [San Francisco’s 2004 election](https://archive
 
 ## Other ways to count rankings
 
-Keep the nine rankings above. With **Borda**, award two points for first, one for second and zero for third. Cam gets 11 points, Ava 8 and Ben 8. With **Bucklin**, no one has five first choices. Counting the first two ranks on each ballot gives Cam 9, Ben 5 and Ava 4. Under the version choosing the largest total at that depth, Cam wins.
+Keep the nine rankings above. With **[Borda](https://masiarek.github.io/star-voting-library/06_Other/other_ranked_methods/borda.html)**, award two points for first, one for second and zero for third. Cam gets 11 points, Ava 8 and Ben 8. With **Bucklin**, no one has five first choices. Counting the first two ranks on each ballot gives Cam 9, Ben 5 and Ava 4. Under the version choosing the largest total at that depth, Cam wins.
 
 The methods agree about Cam here for different reasons. They can disagree on other ballots. Compare [elimination rules including Coombs](https://pref-voting.readthedocs.io/en/stable/iterative_methods.html), [how Ranked Pairs handles a cycle](pairs.md) and [how the ballot rules affect what voters can express](ballot-usability.md).
 
