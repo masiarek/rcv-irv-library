@@ -28,7 +28,7 @@ C is a special case of B. A lower preference can go unused on a winner's ballot 
 
 For D and E, apply the local rule when the mark is reached. An overvote further down the ballot might never be reached. A skipped rank might be allowed. Record a first-round blank separately from a ballot that later stopped transferring. Repeated names need their [own rule](rules.md).
 
-For F and G, a full set of spaces and a short list are observable. Whether someone wanted to name another candidate usually is not. Ask what extra preference the voter wanted to express, whether the form allowed it and whether the count ever compared those two candidates.
+For F and G, a full set of spaces and a short list are observable. Whether someone wanted to name another candidate usually is not. [Compare FairVote’s two categories](fairvote.md#how-often-do-voters-run-out-of-ranks). Ask what extra preference the voter wanted to express, whether the form allowed it and whether the count ever compared those two candidates.
 
 ## A useful test for a claim about intent
 

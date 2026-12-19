@@ -14,10 +14,10 @@
 </div></header>
 <main id="main"><div class="frame article">
 <aside><div class="rail"><a class="back" href="index.html#guides">← All guides</a>
-<nav aria-label="In this guide"><p class="eyebrow">In this guide</p><a href="#does-my-next-choice-get-my-vote">Does my next choice get my vote?</a><a href="#does-ranking-more-people-guarantee-a-final-vote">Does ranking more people guarantee a final vote?</a><a href="#does-the-winner-have-a-majority">Does the winner have a majority?</a><a href="#can-a-losing-candidate-change-the-winner">Can a losing candidate change the winner?</a><a href="#is-it-safe-to-add-a-backup">Is it safe to add a backup?</a><a href="#what-i-would-change">What I would change</a></nav>
+<nav aria-label="In this guide"><p class="eyebrow">In this guide</p><a href="#does-my-next-choice-get-my-vote">Does my next choice get my vote?</a><a href="#does-ranking-more-people-guarantee-a-final-vote">Does ranking more people guarantee a final vote?</a><a href="#how-often-do-voters-run-out-of-ranks">How often do voters run out of ranks?</a><a href="#does-the-winner-have-a-majority">Does the winner have a majority?</a><a href="#can-a-losing-candidate-change-the-winner">Can a losing candidate change the winner?</a><a href="#is-it-safe-to-add-a-backup">Is it safe to add a backup?</a><a href="#what-i-would-change">What I would change</a></nav>
 <a class="source" href="https://github.com/masiarek/rcv-irv-library/blob/main/guides/fairvote.md">Page source ↗</a></div></aside>
 <article>
-<div class="kicker"><span>Start here</span> <span>4 min read</span></div>
+<div class="kicker"><span>Start here</span> <span>5 min read</span></div>
 <h1>Which FairVote claims hold up?</h1><p class="intro">Losing your first choice doesn’t guarantee a vote for your second. A winner can earn a majority of the votes still active and fall short of half the original total. Even with complete rankings, the count can eliminate a candidate who would beat every rival head-to-head.</p>
 <p>These are checks of specific statements about single-winner <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a>. FairVote's short explanations and its detailed research sometimes say different things. The verdicts below apply to the claims as identified.</p>
 <h2 id="does-my-next-choice-get-my-vote">Does my next choice get my vote?</h2>
@@ -34,7 +34,35 @@
 <p>The FAQ also says a second choice can count <strong>only if</strong> the first is eliminated. For valid, distinct rankings in this example that condition is correct. It tells us when a transfer is possible. It cannot guarantee one.</p>
 <h2 id="does-ranking-more-people-guarantee-a-final-vote">Does ranking more people guarantee a final vote?</h2>
 <p><strong>False if read as a guarantee.</strong> <a href="https://fairvote.org/report/ranked-choice-voting-candidate-strategy-guide/">FairVote’s candidate guide</a> tells candidates that ranking more people ensures the vote matters in the final outcome. An early vote can matter by determining who is eliminated. That is different from having a vote <em>between the finalists</em>. On the three-rank form above, adding both Dee and Eli to Cam still leaves the final blank.</p>
-<p>FairVote <a href="https://fairvote.org/resources/data-on-rcv/">explicitly identifies ranking limits</a> as a reason for inactivity. Its categories distinguish full lists, shorter lists and errors. I would publish those counts without assuming everyone who stopped early intended to abstain. The marks alone cannot answer that question.</p>
+<h2 id="how-often-do-voters-run-out-of-ranks">How often do voters run out of ranks?</h2>
+<p><a href="https://fairvote.org/resources/data-on-rcv/">FairVote’s research page</a> explicitly identifies ranking limits as a cause of inactivity. For U.S. single-winner elections from 2004 through 2024, it reports the average share of ballots that became inactive for each reason.</p>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Races with full ballot data</th>
+<th style="text-align: right;">Shorter lists</th>
+<th style="text-align: right;">All available ranks used</th>
+<th style="text-align: right;">Ballot error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>400 races with at least three candidates, including single-round wins</td>
+<td style="text-align: right;">4.5%</td>
+<td style="text-align: right;">1.2%</td>
+<td style="text-align: right;">0.06%</td>
+</tr>
+<tr>
+<td>More than 200 races requiring multiple rounds</td>
+<td style="text-align: right;">7.7%</td>
+<td style="text-align: right;">2.1%</td>
+<td style="text-align: right;">0.1%</td>
+</tr>
+</tbody>
+</table></div>
+<p>FairVote calls the first category <em>voluntary abstention</em> and the second <em>ranking limit</em>. Both require that all ranked candidates have left. The <strong>2.1%</strong> is the reported average for multi-round races. It does not measure how often the winner changed or how many voters wanted a fourth choice.</p>
+<p><strong>My concern is what the labels imply.</strong> A person who stopped after two names may have meant to abstain, misunderstood the form or run out of information. A person who used every space might have stopped there anyway. Record how many spaces were used. Ask voters separately what they wanted to do.</p>
+<p><a href="truncation.html#twenty-five-voters-and-one-missing-column">Try adding a fourth rank</a> to see why the same two inactive ballots can lead to different conclusions.</p>
 <h2 id="does-the-winner-have-a-majority">Does the winner have a majority?</h2>
 <p><strong>The denominator matters.</strong> <a href="https://fairvote.org/ranked-choice-voting-faq/">The FAQ’s majority section</a> acknowledges that a winner can finish below half the original votes. In <a href="maine.html">Maine’s 2018 Second District</a>, Jared Golden had <strong>50.62% of final active votes</strong> and <strong>49.18% of initial active votes</strong>. Calling the first number a majority is accurate. Substituting the second denominator would make it false.</p>
 <p>The same section refers to the winner's “strongest opponent.” If that means the other finalist, the comparison holds in an untied two-person final. If it means the rival most likely to beat the winner head-to-head, the claim fails. In <a href="alaska.html">Alaska’s 2022 special election</a>, Peltola beat Palin in the final. Begich, eliminated earlier, beat Peltola <strong>87,859 to 79,451</strong> in a reconstruction of their direct matchup.</p>
