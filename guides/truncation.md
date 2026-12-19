@@ -24,7 +24,7 @@ Withholding a suffix also differs from [staying home](paradoxes.md). Staying hom
 
 **No, if each voter lists three different candidates correctly and the count ends with two or more still in.** Each voter leaves out just one name. At least one finalist must be on every ballot. With five candidates and three ranks, a voter can leave out both finalists.
 
-Here are ten invented ballots. The letters stand for Ann, Bob, Cal and Don. Read each row from left to right.
+Here are ten invented ballots. The candidates are Ann, Bob, Cal and Don. Read each row from left to right.
 
 | Voter | First | Second | Third |
 | ---: | --- | --- | --- |
@@ -83,6 +83,8 @@ A cap of three on a five-name form leaves two people unranked. A voter can name 
 My preference is to give people room to rank the whole field and let them stop when they run out of preferences. More columns can make a wide grid harder to read. Test the layout with voters. Publish how many active ballots later exhausted after filling every space, separately from shorter lists and mark errors. That would measure how often the cap *could* have mattered.
 
 ## How often does it matter?
+
+[FairVote reports](fairvote.md#how-often-do-voters-run-out-of-ranks) an average of **2.1% inactive due to the ranking limit** in its multi-round sample. That counts ballots. To study changes of **winner**, researchers start with longer ballots and rerun the count with some ranks removed.
 
 [Tomlinson, Ugander and Kleinberg, *Ballot Length in Instant Runoff Voting*](https://arxiv.org/abs/2207.08958) show that with *k* candidates, varying the length of fixed rankings can yield as many as *k* − 1 different winners. The last column cannot change a two-person final when every voter has already ranked all but one name. In their separate sample of 168 elections, about one quarter had a change of winner somewhere across the tested lengths, which include a single first choice. That finding covers many possible limits. The next study asks specifically about three ranks.
 

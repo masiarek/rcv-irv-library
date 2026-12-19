@@ -22,7 +22,20 @@ The FAQ also says a second choice can count **only if** the first is eliminated.
 
 **False if read as a guarantee.** [FairVote’s candidate guide](https://fairvote.org/report/ranked-choice-voting-candidate-strategy-guide/) tells candidates that ranking more people ensures the vote matters in the final outcome. An early vote can matter by determining who is eliminated. That is different from having a vote *between the finalists*. On the three-rank form above, adding both Dee and Eli to Cam still leaves the final blank.
 
-FairVote [explicitly identifies ranking limits](https://fairvote.org/resources/data-on-rcv/) as a reason for inactivity. Its categories distinguish full lists, shorter lists and errors. I would publish those counts without assuming everyone who stopped early intended to abstain. The marks alone cannot answer that question.
+## How often do voters run out of ranks?
+
+[FairVote’s research page](https://fairvote.org/resources/data-on-rcv/) explicitly identifies ranking limits as a cause of inactivity. For U.S. single-winner elections from 2004 through 2024, it reports the average share of ballots that became inactive for each reason.
+
+| Races with full ballot data | Shorter lists | All available ranks used | Ballot error |
+| --- | ---: | ---: | ---: |
+| 400 races with at least three candidates, including single-round wins | 4.5% | 1.2% | 0.06% |
+| More than 200 races requiring multiple rounds | 7.7% | 2.1% | 0.1% |
+
+FairVote calls the first category *voluntary abstention* and the second *ranking limit*. Both require that all ranked candidates have left. The **2.1%** is the reported average for multi-round races. It does not measure how often the winner changed or how many voters wanted a fourth choice.
+
+**My concern is what the labels imply.** A person who stopped after two names may have meant to abstain, misunderstood the form or run out of information. A person who used every space might have stopped there anyway. Record how many spaces were used. Ask voters separately what they wanted to do.
+
+[Try adding a fourth rank](truncation.md#twenty-five-voters-and-one-missing-column) to see why the same two inactive ballots can lead to different conclusions.
 
 ## Does the winner have a majority?
 
