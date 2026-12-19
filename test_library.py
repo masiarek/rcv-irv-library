@@ -71,6 +71,24 @@ class Counts(unittest.TestCase):
         self.check(alt, dict(A=4, B=5))
         self.assertEqual(matrix(alt)["BC"], (7, 2))
 
+    def test_second_choice_scores(self):
+        # Scores in Ava, Ben, Cam order. Only Cam's second-place score varies.
+        for cam, expected, winner in [(1, (20, 19, 17), "B"), (4, (20, 19, 38), "C")]:
+            rows = [(5, 0, cam)] * 4 + [(0, 5, cam)] * 3 + [(0, 2, 5)] * 2
+            orders = Counter(
+                "".join(
+                    "ABC"[i]
+                    for i in sorted(range(3), key=row.__getitem__, reverse=True)
+                )
+                for row in rows
+            )
+            self.assertEqual(orders, {"ACB": 4, "BCA": 3, "CBA": 2})
+            totals = tuple(map(sum, zip(*rows)))
+            self.assertEqual(totals, expected)
+            finalists = sorted(range(3), key=totals.__getitem__)[-2:]
+            votes = Counter("ABC"[max(finalists, key=row.__getitem__)] for row in rows)
+            self.assertEqual(votes, {winner: 5, "A": 4})
+
     def test_post_it_video_and_variation(self):
         # K = Pink and P = Purple. These are possible completions of visible
         # transfers, not claims about rankings hidden under a note.

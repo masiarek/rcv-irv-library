@@ -14,10 +14,10 @@
 </div></header>
 <main id="main"><div class="frame article">
 <aside><div class="rail"><a class="back" href="index.html#guides">← All guides</a>
-<nav aria-label="In this guide"><p class="eyebrow">In this guide</p><a href="#which-methods-fit-under-the-rcv-umbrella">Which methods fit under the RCV umbrella?</a><a href="#same-nine-ballots-three-winners">Same nine ballots, three winners</a><a href="#what-if-i-like-two-candidates-equally">What if I like two candidates equally?</a><a href="#names-you-may-encounter">Names you may encounter</a><a href="#other-ways-to-count-rankings">Other ways to count rankings</a></nav>
+<nav aria-label="In this guide"><p class="eyebrow">In this guide</p><a href="#which-methods-fit-under-the-rcv-umbrella">Which methods fit under the RCV umbrella?</a><a href="#same-nine-ballots-three-winners">Same nine ballots, three winners</a><a href="#what-does-second-place-mean">What does second place mean?</a><a href="#what-if-i-like-two-candidates-equally">What if I like two candidates equally?</a><a href="#names-you-may-encounter">Names you may encounter</a><a href="#other-ways-to-count-rankings">Other ways to count rankings</a></nav>
 <a class="source" href="https://github.com/masiarek/rcv-irv-library/blob/main/guides/name.md">Page source ↗</a></div></aside>
 <article>
-<div class="kicker"><span>Start here</span> <span>5 min read</span></div>
+<div class="kicker"><span>Start here</span> <span>7 min read</span></div>
 <h1>RCV is an umbrella term. Which counting rule do you mean?</h1><p class="intro"><strong>Ranked choice voting (RCV)</strong> is our name for the family of methods that let voters put candidates in order. <strong><a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a></strong> is one member of that family. It uses instant runoff voting to choose a single winner.</p>
 <p>In U.S. election guides, “RCV” often means instant runoff. <a href="https://arxiv.org/pdf/2301.12075#page=2">Graham-Squire and McCune explain this difference in terminology on page 2 of their study</a>. Elsewhere the same label can include multi-seat elections or any method that uses rankings. That makes a question like “Does RCV eliminate the compromise candidate?” hard to answer until we know <strong>how the rankings are counted</strong>.</p>
 <h2 id="which-methods-fit-under-the-rcv-umbrella">Which methods fit under the RCV umbrella?</h2>
@@ -92,6 +92,38 @@
 <li><strong><a href="https://www.equal.vote/ranked_robin">Ranked Robin</a> elects Cam.</strong> Compare each pair using the whole order. Cam beats Ava 5–4 and Ben 6–3. Ben beats Ava 5–4. Cam has two wins, Ben one, Ava none.</li>
 </ol>
 <p>Cam is the <strong>Condorcet winner</strong>, the candidate who would beat every rival one on one. The elimination rule discards Cam before either of those matchups can decide the election. This is a strong reason to prefer Ranked Robin if the goal is to elect such a candidate whenever one exists. <a href="alaska.html">Alaska shows why it matters</a>.</p>
+<h2 id="what-does-second-place-mean">What does second place mean?</h2>
+<p>Seven of the nine voters put Cam second. Was Cam almost as good as their favorite, or barely better than their last choice? Both <strong>RCV-IRV</strong> and <strong>Ranked Robin</strong> use the order on the ballot. Neither asks voters to say how big the gap is.</p>
+<p>Try two hypothetical <strong>STAR Voting</strong> counts. Give each voter’s first choice 5 stars and last choice 0. On the two ballots with Cam first, give Ben 2 stars both times. Change only the score for Cam on the seven ballots with Cam second.</p>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Cam when second</th>
+<th style="text-align: right;">Ava</th>
+<th style="text-align: right;">Ben</th>
+<th style="text-align: right;">Cam</th>
+<th scope="col">STAR runoff</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 star</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">17</td>
+<td>Ben beats Ava 5–4</td>
+</tr>
+<tr>
+<td>4 stars</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">38</td>
+<td>Cam beats Ava 5–4</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Every ranking stays the same.</strong> Cam gains 21 stars and replaces Ben in the runoff. STAR uses the two highest star totals to pick the finalists, then gives one vote to the higher-scored finalist on each ballot that distinguishes them.</p>
+<p>The difference between Ben winning under RCV-IRV and Cam winning under Ranked Robin comes from <strong>how they count rankings</strong>. Predicting STAR’s winner requires <strong>additional information from voters</strong>. See <a href="https://masiarek.github.io/star-voting-library/07_Concepts/scores_and_ranks/preference_vs_support.html">Preference vs. Support</a> for another example.</p>
 <h2 id="what-if-i-like-two-candidates-equally">What if I like two candidates equally?</h2>
 <p>A <strong>strict ranking</strong> puts one name ahead of the other. An <strong>equal rank</strong> lets you say “I like Ava and Cam equally, and I prefer both to Ben.” Standard U.S. instant runoff ballots generally require distinct ranks. Under <a href="https://www.elections.alaska.gov/doc/mp/2022/2022Primary%26SpecialGeneral.pdf#page=16">Alaska’s 2022 instructions, page 16</a>, marking two names at the same rank creates an overvote that can stop the count there.</p>
 <p><a href="https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/ranked_robin.html">Ranked Robin</a> permits equal ranks. On a <strong>separate</strong> ballot marked <strong>Ava = Cam &gt; Ben</strong>, here is everything the count learns.</p>
