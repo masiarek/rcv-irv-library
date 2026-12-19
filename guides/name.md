@@ -9,7 +9,7 @@ In U.S. election guides, “RCV” often means instant runoff. [Graham-Squire an
 | What the count does | Examples |
 | --- | --- |
 | Eliminate one candidate at a time | **Instant runoff (RCV-IRV)** drops the candidate with the fewest current first choices. Coombs uses the most last choices. |
-| Compare every pair | **Ranked Robin**, **Ranked Pairs**, Schulze and Condorcet Minimax elect a candidate who beats every rival head-to-head whenever one exists. |
+| Compare every pair | **[Ranked Robin](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/ranked_robin.html)**, **[Ranked Pairs](pairs.md#why-a-wins-a-cycle)**, **[Schulze](https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/cycle_resolution.html#the-cycle-resolution-methods-same-ballots-different-rule)** and **[Condorcet Minimax](https://masiarek.github.io/star-voting-library/07_Concepts/voting_paradoxes/minimax.html)** elect a candidate who beats every rival head-to-head whenever one exists. |
 | Give points for rank | **Borda count** awards more points for higher positions. |
 | Include more ranks until someone has a majority | **Bucklin** counts first choices, then first and second choices together, and continues as needed. |
 | Fill several seats by transferring votes | **Single transferable vote (STV)** uses a threshold for election and transfers surplus votes and votes for eliminated candidates. |
