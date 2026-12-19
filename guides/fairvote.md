@@ -45,9 +45,31 @@ FairVote calls the first category *voluntary abstention* and the second *ranking
 
 ## Does the winner have a majority?
 
-**[The denominator matters](majority.md).** [The FAQ’s majority section](https://fairvote.org/ranked-choice-voting-faq/) acknowledges that a winner can finish below half the original votes. In [Maine’s 2018 Second District](maine.md), Jared Golden had **50.62% of final active votes** and **49.18% of initial active votes**. Calling the first number a majority is accurate. Substituting the second denominator would make it false.
+**Yes, among the votes still active in an untied final.** [FairVote’s answer](https://fairvote.org/ranked-choice-voting-faq/?section=does-ranked-choice-voting-require-a-majority-to-win) correctly acknowledges that the winner can finish below half the original vote. I would replace “strongest opponent” with **“the other finalist.”** An eliminated rival might have done better against the winner.
 
-The same section refers to the winner's “strongest opponent.” If that means the other finalist, the comparison holds in an untied two-person final. If it means the rival most likely to beat the winner head-to-head, the claim fails. In [Alaska’s 2022 special election](alaska.md), Peltola beat Palin in the final. Begich, eliminated earlier, beat Peltola **87,859 to 79,451** in a reconstruction of their direct matchup.
+### A clearer answer for voters
+
+> In single-winner RCV-IRV, a candidate with more than half the first choices wins immediately. If the count reaches two finalists and they do not tie, the winner has more than half the votes still active. A ballot with no valid choice left between the finalists drops out of that total. The winner can therefore finish with half or less of the original vote and can lose a head-to-head comparison with an eliminated candidate.
+
+### Why the other finalist matters
+
+[Alaska’s August 2022 U.S. House election](alaska.md) illustrates three different questions. Mary Peltola beat Sarah Palin after Nick Begich was eliminated.
+
+| Question | Answer |
+| --- | --- |
+| Did Peltola win a majority against Palin? | **Yes.** She received 91,266 of the 177,292 final active votes, or **51.48%**. |
+| Did that exceed half the votes active in round one? | **No.** The same 91,266 votes were **48.40%** of 188,582. |
+| Would Peltola also beat Begich on those rankings? | **No.** Among ballots expressing a preference between them, Begich led **87,859–79,451**. |
+
+The first two answers use [Alaska’s official count, page 2](https://www.elections.alaska.gov/results/22SSPG/RcvDetailedReport.pdf#page=2). The third uses [a reconstruction of the rankings](clelland.md#the-81456-preferences-that-never-transferred). The official count never paired Begich with Peltola.
+
+[Try the same comparison with nine complete ballots](name.md#same-nine-ballots-three-winners). All nine remain active, yet the winner would lose to an eliminated rival. That can happen independently of [ballot exhaustion](exhaustion.md).
+
+### Can the winner gain votes while the active total falls?
+
+Yes. With a fixed set of ballots, a continuing candidate keeps earlier votes and can gain transfers. Other ballots may run out of choices. In [Maine’s 2018 Second District](maine.md), Jared Golden gained 10,427 votes while the active total fell by 8,253. He won **50.62%** of the final active votes and **49.18%** of the initial active votes.
+
+FairVote’s [81% figure](https://fairvote.org/report/low-turnout-and-high-cost-in-primary-runoffs-1994-2024/) compares vote totals in two separate elections. In 2024, 13 of 16 federal primary runoff winners received fewer votes in the runoff than in the initial primary. That statistic measures a change in vote counts. To check a [majority claim](majority.md), you also need to know which total the percentage uses.
 
 ## Can a losing candidate change the winner?
 

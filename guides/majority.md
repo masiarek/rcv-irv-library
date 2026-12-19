@@ -39,7 +39,7 @@ A valid, strict ranking of **every candidate** always includes the finalists. Su
 | Must the winner get more than half of the original valid votes? | No. In [Utah’s Cottonwood Heights race](utah.md), the winner fell seven votes short of that threshold. |
 | Must the winner beat every rival head-to-head? | No. In the [nine-ballot election](name.md#same-nine-ballots-three-winners), all nine ballots count in the final and Ben wins. Five prefer Cam to Ben. |
 
-**An inactive ballot tells us little about opposition to the winner.** To establish majority opposition, show how voters ranked a specific alternative. The nine-ballot example does exactly that.
+**An inactive ballot tells us little about opposition to the winner.** To establish majority opposition, show how voters ranked a specific alternative. The nine-ballot example does exactly that. [See why FairVote’s phrase “strongest opponent” needs clarification](fairvote.md#does-the-winner-have-a-majority).
 
 ## How often does the gap matter?
 
