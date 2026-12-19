@@ -11,7 +11,7 @@ The team is picking a color. Each voter stacks up to three Post-its, favorite on
 <!-- postit-demo -->
 
 1. **[First choices · 1:11](https://youtu.be/Vte4nly_Neg?t=71)**. Purple has 7, Blue 5, Green 5 and Pink 3. Eleven votes would be a majority of 20. No one has eleven. Pink is last.
-2. **[Take off Pink · 1:23](https://youtu.be/Vte4nly_Neg?t=83)**. One stack reveals Green, another reveals Purple and one has nothing underneath. That last ballot is **exhausted**. Purple now has 8, Green 6 and Blue 5. Ten would win among the 19 active ballots.
+2. **[Take off Pink · 1:23](https://youtu.be/Vte4nly_Neg?t=83)**. One stack reveals Green, another reveals Purple and one has nothing underneath. That last ballot is **[exhausted](exhaustion.md)**. Purple now has 8, Green 6 and Blue 5. Ten would win among the 19 active ballots.
 3. **[Take off Blue · 1:37](https://youtu.be/Vte4nly_Neg?t=97)**. Two votes move to Green and one moves to Purple. The other two voters listed Blue then Pink. Pink is already out. Those two ballots also exhaust.
 4. **[Count the final · 1:52](https://youtu.be/Vte4nly_Neg?t=112)**. Purple beats Green **9–8**. Each of the 20 ballots is accounted for. Nine is **52.9% of 17 active ballots** and **45% of the original 20**. A report that gives only the first percentage hides the change in the total. [Explore both majorities](majority.md).
 
