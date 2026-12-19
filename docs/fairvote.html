@@ -17,7 +17,7 @@
 <nav aria-label="In this guide"><p class="eyebrow">In this guide</p><a href="#is-ranking-easy">Is ranking easy?</a><a href="#does-my-next-choice-get-my-vote">Does my next choice get my vote?</a><a href="#does-ranking-more-people-guarantee-a-final-vote">Does ranking more people guarantee a final vote?</a><a href="#how-often-do-voters-run-out-of-ranks">How often do voters run out of ranks?</a><a href="#does-the-winner-have-a-majority">Does the winner have a majority?</a><a href="#can-a-losing-candidate-change-the-winner">Can a losing candidate change the winner?</a><a href="#is-it-safe-to-add-a-backup">Is it safe to add a backup?</a><a href="#what-i-would-change">What I would change</a></nav>
 <a class="source" href="https://github.com/masiarek/rcv-irv-library/blob/main/guides/fairvote.md">Page source ↗</a></div></aside>
 <article>
-<div class="kicker"><span>Start here</span> <span>6 min read</span></div>
+<div class="kicker"><span>Start here</span> <span>7 min read</span></div>
 <h1>Which FairVote claims hold up?</h1><p class="intro">Losing your first choice doesn’t guarantee a vote for your second. A winner can earn a majority of the votes still active and fall short of half the original total. Even with complete rankings, the count can eliminate a candidate who would beat every rival head-to-head.</p>
 <p>These are checks of specific statements about single-winner <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a>. FairVote's short explanations and its detailed research sometimes say different things. The verdicts below apply to the claims as identified.</p>
 <h2 id="is-ranking-easy">Is ranking easy?</h2>
@@ -67,8 +67,40 @@
 <p><strong>My concern is what the labels imply.</strong> A person who stopped after two names may have meant to abstain, misunderstood the form or run out of information. A person who used every space might have stopped there anyway. Record how many spaces were used. Ask voters separately what they wanted to do.</p>
 <p><a href="truncation.html#twenty-five-voters-and-one-missing-column">Try adding a fourth rank</a> to see why the same two inactive ballots can lead to different conclusions.</p>
 <h2 id="does-the-winner-have-a-majority">Does the winner have a majority?</h2>
-<p><strong><a href="majority.html">The denominator matters</a>.</strong> <a href="https://fairvote.org/ranked-choice-voting-faq/">The FAQ’s majority section</a> acknowledges that a winner can finish below half the original votes. In <a href="maine.html">Maine’s 2018 Second District</a>, Jared Golden had <strong>50.62% of final active votes</strong> and <strong>49.18% of initial active votes</strong>. Calling the first number a majority is accurate. Substituting the second denominator would make it false.</p>
-<p>The same section refers to the winner's “strongest opponent.” If that means the other finalist, the comparison holds in an untied two-person final. If it means the rival most likely to beat the winner head-to-head, the claim fails. In <a href="alaska.html">Alaska’s 2022 special election</a>, Peltola beat Palin in the final. Begich, eliminated earlier, beat Peltola <strong>87,859 to 79,451</strong> in a reconstruction of their direct matchup.</p>
+<p><strong>Yes, among the votes still active in an untied final.</strong> <a href="https://fairvote.org/ranked-choice-voting-faq/?section=does-ranked-choice-voting-require-a-majority-to-win">FairVote’s answer</a> correctly acknowledges that the winner can finish below half the original vote. I would replace “strongest opponent” with <strong>“the other finalist.”</strong> An eliminated rival might have done better against the winner.</p>
+<h3 id="a-clearer-answer-for-voters">A clearer answer for voters</h3>
+<blockquote>
+<p>In single-winner RCV-IRV, a candidate with more than half the first choices wins immediately. If the count reaches two finalists and they do not tie, the winner has more than half the votes still active. A ballot with no valid choice left between the finalists drops out of that total. The winner can therefore finish with half or less of the original vote and can lose a head-to-head comparison with an eliminated candidate.</p>
+</blockquote>
+<h3 id="why-the-other-finalist-matters">Why the other finalist matters</h3>
+<p><a href="alaska.html">Alaska’s August 2022 U.S. House election</a> illustrates three different questions. Mary Peltola beat Sarah Palin after Nick Begich was eliminated.</p>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Question</th>
+<th scope="col">Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Did Peltola win a majority against Palin?</td>
+<td><strong>Yes.</strong> She received 91,266 of the 177,292 final active votes, or <strong>51.48%</strong>.</td>
+</tr>
+<tr>
+<td>Did that exceed half the votes active in round one?</td>
+<td><strong>No.</strong> The same 91,266 votes were <strong>48.40%</strong> of 188,582.</td>
+</tr>
+<tr>
+<td>Would Peltola also beat Begich on those rankings?</td>
+<td><strong>No.</strong> Among ballots expressing a preference between them, Begich led <strong>87,859–79,451</strong>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first two answers use <a href="https://www.elections.alaska.gov/results/22SSPG/RcvDetailedReport.pdf#page=2">Alaska’s official count, page 2</a>. The third uses <a href="clelland.html#the-81456-preferences-that-never-transferred">a reconstruction of the rankings</a>. The official count never paired Begich with Peltola.</p>
+<p><a href="name.html#same-nine-ballots-three-winners">Try the same comparison with nine complete ballots</a>. All nine remain active, yet the winner would lose to an eliminated rival. That can happen independently of <a href="exhaustion.html">ballot exhaustion</a>.</p>
+<h3 id="can-the-winner-gain-votes-while-the-active-total-falls">Can the winner gain votes while the active total falls?</h3>
+<p>Yes. With a fixed set of ballots, a continuing candidate keeps earlier votes and can gain transfers. Other ballots may run out of choices. In <a href="maine.html">Maine’s 2018 Second District</a>, Jared Golden gained 10,427 votes while the active total fell by 8,253. He won <strong>50.62%</strong> of the final active votes and <strong>49.18%</strong> of the initial active votes.</p>
+<p>FairVote’s <a href="https://fairvote.org/report/low-turnout-and-high-cost-in-primary-runoffs-1994-2024/">81% figure</a> compares vote totals in two separate elections. In 2024, 13 of 16 federal primary runoff winners received fewer votes in the runoff than in the initial primary. That statistic measures a change in vote counts. To check a <a href="majority.html">majority claim</a>, you also need to know which total the percentage uses.</p>
 <h2 id="can-a-losing-candidate-change-the-winner">Can a losing candidate change the winner?</h2>
 <p><strong>Yes.</strong> The <a href="https://fairvote.org/report/ranked-choice-voting-candidate-strategy-guide/">candidate guide</a> dismisses concerns about spoilers. In <a href="name.html">this nine-voter example</a>, Ben wins. Remove Ava, who lost, leaving everyone's other preferences unchanged. Cam beats Ben <strong>6–3</strong>. Every voter had ranked everyone. Reducing ballot errors or printing more columns could never fix this example.</p>
 <p><a href="https://fairvote.org/defining-the-spoiler-effect/">FairVote defines a spoiler more narrowly</a>, around splitting a majority bloc. There is real protection when more than half the voters rank every member of their group above everyone outside it. Their votes can stay within the group until one member wins. In our example, the four Ava voters prefer Cam to Ben, while the two Cam voters prefer Ben to Ava. They do not form such a bloc. Name the test before declaring the problem solved.</p>
