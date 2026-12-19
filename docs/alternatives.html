@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What if two candidates are equally good? · RCV-IRV Library</title>
+<meta name="description" content="Compare equal ranks, STAR scores, the automatic runoff and Ranked Robin.">
+<link rel="canonical" href="https://masiarek.github.io/rcv-irv-library/alternatives.html"><meta name="theme-color" content="#124e47">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="library.css">
+<script defer src="library.js"></script></head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame mast">
+<a class="brand" href="index.html"><img src="mark.svg" width="34" height="34" alt="">RCV-IRV Library</a>
+<nav aria-label="Main"><a href="index.html#guides">All guides</a><a href="fairvote.html">FairVote claims</a><a href="audits.html">Local counts</a><a href="glossary.html">Glossary</a></nav>
+</div></header>
+<main id="main"><div class="frame article">
+<aside><div class="rail"><a class="back" href="index.html#guides">← All guides</a>
+<nav aria-label="In this guide"><p class="eyebrow">In this guide</p><a href="#nine-candidates-five-ranks">Nine candidates, five ranks</a><a href="#equal-scores-in-the-automatic-runoff">Equal scores in the automatic runoff</a><a href="#how-should-we-count-rankings">How should we count rankings?</a><a href="#would-star-have-changed-alaska">Would STAR have changed Alaska?</a><a href="#would-opposite-ballots-cancel">Would opposite ballots cancel?</a></nav>
+<a class="source" href="https://github.com/masiarek/rcv-irv-library/blob/main/guides/alternatives.md">Page source ↗</a></div></aside>
+<article>
+<div class="kicker"><span>Alternatives and verification</span> <span>6 min read</span></div>
+<h1>What if two candidates are equally good?</h1><p class="intro">Imagine two equally good first choices and a third candidate you like less. Writing <strong>Ava = Cam &gt; Ben</strong> says exactly that. I favor equal ranks because asking for a strict order here makes the voter invent a difference or leave someone out.</p>
+<p>A typical U.S. <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a> form for instant runoff treats that tie as an overvote. <a href="https://www.equal.vote/ranked_robin">Ranked Robin</a> accepts it. This ballot helps Ava against Ben and Cam against Ben. It takes no side between Ava and Cam.</p>
+<h2 id="nine-candidates-five-ranks">Nine candidates, five ranks</h2>
+<p>Compare two invented forms with the <strong>same nine names</strong>. On the left, the rule allows five different candidates. On the right, a STAR voter can give each name a score of zero to five stars. The five names on the left keep their order on the right. Francisco can now share Ben’s score.</p>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Candidate</th>
+<th style="text-align: right;">Five-rank form</th>
+<th style="text-align: right;">STAR score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Abby</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">0 stars</td>
+</tr>
+<tr>
+<td>Ben</td>
+<td style="text-align: right;">5th</td>
+<td style="text-align: right;">1 star</td>
+</tr>
+<tr>
+<td>Carmen</td>
+<td style="text-align: right;">3rd</td>
+<td style="text-align: right;">3 stars</td>
+</tr>
+<tr>
+<td>DeAndre</td>
+<td style="text-align: right;">2nd</td>
+<td style="text-align: right;">4 stars</td>
+</tr>
+<tr>
+<td>Eric</td>
+<td style="text-align: right;">4th</td>
+<td style="text-align: right;">2 stars</td>
+</tr>
+<tr>
+<td>Francisco</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">1 star</td>
+</tr>
+<tr>
+<td>Graham</td>
+<td style="text-align: right;">1st</td>
+<td style="text-align: right;">5 stars</td>
+</tr>
+<tr>
+<td>Hector</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">0 stars</td>
+</tr>
+<tr>
+<td>Irma</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">0 stars</td>
+</tr>
+</tbody>
+</table></div>
+<p>If Francisco and Abby reach the final, the left ballot has run out of names. The right ballot favors Francisco by <strong>one runoff vote</strong>. The voter could not record that comparison on the left while keeping the other five names. If Abby and Irma advance, those two zeroes express <strong>no preference between the finalists</strong>.</p>
+<p>The forms make different tradeoffs. The five-rank cap is a local choice. A full nine-rank form can distinguish nine levels. STAR has six levels, so a voter who wants nine distinct positions must give some candidates the same score. The five-rank form also forces a choice between Ben and Francisco if the voter wants to put both in fifth place. Equal ranks would let them share it.</p>
+<p><a href="https://clayshentrup.medium.com/star-voting-is-simpler-than-irv-84b8990986f2">Clay Shentrup’s argument about simplicity</a> highlights width and repeated counting. On a grid, nine candidates with nine ranks give 81 possible bubbles. Five ranks give 45. Six STAR scores give 54. These are printed positions, not the number of marks a voter makes. Counting bubbles cannot tell us which task voters find easiest. See the <a href="https://masiarek.github.io/star-voting-library/07_Concepts/scores_and_ranks/ballot_expressiveness_measured.html">guide to ballot expressiveness</a> and <a href="marks.html">evidence on ballot errors</a>.</p>
+<h2 id="equal-scores-in-the-automatic-runoff">Equal scores in the automatic runoff</h2>
+<p><a href="https://www.starvoting.org/voters_guide">STAR Voting</a> means <strong>Score Then Automatic Runoff</strong>. Add the stars for each candidate. The two highest totals advance. Read the same ballots again and compare only those two scores. The finalist preferred on more ballots wins, subject to the published tie rule.</p>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Ava</th>
+<th style="text-align: right;">Ben</th>
+<th scope="col">Contribution to their runoff</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">5 stars</td>
+<td style="text-align: right;">4 stars</td>
+<td>One for Ava</td>
+</tr>
+<tr>
+<td style="text-align: right;">5 stars</td>
+<td style="text-align: right;">0 stars</td>
+<td>One for Ava</td>
+</tr>
+<tr>
+<td style="text-align: right;">1 star</td>
+<td style="text-align: right;">4 stars</td>
+<td>One for Ben</td>
+</tr>
+<tr>
+<td style="text-align: right;">4 stars</td>
+<td style="text-align: right;">4 stars</td>
+<td>Equal support</td>
+</tr>
+<tr>
+<td style="text-align: right;">Blank</td>
+<td style="text-align: right;">0 stars</td>
+<td>Equal support under blank-as-zero rules</td>
+</tr>
+</tbody>
+</table></div>
+<p>If those are the only two candidates, Ava has 15 stars and Ben 12. <strong>Ava wins the runoff 2–1. Two ballots show equal support.</strong> The fourth voter gave each finalist four stars. The fifth added zero to both. Each adds zero to the runoff margin for a different reason. Report the number of equal-score ballots. A tie on the form cannot tell us how strongly the voter felt or whether the tie was intentional.</p>
+<p>A <a href="https://masiarek.github.io/star-voting-library/01_STAR/04_Real_Elections/abstain_bugs/bv11_6xhfp8_full_equal_support.html">no-preference vote</a> in this runoff and an <a href="exhaustion.html">exhausted ranked ballot</a> can both leave the margin unchanged. The distinction is whether a usable comparison was recorded and what the rules did with the rest of the ballot.</p>
+<h2 id="how-should-we-count-rankings">How should we count rankings?</h2>
+<p>On the <a href="name.html">nine complete ballots</a>, Cam would beat both rivals, yet is eliminated first. This is the strongest reason I favor <strong>Ranked Robin</strong> over instant runoff. It compares every pair, credits a win to the candidate preferred by more voters in each matchup and elects the candidate with the most wins. A candidate who beats every rival wins outright.</p>
+<p>There may be a <strong>cycle</strong>. Ava beats Ben, Ben beats Cam and Cam beats Ava. Now all three have one win. The election needs a tie procedure. Other <a href="https://pref-voting.readthedocs.io/en/latest/margin_based_methods.html">Condorcet methods</a> make different choices in that situation.</p>
+<ul>
+<li><a href="pairs.html">Ranked Pairs</a> keeps stronger victories first and skips any that would close a loop.</li>
+<li><strong>Minimax by margins</strong> chooses the candidate whose worst defeat is smallest.</li>
+<li><strong>Schulze</strong> compares the strongest paths of victories between rivals. A path is only as strong as its weakest victory.</li>
+</ul>
+<p>All three can use local head-to-head counts. <a href="audits.html">STAR Voting and Ranked Robin also let precincts publish totals anyone can add</a>.</p>
+<h2 id="would-star-have-changed-alaska">Would STAR have changed Alaska?</h2>
+<p>The <a href="alaska.html">Alaska rankings</a> cannot tell us what scores voters would have given. We can prove the ambiguity by constructing two sets of scores that preserve every ordering in the published three-person profile.</p>
+<p>In both exercises, give the first name five stars and the last or omitted names zero. Give a second name four stars except when it is Begich. On the 81,456 ballots with Begich second, try one star and then two.</p>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Begich when second</th>
+<th style="text-align: right;">Begich total</th>
+<th style="text-align: right;">Palin total</th>
+<th style="text-align: right;">Peltola total</th>
+<th scope="col">Automatic runoff</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 star</td>
+<td style="text-align: right;">350,506</td>
+<td style="text-align: right;">421,657</td>
+<td style="text-align: right;">455,471</td>
+<td>Peltola beats Palin 91,266–86,026</td>
+</tr>
+<tr>
+<td>2 stars</td>
+<td style="text-align: right;">431,962</td>
+<td style="text-align: right;">421,657</td>
+<td style="text-align: right;">455,471</td>
+<td>Begich beats Peltola 87,859–79,451</td>
+</tr>
+</tbody>
+</table></div>
+<p>One extra star per affected ballot changes who advances. <strong>Both are hypothetical.</strong> Even though voters' orders stay the same, their scores can lead to different elections. A claim that STAR certainly would have elected Begich goes beyond the data.</p>
+<h2 id="would-opposite-ballots-cancel">Would opposite ballots cancel?</h2>
+<p>The Equal Vote Coalition proposes a <a href="https://www.equal.vote/equalvote">test of balance</a>. One instructive check is to add a ranking and its exact reverse. Every head-to-head margin stays unchanged. In STAR, pairing each score with five minus that score adds five stars per candidate and cancels the pairwise margins. This describes the main count before any special tiebreaker.</p>
+<p>Try adding 5,164 ballots each for <strong>Begich → Palin → Peltola</strong> and <strong>Peltola → Palin → Begich</strong> to the Alaska reconstruction. All pairwise margins stay fixed. First choices become Begich 58,974, Palin 58,973 and Peltola 80,963. Palin goes out by one vote. Begich wins 93,023–84,615. Previously Peltola won.</p>
+<p>This exercise tests cancellation by exact reverses. It is a claim about arithmetic. The legal meaning of equal voting rights is a <a href="claims.html">separate question</a>.</p>
+<div class="next"><span class="eyebrow">Read next</span><a href="audits.html">Which votes can a precinct count locally? →</a></div>
+</article></div></main>
+<footer><div class="frame"><div><b>RCV-IRV Library</b><p>An independent guide to single-winner instant runoff.</p></div>
+<nav aria-label="More"><a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">Terminology</a><a href="https://github.com/masiarek/rcv-irv-library">GitHub</a><a href="https://github.com/masiarek/rcv-irv-library/issues">Suggest a correction</a></nav></div></footer>
+</body></html>

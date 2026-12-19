@@ -1,0 +1,35 @@
+<section class="hero">
+<div class="frame opening">
+<div class="lead">
+<p class="eyebrow">A critical guide to ranked voting</p>
+<h1>Where instant<br>runoff falls short</h1>
+<p>Every voter ranks every candidate. Nobody makes a mistake. The one candidate who would beat each rival head-to-head still loses.</p>
+<p>How can that happen? Try the same nine ballots with three different counting rules.</p>
+<div class="actions"><a class="primary" href="fairvote.html">Check FairVote’s claims <span>→</span></a><a href="exhaustion.html">Follow one ballot</a></div>
+</div>
+<div class="demo">
+<div class="demo-head"><h2>Nine ballots, three winners</h2><span class="eyebrow">Example</span></div>
+<table aria-label="Nine fictional ballots">
+<thead><tr><th>Voters</th><th>1st</th><th>2nd</th><th>3rd</th></tr></thead>
+<tbody>
+<tr><th scope="row">4</th><td>Ava</td><td>Cam</td><td>Ben</td></tr>
+<tr><th scope="row">3</th><td>Ben</td><td>Cam</td><td>Ava</td></tr>
+<tr><th scope="row">2</th><td>Cam</td><td>Ben</td><td>Ava</td></tr>
+</tbody></table>
+<div class="choices" role="group" aria-label="Choose a counting rule" hidden>
+<button aria-pressed="true" data-pick="irv">RCV-IRV</button>
+<button aria-pressed="false" data-pick="robin">Ranked Robin</button>
+<button aria-pressed="false" data-pick="one">Choose one</button>
+</div>
+<div class="outcome" aria-live="polite" aria-atomic="true">
+<div data-rule="irv"><strong>Ben wins 5–4</strong><p>Cam has the fewest first choices. Both Cam ballots move to Ben, giving him five votes.</p></div>
+<div data-rule="robin" hidden><strong>Cam wins both matchups</strong><p>Cam beats Ava 5–4 and Ben 6–3. Each ballot counts in every head-to-head comparison.</p></div>
+<div data-rule="one" hidden><strong>Ava wins with 4 of 9</strong><p>Count only first choices. Ava has four votes, Ben has three and Cam has two.</p></div>
+</div>
+<a class="work" href="name.html">Check all three calculations →</a>
+</div></div></section>
+<div id="guides" class="frame directory">
+<div class="dir-head"><div><h2>Browse the library</h2>
+<p><a href="@TERMS@">RCV-IRV</a> means instant runoff. We use RCV for ranked choice voting more broadly.</p></div>
+<div id="find" hidden><label for="search">Search the guides</label><input id="search" type="search" placeholder="Try “ranking limit”" autocomplete="off"></div></div>
+<p id="matches" role="status"></p>

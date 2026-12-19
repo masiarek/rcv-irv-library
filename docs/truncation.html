@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can a three-rank limit change the winner? · RCV-IRV Library</title>
+<meta name="description" content="Ten voters reveal a tie. With five candidates, two missing fourth choices turn a win into a loss.">
+<link rel="canonical" href="https://masiarek.github.io/rcv-irv-library/truncation.html"><meta name="theme-color" content="#124e47">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="library.css">
+<script defer src="library.js"></script></head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame mast">
+<a class="brand" href="index.html"><img src="mark.svg" width="34" height="34" alt="">RCV-IRV Library</a>
+<nav aria-label="Main"><a href="index.html#guides">All guides</a><a href="fairvote.html">FairVote claims</a><a href="audits.html">Local counts</a><a href="glossary.html">Glossary</a></nav>
+</div></header>
+<main id="main"><div class="frame article">
+<aside><div class="rail"><a class="back" href="index.html#guides">← All guides</a>
+<nav aria-label="In this guide"><p class="eyebrow">In this guide</p><a href="#are-the-blue-and-yellow-boxes-the-same">Are the blue and yellow boxes the same?</a><a href="#choice-constraint-or-both">Choice, constraint or both?</a><a href="#can-three-ranks-run-out-with-four-candidates">Can three ranks run out with four candidates?</a><a href="#twenty-five-voters-and-one-missing-column">Twenty-five voters and one missing column</a><a href="#what-a-shorter-ballot-costs">What a shorter ballot costs</a><a href="#how-often-does-it-matter">How often does it matter?</a></nav>
+<a class="source" href="https://github.com/masiarek/rcv-irv-library/blob/main/guides/truncation.md">Page source ↗</a></div></aside>
+<article>
+<div class="kicker"><span>Ballot limits and exhaustion</span> <span>7 min read</span></div>
+<h1>Can a three-rank limit change the winner?</h1><p class="intro">Yes. A voter can fill every space correctly and still have a fourth preference that would change the result. A ranking cap hides how often that happens.</p>
+<p>A <strong>truncated</strong> ballot lists only part of the field. In <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a>, a short list can keep counting as long as a usable name remains. <strong>Exhaustion</strong> is the later event when no usable choice remains. A ballot can be short from the start and never exhaust.</p>
+<p>A <strong>ranking limit</strong> (also called <em>ballot length</em>) is the number of places the form gives you. A rule against sharing a rank is a separate restriction. The two together mean five columns can hold at most five names. <a href="alternatives.html">Compare nine candidates on two forms</a>.</p>
+<h2 id="are-the-blue-and-yellow-boxes-the-same">Are the blue and yellow boxes the same?</h2>
+<p><strong>No.</strong> Use the final tally to tell them apart. In the <a href="exhaustion.html#blue">blue example</a>, the ballot adds one vote to the runner-up. Its backups never receive a transfer. In the <a href="exhaustion.html#yellow">yellow example</a>, every ranked name is out and the ballot adds nothing to either final total. Both voters used every available space. Only yellow exhausted.</p>
+<p>Use <strong>“exhausted after using all available ranks”</strong> when that is all the records show. Use <strong>“ranking-limit exhaustion”</strong> when the limit prevented an additional choice the voter wanted to make. A full row of marks alone cannot establish intent.</p>
+<h2 id="choice-constraint-or-both">Choice, constraint or both?</h2>
+<ul>
+<li><strong>Voluntary truncation.</strong> The form has room, and the voter chooses to stop. Listing just one candidate is often called bullet voting.</li>
+<li><strong>Involuntary truncation.</strong> The voter would list another candidate if the form allowed it. Seeing all the available slots filled shows the cap was reached. It does not establish what else that voter wanted.</li>
+<li><strong>Strategic truncation.</strong> A voter deliberately withholds lower names to change the outcome. In ordinary single-winner instant runoff with fixed rules, deleting a suffix cannot help an earlier choice. The ballots act identically until those earlier choices are gone. Reordering the top names in response to a cap is a different strategy.</li>
+</ul>
+<p>Withholding a suffix also differs from <a href="paradoxes.html">staying home</a>. Staying home changes the first count.</p>
+<h2 id="can-three-ranks-run-out-with-four-candidates">Can three ranks run out with four candidates?</h2>
+<p><strong>No, if each voter lists three different candidates correctly and the count ends with two or more still in.</strong> Each voter leaves out just one name. At least one finalist must be on every ballot. With five candidates and three ranks, a voter can leave out both finalists.</p>
+<p>Here are ten invented ballots. The letters stand for Ann, Bob, Cal and Don. Read each row from left to right.</p>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Voter</th>
+<th scope="col">First</th>
+<th scope="col">Second</th>
+<th scope="col">Third</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>Ann</td>
+<td>Bob</td>
+<td>Cal</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>Ann</td>
+<td>Cal</td>
+<td>Don</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>Ann</td>
+<td>Don</td>
+<td>Cal</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>Bob</td>
+<td>Ann</td>
+<td>Don</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>Bob</td>
+<td>Don</td>
+<td>Cal</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>Cal</td>
+<td>Ann</td>
+<td>Bob</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>Cal</td>
+<td>Bob</td>
+<td>Ann</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>Cal</td>
+<td>Don</td>
+<td>Ann</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>Don</td>
+<td>Bob</td>
+<td>Cal</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>Don</td>
+<td>Cal</td>
+<td>Ann</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Round 1</strong> gives Ann 3, Bob 2, Cal 3 and Don 2. Six votes would win. Bob and Don tie for last. Remove either and the next round also has a tie for last. We can check every path without guessing the election's tie rule.</p>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">First out</th>
+<th scope="col">Round 2</th>
+<th scope="col">Next out</th>
+<th scope="col">Final</th>
+<th style="text-align: right;">Exhausted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bob</td>
+<td>Ann 4, Cal 3, Don 3</td>
+<td>Cal</td>
+<td>Ann 6, Don 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Bob</td>
+<td>Ann 4, Cal 3, Don 3</td>
+<td>Don</td>
+<td>Cal 6, Ann 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Don</td>
+<td>Ann 3, Bob 3, Cal 4</td>
+<td>Ann</td>
+<td>Cal 6, Bob 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Don</td>
+<td>Ann 3, Bob 3, Cal 4</td>
+<td>Bob</td>
+<td>Cal 6, Ann 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Take voter 7 in the first row of results. When Cal leaves, Bob is already out. The ballot goes straight to Ann. <strong>Tie rules can change the winner even though every ballot stays active.</strong> Three paths to Cal and one to Ann are possibilities, not probabilities.</p>
+<h2 id="twenty-five-voters-and-one-missing-column">Twenty-five voters and one missing column</h2>
+<p>This is an invented count. Five candidates compete. Every voter fills three spaces. We also know two voters wanted Ben fourth. No other voter changes a mark.</p>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Voters</th>
+<th scope="col">First</th>
+<th scope="col">Second</th>
+<th scope="col">Third</th>
+<th scope="col">Extra choice if allowed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">9</td>
+<td>Ava</td>
+<td>Ben</td>
+<td>Cam</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>Ben</td>
+<td>Cam</td>
+<td>Ava</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>Cam</td>
+<td>Ava</td>
+<td>Ben</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>Cam</td>
+<td>Dee</td>
+<td>Eli</td>
+<td>Ben</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>Dee</td>
+<td>Ben</td>
+<td>Ava</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td>Eli</td>
+<td>Ben</td>
+<td>Ava</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<ol>
+<li>Eli transfers one vote to Ben, bringing Ben to eight.</li>
+<li>Dee transfers three to Ben. Ben has 11, Ava 9 and Cam 5.</li>
+<li>Cam leaves. Three voters move to Ava. The other two listed Dee and Eli, who have already gone.</li>
+</ol>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Form</th>
+<th style="text-align: right;">Ava</th>
+<th style="text-align: right;">Ben</th>
+<th style="text-align: right;">Inactive</th>
+<th scope="col">Winner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Three ranks</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">2</td>
+<td>Ava</td>
+</tr>
+<tr>
+<td>Fourth rank available</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">0</td>
+<td>Ben</td>
+</tr>
+</tbody>
+</table></div>
+<div class="limit" hidden>
+  <label for="extra">How many of those two voters add Ben fourth?</label>
+  <select id="extra">
+    <option value="0">Neither voter adds Ben</option>
+    <option value="1">One voter adds Ben</option>
+    <option value="2">Both voters add Ben</option>
+  </select>
+  <output for="extra" id="extra-total" aria-live="polite"></output>
+</div>
+
+
+<p>Here the lost preference is known by construction. In a real count with the same margin, the two voters could prefer Ava, split their support, favor Ben or decline to choose. Even an exhaustion total larger than the margin <strong>does not prove a reversal</strong>.</p>
+<h2 id="what-a-shorter-ballot-costs">What a shorter ballot costs</h2>
+<p>A cap of three on a five-name form leaves two people unranked. A voter can name a third choice they know is unlikely to survive, or reserve that space for a candidate more likely to reach the final. The design can force that decision before any count begins.</p>
+<p>My preference is to give people room to rank the whole field and let them stop when they run out of preferences. More columns can make a wide grid harder to read. Test the layout with voters. Publish how many active ballots later exhausted after filling every space, separately from shorter lists and mark errors. That would measure how often the cap <em>could</em> have mattered.</p>
+<h2 id="how-often-does-it-matter">How often does it matter?</h2>
+<p><a href="https://arxiv.org/abs/2207.08958">Tomlinson, Ugander and Kleinberg, <em>Ballot Length in Instant Runoff Voting</em></a> show that with <em>k</em> candidates, varying the length of fixed rankings can yield as many as <em>k</em> − 1 different winners. The last column cannot change a two-person final when every voter has already ranked all but one name. In their separate sample of 168 elections, about one quarter had a change of winner somewhere across the tested lengths, which include a single first choice. That finding covers many possible limits. The next study asks specifically about three ranks.</p>
+<p><a href="https://link.springer.com/article/10.1007/s11127-019-00723-2">Kilgour, Grégoire and Foley</a> simulated four-, five- and six-candidate contests. Their models show that even modest truncation can change winners. Simulations test what can happen under specified assumptions.</p>
+<p><a href="https://arxiv.org/pdf/2306.05966#page=8">Dickerson, Martin and McCune, Table 4</a> shortened recorded rankings without changing their order. With a three-rank cap, the winner matched the unrestricted count in <strong>96.8% of 1,073 eligible comparisons</strong>. With four ranks, agreement was <strong>98.9% of 926</strong>. The denominators differ because some fields are too small for a particular cap to matter.</p>
+<p>The wider dataset of 1,171 contests required more than one round and allowed at least as many ranks as candidates minus one. It includes Scottish multi-seat elections analyzed as single-winner counts. These percentages measure changes of <strong>winner</strong>, not the share of exhausted ballots. They cannot measure how people would rewrite their top choices if the rules changed. See the <a href="https://github.com/martinerin/TruncatedVoting">authors’ calculation code</a>.</p>
+<p>Compare the <a href="exhaustion.html#yellow">yellow ballot</a> where adding a rank changes the tally but leaves the winner in place.</p>
+<div class="next"><span class="eyebrow">Read next</span><a href="intent.html">Did the count respect my ballot? →</a></div>
+</article></div></main>
+<footer><div class="frame"><div><b>RCV-IRV Library</b><p>An independent guide to single-winner instant runoff.</p></div>
+<nav aria-label="More"><a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">Terminology</a><a href="https://github.com/masiarek/rcv-irv-library">GitHub</a><a href="https://github.com/masiarek/rcv-irv-library/issues">Suggest a correction</a></nav></div></footer>
+</body></html>

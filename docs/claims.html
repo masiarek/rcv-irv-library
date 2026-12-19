@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is instant runoff worse than choose-one voting? · RCV-IRV Library</title>
+<meta name="description" content="A timestamped check of a video arguing for first past the post over instant runoff.">
+<link rel="canonical" href="https://masiarek.github.io/rcv-irv-library/claims.html"><meta name="theme-color" content="#124e47">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="library.css">
+<script defer src="library.js"></script></head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame mast">
+<a class="brand" href="index.html"><img src="mark.svg" width="34" height="34" alt="">RCV-IRV Library</a>
+<nav aria-label="Main"><a href="index.html#guides">All guides</a><a href="fairvote.html">FairVote claims</a><a href="audits.html">Local counts</a><a href="glossary.html">Glossary</a></nav>
+</div></header>
+<main id="main"><div class="frame article">
+<aside><div class="rail"><a class="back" href="index.html#guides">← All guides</a>
+<nav aria-label="In this guide"><p class="eyebrow">In this guide</p><a href="#give-each-method-the-same-test">Give each method the same test</a><a href="#check-the-video-by-timestamp">Check the video by timestamp</a><a href="#what-i-would-keep">What I would keep</a></nav>
+<a class="source" href="https://github.com/masiarek/rcv-irv-library/blob/main/guides/claims.md">Page source ↗</a></div></aside>
+<article>
+<div class="kicker"><span>Alternatives and verification</span> <span>3 min read</span></div>
+<h1>Is instant runoff worse than choose-one voting?</h1><p class="intro">It depends on the test. The video <a href="https://www.youtube.com/watch?v=PBydHxxu-IA"><em>Why IRV Is Worse Than FPTP</em></a> raises real problems with exhaustion and counting. Its stronger conclusions about security, political parties and constitutionality need different evidence.</p>
+<p><strong>FPTP</strong> means first past the post, also called choose-one plurality. Whoever gets the most votes wins. <strong><a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a></strong> uses rankings and successive elimination to select a single winner. A fair comparison needs a reason for preferring one result.</p>
+<h2 id="give-each-method-the-same-test">Give each method the same test</h2>
+<p>Suppose four voters rank Ava &gt; Ben &gt; Cam, three rank Ben &gt; Ava &gt; Cam and two rank Cam &gt; Ben &gt; Ava. Choose-one elects Ava on first preferences. Instant runoff drops Cam and elects Ben 5–4. Ben also beats Cam 7–2. A reader who wants the head-to-head winner has a reason to prefer the runoff here.</p>
+<p>Change where voters put their second choices. The <a href="name.html">nine-ballot example</a> keeps the same first-choice totals and elects the same two winners under these rules. Now Cam beats both rivals. Neither method elects Cam. That is a stronger case for comparing all pairs than for returning to choose-one voting.</p>
+<h2 id="check-the-video-by-timestamp">Check the video by timestamp</h2>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Point in the video</th>
+<th scope="col">Assessment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.youtube.com/watch?v=PBydHxxu-IA&amp;t=240s">04:00 · Success rate</a></td>
+<td>The 42.11% figure on the slide concerns which implementations qualify under the speaker's definition. I could not reproduce the original list and denominator. It cannot be read as the fraction of elections that got the winner right.</td>
+</tr>
+<tr>
+<td><a href="https://www.youtube.com/watch?v=PBydHxxu-IA&amp;t=390s">06:30 · Voter satisfaction</a></td>
+<td>Simulation results depend on how preferences, voter strategy and satisfaction are modeled. A model score cannot establish the share of real voters who are satisfied.</td>
+</tr>
+<tr>
+<td><a href="https://www.youtube.com/watch?v=PBydHxxu-IA&amp;t=600s">10:00 · Uncounted votes</a></td>
+<td>A ballot can lose its say in the final. Check <a href="exhaustion.html">where its last vote went</a>. A vote for a losing finalist remains in that final total.</td>
+</tr>
+<tr>
+<td><a href="https://www.youtube.com/watch?v=PBydHxxu-IA&amp;t=960s">16:00 · Precinct counting</a></td>
+<td>First-choice totals miss the transfers. <a href="audits.html">Coordinated local rounds</a> are possible. Timing also depends on when ballots arrive and how officials verify them.</td>
+</tr>
+<tr>
+<td><a href="https://www.youtube.com/watch?v=PBydHxxu-IA&amp;t=1050s">17:30 · Security</a></td>
+<td>Counting location alone cannot establish the security of an election. Ask what independent evidence exists, how officials protected the records and what <a href="audits.html">audit</a> was actually performed.</td>
+</tr>
+<tr>
+<td><a href="https://www.youtube.com/watch?v=PBydHxxu-IA&amp;t=1380s">23:00 · Two parties</a></td>
+<td><a href="alaska.html">Center squeeze</a> can happen. One example cannot predict how parties will organize over years of elections.</td>
+</tr>
+<tr>
+<td><a href="https://www.youtube.com/watch?v=PBydHxxu-IA&amp;t=1620s">27:00 · Constitutionality</a></td>
+<td>A transfer replaces a previous allocation. Each continuing voter has one vote in a round. In <a href="https://cdn.ca9.uscourts.gov/datastore/opinions/2011/05/20/10-17198.pdf"><em>Dudum v. Arntz</em></a> the Ninth Circuit rejected a challenge to San Francisco's particular restricted system. The blanket claim goes beyond that record.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-i-would-keep">What I would keep</h2>
+<p>Compare the extra information needed for each count. Ask what the final percentage measures and whether the head-to-head winner survived. Those are questions a reader can check on the published numbers. The claim that one system always performs worse needs a test, a comparison set and measurements.</p>
+<p>For a second debate, read <a href="https://fairvote.org/report/explaining_fairvote_s_position_on_star_voting/">FairVote's assessment of STAR</a> alongside <a href="https://www.starvoting.org/diane_silver_fairvote">STAR advocates' response to FairVote</a>. A strategy that works on an invented set of ballots demonstrates a possibility. Its frequency in real elections is a separate research question. See <a href="fairvote.html">the direct check of FairVote’s claims</a>.</p>
+<div class="next"><span class="eyebrow">Read next</span><a href="fairvote.html">Which FairVote claims hold up? →</a></div>
+</article></div></main>
+<footer><div class="frame"><div><b>RCV-IRV Library</b><p>An independent guide to single-winner instant runoff.</p></div>
+<nav aria-label="More"><a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">Terminology</a><a href="https://github.com/masiarek/rcv-irv-library">GitHub</a><a href="https://github.com/masiarek/rcv-irv-library/issues">Suggest a correction</a></nav></div></footer>
+</body></html>

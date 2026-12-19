@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can precincts count Ranked Pairs locally? · RCV-IRV Library</title>
+<meta name="description" content="Add 200 voters’ head-to-head results. Resolve a cycle and check the matrix size.">
+<link rel="canonical" href="https://masiarek.github.io/rcv-irv-library/pairs.html"><meta name="theme-color" content="#124e47">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="library.css">
+<script defer src="library.js"></script></head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame mast">
+<a class="brand" href="index.html"><img src="mark.svg" width="34" height="34" alt="">RCV-IRV Library</a>
+<nav aria-label="Main"><a href="index.html#guides">All guides</a><a href="fairvote.html">FairVote claims</a><a href="audits.html">Local counts</a><a href="glossary.html">Glossary</a></nav>
+</div></header>
+<main id="main"><div class="frame article">
+<aside><div class="rail"><a class="back" href="index.html#guides">← All guides</a>
+<nav aria-label="In this guide"><p class="eyebrow">In this guide</p><a href="#two-precincts-200-voters">Two precincts, 200 voters</a><a href="#why-a-wins-a-cycle">Why A wins a cycle</a><a href="#three-pairs-or-six-numbers">Three pairs or six numbers?</a><a href="#can-a-win-both-districts-and-lose-overall">Can A win both districts and lose overall?</a></nav>
+<a class="source" href="https://github.com/masiarek/rcv-irv-library/blob/main/guides/pairs.md">Page source ↗</a></div></aside>
+<article>
+<div class="kicker"><span>Alternatives and verification</span> <span>5 min read</span></div>
+<h1>Can precincts count Ranked Pairs locally?</h1><p class="intro"><strong>Yes.</strong> Each precinct counts how many voters prefer each candidate over each rival. Add the corresponding counts. Then apply Ranked Pairs once to the combined table. Individual ballots can stay in their precincts.</p>
+<p>This is called <strong>second-order precinct summability</strong>. The number of counts grows with the square of the number of candidates. <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a>, the instant runoff count, needs additional information about <a href="audits.html">which ballots transfer after each elimination</a>.</p>
+<h2 id="two-precincts-200-voters">Two precincts, 200 voters</h2>
+<p>Each precinct has 100 voters. In this invented example, A &gt; B &gt; C means a voter prefers A to B and B to C. It also tells us the voter prefers A to C.</p>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Ranking</th>
+<th style="text-align: right;">North</th>
+<th style="text-align: right;">South</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A &gt; B &gt; C</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">27</td>
+</tr>
+<tr>
+<td>A &gt; C &gt; B</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>B &gt; C &gt; A</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">41</td>
+</tr>
+<tr>
+<td>C &gt; A &gt; B</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">22</td>
+</tr>
+</tbody>
+</table></div>
+<p>Count each of the three possible matchups in each precinct. For A over B in North, add 40 + 12 + 14 = 66. Only the 34 voters in the third row prefer B to A.</p>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Matchup</th>
+<th style="text-align: right;">North</th>
+<th style="text-align: right;">South</th>
+<th style="text-align: right;">Combined</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A vs B</td>
+<td style="text-align: right;">66–34</td>
+<td style="text-align: right;">59–41</td>
+<td style="text-align: right;">125–75</td>
+</tr>
+<tr>
+<td>A vs C</td>
+<td style="text-align: right;">52–48</td>
+<td style="text-align: right;">37–63</td>
+<td style="text-align: right;">89–111</td>
+</tr>
+<tr>
+<td>B vs C</td>
+<td style="text-align: right;">74–26</td>
+<td style="text-align: right;">68–32</td>
+<td style="text-align: right;">142–58</td>
+</tr>
+</tbody>
+</table></div>
+<p>A <strong>pairwise matrix</strong> displays the same totals. Read across a row to find how many people prefer that candidate to the candidate at the top of the column.</p>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Preferred candidate</th>
+<th style="text-align: right;">Over A</th>
+<th style="text-align: right;">Over B</th>
+<th style="text-align: right;">Over C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">125</td>
+<td style="text-align: right;">89</td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">142</td>
+</tr>
+<tr>
+<td>C</td>
+<td style="text-align: right;">111</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">—</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="why-a-wins-a-cycle">Why A wins a cycle</h2>
+<p>A beats B, B beats C, and C beats A. Everyone wins once. There is no candidate who beats everyone else. Simply counting victories gives a three-way tie.</p>
+<p>Here we use <a href="https://pref-voting.readthedocs.io/en/latest/margin_based_methods.html">Ranked Pairs by victory margin</a>. <strong>Lock</strong> means keep one candidate ahead of another in the final order. Take the strongest victories first, skipping any that would create a loop.</p>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Order</th>
+<th scope="col">Victory</th>
+<th style="text-align: right;">Margin</th>
+<th scope="col">Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>B over C</td>
+<td style="text-align: right;">142 − 58 = 84</td>
+<td>Keep B ahead of C.</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>A over B</td>
+<td style="text-align: right;">125 − 75 = 50</td>
+<td>Keep A ahead of B.</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>C over A</td>
+<td style="text-align: right;">111 − 89 = 22</td>
+<td>Skip. C → A → B → C would be a loop.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>A wins.</strong> The locked order is A, B, C. All margins differ, so the example needs no rule for equally strong victories. Specify that rule in advance in a real election. Ranked Robin also compares every pair, but its win count needs its own tie procedure here.</p>
+<h2 id="three-pairs-or-six-numbers">Three pairs or six numbers?</h2>
+<p>Both descriptions can be useful. <strong>The support matrix is asymmetric.</strong> A over B is 125. B over A is 75. A <em>margin</em> table has opposite signs, +50 and −50. One signed margin per pair suffices for this margin version with a tie order fixed in advance.</p>
+<p>With strict complete rankings, turnout minus 125 gives the reverse count of 75. With ties or omissions, 200 − 125 could include people with no preference. Keep both directions plus the total number of eligible ballots to report those separately.</p>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Candidates</th>
+<th style="text-align: right;">Pairs or signed margins</th>
+<th style="text-align: right;">Counts in both directions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">90</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">380</td>
+</tr>
+</tbody>
+</table></div>
+<p>For <em>c</em> candidates there are <em>c(c − 1)/2</em> pairs and <em>c(c − 1)</em> directional counts. The number of counters is O(c²). With <em>V</em> voters they use O(c² log₂(V + 1)) bits. Only the digits needed for each count grow with turnout. <a href="https://electowiki.org/wiki/Summability_criterion">More on summability</a>.</p>
+<h2 id="can-a-win-both-districts-and-lose-overall">Can A win both districts and lose overall?</h2>
+<p>Yes, even though the matrices add perfectly. This is the <strong>consistency</strong> or <strong>reinforcement</strong> test. If a rule elects the same winner in two separate groups, must that candidate also win when the groups are combined?</p>
+<p>Take <a href="https://rangevoting.org/CondNonAdd.html">Warren D. Smith’s four-candidate example</a>. Here ABCD abbreviates A &gt; B &gt; C &gt; D.</p>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Voters per district</th>
+<th scope="col">East</th>
+<th scope="col">West</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">3</td>
+<td>ABCD</td>
+<td>ADCB</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>BCAD</td>
+<td>DCAB</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>CABD</td>
+<td>CADB</td>
+</tr>
+</tbody>
+</table></div>
+<p>In East, D is last on every ballot. A beats B 5–2 and B beats C 5–2. Both victories lock in either order. C's 4–3 win over A gets skipped. <strong>A wins East.</strong> Swap B and D and the same reasoning elects <strong>A in West</strong>.</p>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Combined matchup</th>
+<th style="text-align: right;">East</th>
+<th style="text-align: right;">West</th>
+<th style="text-align: right;">Together</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C vs A</td>
+<td style="text-align: right;">4–3</td>
+<td style="text-align: right;">4–3</td>
+<td style="text-align: right;">8–6</td>
+</tr>
+<tr>
+<td>C vs B</td>
+<td style="text-align: right;">2–5</td>
+<td style="text-align: right;">7–0</td>
+<td style="text-align: right;">9–5</td>
+</tr>
+<tr>
+<td>C vs D</td>
+<td style="text-align: right;">7–0</td>
+<td style="text-align: right;">2–5</td>
+<td style="text-align: right;">9–5</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>C wins the combined count</strong> by beating all three rivals. The local comparison counts were enough to prove it. Local winner names alone would have led us astray. This is why a change of winner after merging precincts cannot by itself prove a failure of summability.</p>
+<div class="next"><span class="eyebrow">Read next</span><a href="claims.html">Is instant runoff worse than choose-one voting? →</a></div>
+</article></div></main>
+<footer><div class="frame"><div><b>RCV-IRV Library</b><p>An independent guide to single-winner instant runoff.</p></div>
+<nav aria-label="More"><a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">Terminology</a><a href="https://github.com/masiarek/rcv-irv-library">GitHub</a><a href="https://github.com/masiarek/rcv-irv-library/issues">Suggest a correction</a></nav></div></footer>
+</body></html>

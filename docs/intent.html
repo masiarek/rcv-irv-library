@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Did the count respect my ballot? · RCV-IRV Library</title>
+<meta name="description" content="Use a decision chart to tell what happened to one ballot and what remains unknown.">
+<link rel="canonical" href="https://masiarek.github.io/rcv-irv-library/intent.html"><meta name="theme-color" content="#124e47">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="library.css">
+<script defer src="library.js"></script></head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame mast">
+<a class="brand" href="index.html"><img src="mark.svg" width="34" height="34" alt="">RCV-IRV Library</a>
+<nav aria-label="Main"><a href="index.html#guides">All guides</a><a href="fairvote.html">FairVote claims</a><a href="audits.html">Local counts</a><a href="glossary.html">Glossary</a></nav>
+</div></header>
+<main id="main"><div class="frame article">
+<aside><div class="rail"><a class="back" href="index.html#guides">← All guides</a>
+<nav aria-label="In this guide"><p class="eyebrow">In this guide</p><a href="#follow-the-ballot">Follow the ballot</a><a href="#why-these-questions-come-first">Why these questions come first</a><a href="#a-useful-test-for-a-claim-about-intent">A useful test for a claim about intent</a></nav>
+<a class="source" href="https://github.com/masiarek/rcv-irv-library/blob/main/guides/intent.md">Page source ↗</a></div></aside>
+<article>
+<div class="kicker"><span>Ballot limits and exhaustion</span> <span>3 min read</span></div>
+<h1>Did the count respect my ballot?</h1><p class="intro">First trace what the ballot did. Then ask what the voter wanted. A result sheet can settle the first question. The voter may be the only person who can answer the second.</p>
+<p>In <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a>, or instant runoff voting, an active ballot supports the highest valid candidate still in the race. Start with the <strong>deciding round</strong>. These paths assume a final between two candidates. If a count stops earlier, apply the same question to every candidate still standing.</p>
+<h2 id="follow-the-ballot">Follow the ballot</h2>
+<div class="flow" aria-label="Decision chart for one contest" role="group">
+<p class="fork">Did this ballot count for a candidate in the deciding round?</p>
+<div class="branch">
+<section><h3>Yes · Still active</h3>
+<p><b>A · For the winner</b>It may have transferred, or stayed with its first choice.</p>
+<p><b>B · For the runner-up</b>It added one vote to the losing total. A ballot listing only this finalist is one example.</p>
+<p class="blue"><b>C · For the runner-up, with unused backups</b>The ballot stayed active. Some lower preferences never became its vote. <a href="exhaustion.html#blue">Follow Ben’s voter</a>.</p></section>
+<section><h3>No · Find the first round it missed</h3>
+<p><b>D · Overvote</b>Did two names share a rank that the rules treat as a stop?</p>
+<p><b>E · Blank or skipped rank</b>Did the gap prevent the count from reaching a usable name? <a href="reports.html">Check the local report</a>.</p>
+<p class="yellow"><b>F · All spaces filled</b>Were all the named candidates gone while others were left off the form? A <a href="truncation.html">rank limit</a> could matter.</p>
+<p class="green"><b>G · Spaces left open</b>Were all the listed names gone? The voter may have chosen to stop. <a href="exhaustion.html#green">See a one-name ballot</a>.</p></section>
+</div>
+<p class="red"><b>Check the order too</b>Had every backup already left when the favorite went out? That is the <a href="exhaustion.html#red">red example</a>. It can occur under F or G.</p>
+</div>
+
+<h2 id="why-these-questions-come-first">Why these questions come first</h2>
+<p>C is a special case of B. A lower preference can go unused on a winner's ballot too. Calling a ballot “stuck” would miss that it kept supporting the preferred finalist. A voter's <strong>runner-up</strong> means their second choice. The election's <strong>runner-up</strong> means the candidate who finished second. They can be different people.</p>
+<p>For D and E, apply the local rule when the mark is reached. An overvote further down the ballot might never be reached. A skipped rank might be allowed. Record a first-round blank separately from a ballot that later stopped transferring. Repeated names need their <a href="rules.html">own rule</a>.</p>
+<p>For F and G, a full set of spaces and a short list are observable. Whether someone wanted to name another candidate usually is not. Ask what extra preference the voter wanted to express, whether the form allowed it and whether the count ever compared those two candidates.</p>
+<h2 id="a-useful-test-for-a-claim-about-intent">A useful test for a claim about intent</h2>
+<p>A ballot says Ben first, Cam second and Ava third. Ben loses to Ava. The count used the voter's preference for Ben over Ava. It never allocated a vote to Cam over Ava. Both descriptions are true. To claim that using that other preference would have changed the winner, show the other ballots and the alternative rule. <a href="alaska.html">Alaska provides that test</a>.</p>
+<div class="next"><span class="eyebrow">Read next</span><a href="reports.html">Is a skipped rank a blank or an exhausted ballot? →</a></div>
+</article></div></main>
+<footer><div class="frame"><div><b>RCV-IRV Library</b><p>An independent guide to single-winner instant runoff.</p></div>
+<nav aria-label="More"><a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">Terminology</a><a href="https://github.com/masiarek/rcv-irv-library">GitHub</a><a href="https://github.com/masiarek/rcv-irv-library/issues">Suggest a correction</a></nav></div></footer>
+</body></html>

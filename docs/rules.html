@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What happens in each round? · RCV-IRV Library</title>
+<meta name="description" content="Follow the piles of ballots through transfers, skipped ranks and eliminations.">
+<link rel="canonical" href="https://masiarek.github.io/rcv-irv-library/rules.html"><meta name="theme-color" content="#124e47">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="library.css">
+<script defer src="library.js"></script></head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame mast">
+<a class="brand" href="index.html"><img src="mark.svg" width="34" height="34" alt="">RCV-IRV Library</a>
+<nav aria-label="Main"><a href="index.html#guides">All guides</a><a href="fairvote.html">FairVote claims</a><a href="audits.html">Local counts</a><a href="glossary.html">Glossary</a></nav>
+</div></header>
+<main id="main"><div class="frame article">
+<aside><div class="rail"><a class="back" href="index.html#guides">← All guides</a>
+<nav aria-label="In this guide"><p class="eyebrow">In this guide</p><a href="#the-local-rules-can-change-a-transfer">The local rules can change a transfer</a><a href="#who-leaves-and-when-does-counting-stop">Who leaves and when does counting stop?</a><a href="#does-only-the-final-round-matter">Does only the final round matter?</a><a href="#what-readers-need-to-verify-a-count">What readers need to verify a count</a></nav>
+<a class="source" href="https://github.com/masiarek/rcv-irv-library/blob/main/guides/rules.md">Page source ↗</a></div></aside>
+<article>
+<div class="kicker"><span>Start here</span> <span>4 min read</span></div>
+<h1>What happens in each round?</h1><p class="intro">The hard part is knowing which preferences are still usable. A candidate printed second can be the first vote counted, the third name can receive a transfer directly, and a fourth name can stay unused.</p>
+<p>In the single-winner <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a> examples here, election workers could use a pile for each candidate. Here is the hand count.</p>
+<ol>
+<li>Put each ballot in the pile for its highest valid choice still running. Set aside and record ballots without one.</li>
+<li>Count each pile. If anyone has more than half of the active total, stop. Otherwise identify the smallest pile. Apply the published tie rule if necessary.</li>
+<li>Remove that candidate. Look through <strong>all the ballots in that pile</strong>, including transfers from earlier rounds. Move each to the next valid continuing choice, or record why it cannot move.</li>
+<li>Recount the active piles. Check that active and inactive ballots together still account for the starting total. Repeat the majority check.</li>
+</ol>
+<p>“First choice” is a position on a ballot. “First round” is a stage of the count. A ballot can support its first choice for several rounds. A ballot reaching its third choice in round two has still cast only one vote in that round. <a href="exhaustion.html">Follow four examples</a>.</p>
+<h2 id="the-local-rules-can-change-a-transfer">The local rules can change a transfer</h2>
+<p>Suppose Cam has just been eliminated. Ava and Ben are still running. A dash means an empty space. The examples below compare possible policies. No one jurisdiction necessarily uses all of them.</p>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Marks in order</th>
+<th scope="col">Rule that stops the ballot</th>
+<th scope="col">Rule that keeps it active</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cam → Ava and Ben tied → Dee, with Dee still in</td>
+<td>Stop at an overvote when reached</td>
+<td>Skip that entire rank and go to Dee</td>
+</tr>
+<tr>
+<td>Cam → — → Ben</td>
+<td>Stop at any gap</td>
+<td>Allow a single gap and go to Ben</td>
+</tr>
+<tr>
+<td>Cam → — → — → Ben</td>
+<td>Stop at two consecutive gaps</td>
+<td>Ignore gaps and go to Ben</td>
+</tr>
+<tr>
+<td>Cam → Cam → Ava</td>
+<td>Stop at a repeated name when reached</td>
+<td>Skip the repetition and go to Ava</td>
+</tr>
+</tbody>
+</table></div>
+<p>A repeated name and an overvote are different. In the repeat example, Cam never receives a second vote. A third overvote policy checks how many of the tied candidates are still running when the count reaches them. <a href="https://rctab-docs.readthedocs.io/en/v2.0/tdp/user_guide.html">RCTab’s user guide</a> describes these configurable choices under the rules for overvotes, consecutive skips and multiple ranks.</p>
+<h2 id="who-leaves-and-when-does-counting-stop">Who leaves and when does counting stop?</h2>
+<p><strong>Batch elimination</strong> removes several candidates together under a specified rule. For instance, the smallest piles of one and two votes combined cannot catch a next pile of four, even if all three votes unite. Removing both at once can hide a transfer between them in a published report. It also changes the round numbers. <a href="maine.html">Maine</a> is a real example.</p>
+<p><strong>Stopping rules</strong> determine whether the report ends with the first majority, runs down to two, or shows a further distribution for information. A published transfer can occur after the winner is already certain. Check the threshold, tie procedure, treatment of write-ins and whether officials ran a separate election-night count of first choices.</p>
+<h2 id="does-only-the-final-round-matter">Does only the final round matter?</h2>
+<p><a href="https://fairvote.org/how_ranked_choice_voting_survives_the_one_person_one_vote_challenge/">FairVote’s one-person, one-vote discussion</a> emphasizes who receives the ballot in the final comparison. That helps explain why transferring a ballot gives nobody two votes in the same round. But earlier votes decide which candidates reach that comparison. A ballot that eventually exhausts can still have affected the elimination order.</p>
+<h2 id="what-readers-need-to-verify-a-count">What readers need to verify a count</h2>
+<p>Publish the applicable rules, candidate totals for each round, the transfer destinations, reasons for inactivity and the number of ballots still active. Show which round determined the winner. For each elimination, the departing votes should equal transfers to continuing candidates plus newly inactive ballots. A round summary alone cannot reconstruct all lower preferences.</p>
+<p>See Gilbert and Hughes, <a href="https://drive.google.com/file/d/1VAblJl7ryZC3mzRgwNSaXyiU09Iia-1Z/view">Ranked Choice Voting Technical Specifications, PDF pages 8–9 and 26</a>, the <a href="https://github.com/BrightSpots/rcv">RCTab source</a>, and the <a href="audits.html">guide to checking local totals</a>.</p>
+<div class="next"><span class="eyebrow">Read next</span><a href="glossary.html">A glossary for reading the count →</a></div>
+</article></div></main>
+<footer><div class="frame"><div><b>RCV-IRV Library</b><p>An independent guide to single-winner instant runoff.</p></div>
+<nav aria-label="More"><a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">Terminology</a><a href="https://github.com/masiarek/rcv-irv-library">GitHub</a><a href="https://github.com/masiarek/rcv-irv-library/issues">Suggest a correction</a></nav></div></footer>
+</body></html>

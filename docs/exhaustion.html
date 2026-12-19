@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where did my second choice go? · RCV-IRV Library</title>
+<meta name="description" content="Follow four voters through four rounds. See when a preference goes unused and when a ballot stops.">
+<link rel="canonical" href="https://masiarek.github.io/rcv-irv-library/exhaustion.html"><meta name="theme-color" content="#124e47">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="library.css">
+<script defer src="library.js"></script></head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame mast">
+<a class="brand" href="index.html"><img src="mark.svg" width="34" height="34" alt="">RCV-IRV Library</a>
+<nav aria-label="Main"><a href="index.html#guides">All guides</a><a href="fairvote.html">FairVote claims</a><a href="audits.html">Local counts</a><a href="glossary.html">Glossary</a></nav>
+</div></header>
+<main id="main"><div class="frame article">
+<aside><div class="rail"><a class="back" href="index.html#guides">← All guides</a>
+<nav aria-label="In this guide"><p class="eyebrow">In this guide</p><a href="#one-ballot-two-endings">One ballot, two endings</a><a href="#four-ballots-to-follow">Four ballots to follow</a><a href="#can-a-complete-ballot-exhaust">Can a complete ballot exhaust?</a><a href="#was-a-vote-wasted">Was a vote wasted?</a></nav>
+<a class="source" href="https://github.com/masiarek/rcv-irv-library/blob/main/guides/exhaustion.md">Page source ↗</a></div></aside>
+<article>
+<div class="kicker"><span>Ballot limits and exhaustion</span> <span>5 min read</span></div>
+<h1>Where did my second choice go?</h1><p class="intro">Your ballot can count for three rounds and have no say between the finalists. It can also count all the way to the end while your second choice never receives your vote.</p>
+<p>In <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a>, the instant runoff version of ranked choice voting, each ballot supports <strong>one candidate at a time</strong>. If that candidate leaves and counting continues, look for the next valid choice still in the race. Keep looking past candidates who are already out. If no usable name remains, the ballot is <strong>exhausted</strong> in that contest.</p>
+<h2 id="one-ballot-two-endings">One ballot, two endings</h2>
+<p>Imagine you rank Cam first and Dee second. Eli goes out, then Dee, then Cam. Ava and Ben remain. Your third mark makes all the difference.</p>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Your ranking</th>
+<th scope="col">When Cam leaves</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cam → Dee → <strong>Eli</strong></td>
+<td>Both backups are out. Your ballot becomes inactive.</td>
+</tr>
+<tr>
+<td>Cam → Dee → <strong>Ava</strong></td>
+<td>Skip Dee. Your ballot transfers to Ava.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>An eliminated second choice alone does not exhaust a ballot.</strong> That missing condition changes the meaning of many short explanations. Even a transfer straight to fourth place is possible if second and third have both left.</p>
+<h2 id="four-ballots-to-follow">Four ballots to follow</h2>
+<p>Each example starts a separate, invented election with 18 voters, five candidates and three spaces. Everyone fills all three correctly except the green voter, who deliberately lists one. Count the highest remaining name, remove one last-place candidate at a time and stop when someone has more than half the active votes. No elimination needs a tiebreaker.</p>
+<p><a href="#red">Red · Both backups are out</a> · <a href="#blue">Blue · A losing finalist</a> · <a href="#yellow">Yellow · A limit of three</a> · <a href="#green">Green · One name</a></p>
+<a id="red"></a>
+<h3 id="red-both-backups-were-eliminated-first">Red · Both backups were eliminated first</h3>
+<p>One voter lists <strong>Cam → Dee → Eli</strong>. Eli leaves with one vote. Dee leaves with two. The ballot still counts for Cam. Now Cam leaves with four votes. Three of those votes move to Ava. Our voter has nowhere left to go.</p>
+<p><strong>Ava wins 9–8.</strong> One ballot counted in rounds one through three and then exhausted. Ava has 9 of the 17 active votes, exactly half of the 18 that started. Change just the third name on this ballot to Ava and the result becomes 10–8 with all 18 active.</p>
+<figure class="trail red"><figcaption>Follow Cam → Dee → Eli</figcaption>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Round</th><th scope="col">This vote</th><th scope="col">Ava</th><th scope="col">Ben</th><th scope="col">Cam</th><th scope="col">Dee</th><th scope="col">Eli</th><th scope="col">Inactive</th><th scope="col">Decision</th>
+</tr></thead><tbody><tr><th scope="row">1</th><td><strong>Cam</strong></td><td>6</td><td>5</td><td>4</td><td>2</td><td>1</td><td>0</td><td>Eli out</td></tr><tr><th scope="row">2</th><td><strong>Cam</strong></td><td>6</td><td>6</td><td>4</td><td>2</td><td>—</td><td>0</td><td>Dee out</td></tr><tr><th scope="row">3</th><td><strong>Cam</strong></td><td>6</td><td>8</td><td>4</td><td>—</td><td>—</td><td>0</td><td>Cam out</td></tr><tr><th scope="row">4</th><td><strong>Inactive</strong></td><td>9</td><td>8</td><td>—</td><td>—</td><td>—</td><td>1</td><td>Final</td></tr></tbody></table></div>
+<details><summary>Check the 18 starting ballots</summary><ul><li><b>6</b> × Ava → Ben → Cam</li><li><b>5</b> × Ben → Cam → Ava</li><li><b>3</b> × Cam → Ava → Ben</li><li><b>2</b> × Dee → Ben → Ava</li><li><b>1</b> × Eli → Ben → Ava</li><li><b>1</b> × Cam → Dee → Eli</li></ul>
+<p>The second column follows one of the 18 votes. The candidate totals already include it.
+A dash means the candidate has left.</p></details></figure>
+
+<a id="blue"></a>
+<h3 id="blue-a-losing-finalist-with-unused-backups">Blue · A losing finalist with unused backups</h3>
+<p>Follow one <strong>Ben → Cam → Ava</strong> ballot. Ben stays in the race and loses 8–10. Cam never gets this voter's support in a round, even though the voter preferred Cam to Ava.</p>
+<p>The ballot <strong>counts for Ben in the final</strong>. Calling it exhausted would understate Ben's support. The real criticism is that the method never asks this voter who should win between Cam and Ava. <a href="alternatives.html">Counting every pair</a> would use that preference.</p>
+<figure class="trail blue"><figcaption>Follow Ben → Cam → Ava</figcaption>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Round</th><th scope="col">This vote</th><th scope="col">Ava</th><th scope="col">Ben</th><th scope="col">Cam</th><th scope="col">Dee</th><th scope="col">Eli</th><th scope="col">Inactive</th><th scope="col">Decision</th>
+</tr></thead><tbody><tr><th scope="row">1</th><td><strong>Ben</strong></td><td>6</td><td>5</td><td>4</td><td>2</td><td>1</td><td>0</td><td>Eli out</td></tr><tr><th scope="row">2</th><td><strong>Ben</strong></td><td>6</td><td>6</td><td>4</td><td>2</td><td>—</td><td>0</td><td>Dee out</td></tr><tr><th scope="row">3</th><td><strong>Ben</strong></td><td>6</td><td>8</td><td>4</td><td>—</td><td>—</td><td>0</td><td>Cam out</td></tr><tr><th scope="row">4</th><td><strong>Ben</strong></td><td>10</td><td>8</td><td>—</td><td>—</td><td>—</td><td>0</td><td>Final</td></tr></tbody></table></div>
+<details><summary>Check the 18 starting ballots</summary><ul><li><b>6</b> × Ava → Ben → Cam</li><li><b>5</b> × Ben → Cam → Ava</li><li><b>4</b> × Cam → Ava → Ben</li><li><b>2</b> × Dee → Ben → Ava</li><li><b>1</b> × Eli → Ben → Ava</li></ul>
+<p>The second column follows one of the 18 votes. The candidate totals already include it.
+A dash means the candidate has left.</p></details></figure>
+
+<a id="yellow"></a>
+<h3 id="yellow-all-three-spaces-used">Yellow · All three spaces used</h3>
+<p>A voter lists <strong>Eli → Dee → Cam</strong> and would have put Ben fourth if the ballot allowed it. The vote transfers twice, first to Dee and then to Cam. When Cam goes out, all three names have been used. Ava wins 10–7 with one inactive ballot. Add Ben fourth and the same count ends 10–8.</p>
+<p>Here the voter wanted another rank. We know that because we invented the example. A real ballot with three marks cannot tell us that by itself.</p>
+<figure class="trail yellow"><figcaption>Follow Eli → Dee → Cam</figcaption>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Round</th><th scope="col">This vote</th><th scope="col">Ava</th><th scope="col">Ben</th><th scope="col">Cam</th><th scope="col">Dee</th><th scope="col">Eli</th><th scope="col">Inactive</th><th scope="col">Decision</th>
+</tr></thead><tbody><tr><th scope="row">1</th><td><strong>Eli</strong></td><td>6</td><td>5</td><td>4</td><td>2</td><td>1</td><td>0</td><td>Eli out</td></tr><tr><th scope="row">2</th><td><strong>Dee</strong></td><td>6</td><td>5</td><td>4</td><td>3</td><td>—</td><td>0</td><td>Dee out</td></tr><tr><th scope="row">3</th><td><strong>Cam</strong></td><td>6</td><td>7</td><td>5</td><td>—</td><td>—</td><td>0</td><td>Cam out</td></tr><tr><th scope="row">4</th><td><strong>Inactive</strong></td><td>10</td><td>7</td><td>—</td><td>—</td><td>—</td><td>1</td><td>Final</td></tr></tbody></table></div>
+<details><summary>Check the 18 starting ballots</summary><ul><li><b>6</b> × Ava → Ben → Cam</li><li><b>5</b> × Ben → Cam → Ava</li><li><b>4</b> × Cam → Ava → Ben</li><li><b>2</b> × Dee → Ben → Ava</li><li><b>1</b> × Eli → Dee → Cam</li></ul>
+<p>The second column follows one of the 18 votes. The candidate totals already include it.
+A dash means the candidate has left.</p></details></figure>
+
+<a id="green"></a>
+<h3 id="green-one-name-by-choice">Green · One name by choice</h3>
+<p>This voter wants to support <strong>only Eli</strong>. Eli goes out first. The ballot counts once and then becomes inactive. Ava wins 10–7. A one-name ballot for a finalist would have stayed active.</p>
+<figure class="trail green"><figcaption>Follow Eli</figcaption>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Round</th><th scope="col">This vote</th><th scope="col">Ava</th><th scope="col">Ben</th><th scope="col">Cam</th><th scope="col">Dee</th><th scope="col">Eli</th><th scope="col">Inactive</th><th scope="col">Decision</th>
+</tr></thead><tbody><tr><th scope="row">1</th><td><strong>Eli</strong></td><td>6</td><td>5</td><td>4</td><td>2</td><td>1</td><td>0</td><td>Eli out</td></tr><tr><th scope="row">2</th><td><strong>Inactive</strong></td><td>6</td><td>5</td><td>4</td><td>2</td><td>—</td><td>1</td><td>Dee out</td></tr><tr><th scope="row">3</th><td><strong>Inactive</strong></td><td>6</td><td>7</td><td>4</td><td>—</td><td>—</td><td>1</td><td>Cam out</td></tr><tr><th scope="row">4</th><td><strong>Inactive</strong></td><td>10</td><td>7</td><td>—</td><td>—</td><td>—</td><td>1</td><td>Final</td></tr></tbody></table></div>
+<details><summary>Check the 18 starting ballots</summary><ul><li><b>6</b> × Ava → Ben → Cam</li><li><b>5</b> × Ben → Cam → Ava</li><li><b>4</b> × Cam → Ava → Ben</li><li><b>2</b> × Dee → Ben → Ava</li><li><b>1</b> × Eli</li></ul>
+<p>The second column follows one of the 18 votes. The candidate totals already include it.
+A dash means the candidate has left.</p></details></figure>
+
+<h2 id="can-a-complete-ballot-exhaust">Can a complete ballot exhaust?</h2>
+<p><strong>Every space filled? Yes, if there are fewer spaces than candidates.</strong> In red and yellow the voter followed every instruction. Yellow describes a limit on expression. Red describes the order in which backups disappeared. The two can overlap, so adding their totals can double-count ballots.</p>
+<p><strong>Every candidate ranked correctly? No, under the rule above.</strong> As long as a candidate remains, the ballot contains a highest remaining name. Lower rankings may still never receive an allocation. A short ballot can also stay active to the end, as blue shows.</p>
+<p><strong>Are blue and yellow the same?</strong> No. Blue adds one vote to the losing finalist. Yellow adds none to either finalist. <a href="truncation.html">See all four ways to settle a tie with ten voters</a> and why three full ranks cannot run out in a four-candidate race before a two-person final.</p>
+<h2 id="was-a-vote-wasted">Was a vote wasted?</h2>
+<p>A voter who wanted no further choice may welcome the green outcome for their own ballot. A voter blocked by the limit may object to yellow. For the blue voter, the question is whether a different count should have considered Cam against Ava. The word “wasted” hides these separate judgments.</p>
+<p>A losing vote in a choose-one election still appears in the only tally. An exhausted ballot in an instant runoff appears in earlier tallies and drops out of the final denominator. Both voters can lose, but only one count has a transfer stage. Compare <a href="https://www.rcv123.org/ranked-choice-voting-pros-cons#con8">RCV123’s defense</a> and <a href="https://www.starvoting.org/wasted_votes">STAR advocates’ critique</a>. Neither perspective can establish a voter's intent from a blank space.</p>
+<p>For a ballot with an unusual mark, use the <a href="intent.html">decision chart</a> and <a href="rules.html">local counting rules</a>. For actual totals, see <a href="maine.html">Maine</a> and <a href="alaska.html">Alaska</a>. The <a href="https://www.eac.gov/sites/default/files/glossary_files/Glossary_of_Election_Terms_EAC.pdf">U.S. Election Assistance Commission glossary</a> defines exhaustion in terms of valid rankings for continuing options.</p>
+<div class="next"><span class="eyebrow">Read next</span><a href="truncation.html">Can a three-rank limit change the winner? →</a></div>
+</article></div></main>
+<footer><div class="frame"><div><b>RCV-IRV Library</b><p>An independent guide to single-winner instant runoff.</p></div>
+<nav aria-label="More"><a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">Terminology</a><a href="https://github.com/masiarek/rcv-irv-library">GitHub</a><a href="https://github.com/masiarek/rcv-irv-library/issues">Suggest a correction</a></nav></div></footer>
+</body></html>

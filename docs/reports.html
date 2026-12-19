@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is a skipped rank a blank or an exhausted ballot? · RCV-IRV Library</title>
+<meta name="description" content="Read Alaska’s sample and the categories in a Benton County report.">
+<link rel="canonical" href="https://masiarek.github.io/rcv-irv-library/reports.html"><meta name="theme-color" content="#124e47">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="library.css">
+<script defer src="library.js"></script></head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame mast">
+<a class="brand" href="index.html"><img src="mark.svg" width="34" height="34" alt="">RCV-IRV Library</a>
+<nav aria-label="Main"><a href="index.html#guides">All guides</a><a href="fairvote.html">FairVote claims</a><a href="audits.html">Local counts</a><a href="glossary.html">Glossary</a></nav>
+</div></header>
+<main id="main"><div class="frame article">
+<aside><div class="rail"><a class="back" href="index.html#guides">← All guides</a>
+<nav aria-label="In this guide"><p class="eyebrow">In this guide</p><a href="#alaskas-sample-one-mark-at-a-time">Alaska’s sample, one mark at a time</a><a href="#when-exhausted-choices-is-a-narrower-category">When “exhausted choices” is a narrower category</a><a href="#what-would-make-reports-easier-to-check">What would make reports easier to check?</a></nav>
+<a class="source" href="https://github.com/masiarek/rcv-irv-library/blob/main/guides/reports.md">Page source ↗</a></div></aside>
+<article>
+<div class="kicker"><span>Ballot limits and exhaustion</span> <span>3 min read</span></div>
+<h1>Is a skipped rank a blank or an exhausted ballot?</h1><p class="intro">A voter leaves ranks one and two empty and marks Ava third. In Alaska's sample report that ballot belongs in the “Blanks” row. It never supported a candidate in round one.</p>
+<p>In <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a>, a report can describe either <strong>what the voter marked</strong> or <strong>what the count did with the ballot</strong>. Check the column labels before comparing two elections.</p>
+<h2 id="alaskas-sample-one-mark-at-a-time">Alaska’s sample, one mark at a time</h2>
+<p>These examples use the <a href="https://www.elections.alaska.gov/doc/mp/2022/2022Primary%26SpecialGeneral.pdf#page=16">2022 Alaska guide, pages 16–17</a>. A dash means a blank rank.</p>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Marks in order</th>
+<th scope="col">What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>— → Ava → Ben</td>
+<td>One gap. Count Ava if she is still in.</td>
+</tr>
+<tr>
+<td>— → — → Ava</td>
+<td>Two leading gaps. Report a blank, even with a third mark.</td>
+</tr>
+<tr>
+<td>Cam → — → — → Ava</td>
+<td>Count Cam first. When Cam goes out the double gap blocks Ava.</td>
+</tr>
+<tr>
+<td>Cam → Ava and Ben tied</td>
+<td>Count Cam first. If the count reaches that overvote it stops.</td>
+</tr>
+<tr>
+<td>Cam → Dee → Ava</td>
+<td>If Cam and Dee go out, count Ava while she remains.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Alaska's <a href="https://www.elections.alaska.gov/doc/RcvDetailedRptSample.pdf#page=2">training report, page 2</a> shows 13 + 7 + 5 + 9 = <strong>34 continuing</strong>. There are also <strong>2 blanks, 1 overvote and 0 in the exhausted row</strong>. All 37 ballots are accounted for. The two blanks could be empty contests or two leading skips. The report does not break that number down.</p>
+<h2 id="when-exhausted-choices-is-a-narrower-category">When “exhausted choices” is a narrower category</h2>
+<p>In <a href="https://re.bentoncountyor.gov/wp-content/uploads/2023/12/2022Nov08-RCV.pdf#page=1">Benton County’s 2022 report for Corvallis mayor, page 1</a>, “Ballot Exhausted” heads three separate rows. Here is the arithmetic.</p>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Report row</th>
+<th style="text-align: right;">Round 1</th>
+<th style="text-align: right;">Change</th>
+<th style="text-align: right;">Round 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>By overvotes</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">+14</td>
+<td style="text-align: right;">36</td>
+</tr>
+<tr>
+<td>By undervotes</td>
+<td style="text-align: right;">3,181</td>
+<td style="text-align: right;">+838</td>
+<td style="text-align: right;">4,019</td>
+</tr>
+<tr>
+<td>By exhausted choices</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">+78</td>
+<td style="text-align: right;">78</td>
+</tr>
+<tr>
+<td>Continuing</td>
+<td style="text-align: right;">20,676</td>
+<td style="text-align: right;">−930</td>
+<td style="text-align: right;">19,746</td>
+</tr>
+<tr>
+<td>All ballots</td>
+<td style="text-align: right;">23,879</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">23,879</td>
+</tr>
+</tbody>
+</table></div>
+<p>Only <strong>78 of the 930</strong> newly inactive ballots sit in the “exhausted choices” row. Quoting 78 as all ballots that ceased counting would miss 852. Quoting all 4,133 inactive ballots as votes lost <em>during transfers</em> would include the 3,203 already inactive at the start. Charles Maughan beat Andrew Struthers 9,890–9,856. The margin of 34 cannot tell us what any unrecorded preference would have been.</p>
+<h3 id="reading-the-2020-worksheet">Reading the 2020 worksheet</h3>
+<p>A November 25, 2020 Benton County example with 52,954 ballots uses the same three labels. The continuing count falls from 49,583 to 49,337, a drop of <strong>246</strong>. The three increases are 11 overvotes, 198 undervotes and 37 exhausted choices. Only 37 fall in the last category.</p>
+<p>Those figures come from a supplied worksheet. The county’s <a href="https://re.bentoncountyor.gov/wp-content/uploads/2023/12/2020Nov03_Cumulative-Results.pdf#page=7">published cumulative results, page 7</a> show 29,058 for Xan Augerot where the worksheet shows 29,081. The source of that difference is unresolved. Use the linked 2022 report for a publicly reproducible comparison.</p>
+<h2 id="what-would-make-reports-easier-to-check">What would make reports easier to check?</h2>
+<p>Give the initial number of usable ballots, each later transfer and a reason for each newly inactive ballot. Preserve the original report's categories. Report both the percentage of starting votes and the percentage still active. A row total by itself cannot distinguish <a href="exhaustion.html#red">backups that disappeared early</a> from a voter who ran out of spaces after successful transfers.</p>
+<div class="next"><span class="eyebrow">Read next</span><a href="marks.html">Spoiled, rejected or still counting? →</a></div>
+</article></div></main>
+<footer><div class="frame"><div><b>RCV-IRV Library</b><p>An independent guide to single-winner instant runoff.</p></div>
+<nav aria-label="More"><a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">Terminology</a><a href="https://github.com/masiarek/rcv-irv-library">GitHub</a><a href="https://github.com/masiarek/rcv-irv-library/issues">Suggest a correction</a></nav></div></footer>
+</body></html>

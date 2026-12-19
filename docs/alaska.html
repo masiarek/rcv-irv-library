@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alaska eliminated the head-to-head winner · RCV-IRV Library</title>
+<meta name="description" content="Reconstruct the 2022 special election, then compare Begich separately with Palin and Peltola.">
+<link rel="canonical" href="https://masiarek.github.io/rcv-irv-library/alaska.html"><meta name="theme-color" content="#124e47">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="library.css">
+<script defer src="library.js"></script></head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame mast">
+<a class="brand" href="index.html"><img src="mark.svg" width="34" height="34" alt="">RCV-IRV Library</a>
+<nav aria-label="Main"><a href="index.html#guides">All guides</a><a href="fairvote.html">FairVote claims</a><a href="audits.html">Local counts</a><a href="glossary.html">Glossary</a></nav>
+</div></header>
+<main id="main"><div class="frame article">
+<aside><div class="rail"><a class="back" href="index.html#guides">← All guides</a>
+<nav aria-label="In this guide"><p class="eyebrow">In this guide</p><a href="#what-alaska-counted">What Alaska counted</a><a href="#what-the-other-rankings-say">What the other rankings say</a><a href="#did-a-losing-candidate-change-who-won">Did a losing candidate change who won?</a><a href="#how-common-is-this">How common is this?</a></nav>
+<a class="source" href="https://github.com/masiarek/rcv-irv-library/blob/main/guides/alaska.md">Page source ↗</a></div></aside>
+<article>
+<div class="kicker"><span>Elections and counterexamples</span> <span>4 min read</span></div>
+<h1>Alaska eliminated the head-to-head winner</h1><p class="intro">In Alaska’s August 2022 special U.S. House election, Mary Peltola won the official count. Nick Begich came last in first choices. In a reconstruction of the rankings, Begich beat both other candidates one on one.</p>
+<p>This is a serious objection to <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a>, or instant runoff. A compromise candidate can lose before the count puts that candidate up against either rival. It also shows why simply replacing the count with choose-one voting would not have fixed this case. Peltola led on first choices too.</p>
+<h2 id="what-alaska-counted">What Alaska counted</h2>
+<p>The <a href="https://www.elections.alaska.gov/results/22SSPG/RcvDetailedReport.pdf#page=2">Division of Elections report, page 2</a> shows 188,582 votes initially assigned to the three candidates. Separately it lists 3,412 blanks and 295 overvotes.</p>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Candidate</th>
+<th style="text-align: right;">Initial</th>
+<th style="text-align: right;">From Begich</th>
+<th style="text-align: right;">Final</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mary Peltola</td>
+<td style="text-align: right;">75,799</td>
+<td style="text-align: right;">15,467</td>
+<td style="text-align: right;">91,266</td>
+</tr>
+<tr>
+<td>Sarah Palin</td>
+<td style="text-align: right;">58,973</td>
+<td style="text-align: right;">27,053</td>
+<td style="text-align: right;">86,026</td>
+</tr>
+<tr>
+<td>Nick Begich</td>
+<td style="text-align: right;">53,810</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">Eliminated</td>
+</tr>
+</tbody>
+</table></div>
+<p>Of Begich's votes, 27,053 + 15,467 transferred. The report assigns <strong>11,243 to exhausted and 47 to overvotes</strong>. Together those 11,290 explain the drop from 188,582 to 177,292 active votes. Peltola won 51.48% of the latter and 48.40% of the former. Neither percentage uses every ballot submitted.</p>
+<h2 id="what-the-other-rankings-say">What the other rankings say</h2>
+<p>Imagine a voter who wrote <strong>Palin → Begich → Peltola</strong>. Their vote stayed with Palin through the final. They preferred Begich to Peltola, yet the official count never used that comparison. That is the <a href="exhaustion.html#blue">blue example</a> at scale.</p>
+<p><a href="https://arxiv.org/pdf/2209.04764#page=2">Graham-Squire and McCune, Table 1</a> set write-ins aside and group rankings listing two names with those putting the third last. A listed name ranks ahead of an omission. Two omitted names tie. The authors describe uncertainty in matching the official handling of some marks. The other two matchups are <strong>reconstructions</strong>, not official election rounds.</p>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Matchup</th>
+<th style="text-align: right;">Prefer first</th>
+<th style="text-align: right;">Prefer second</th>
+<th style="text-align: right;">Neither ahead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Peltola vs Palin</td>
+<td style="text-align: right;">91,266</td>
+<td style="text-align: right;">86,026</td>
+<td style="text-align: right;">11,290</td>
+</tr>
+<tr>
+<td>Begich vs Peltola</td>
+<td style="text-align: right;">87,859</td>
+<td style="text-align: right;">79,451</td>
+<td style="text-align: right;">21,272</td>
+</tr>
+<tr>
+<td>Begich vs Palin</td>
+<td style="text-align: right;">101,217</td>
+<td style="text-align: right;">63,618</td>
+<td style="text-align: right;">23,747</td>
+</tr>
+</tbody>
+</table></div>
+<p>For example, 53,810 Begich-first voters plus 34,049 who put Palin ahead of Begich and Begich ahead of Peltola make 87,859. Peltola's 75,799 plus 3,652 Palin-first voters who preferred her to Begich make 79,451.</p>
+<p><strong>Ranked Robin would elect Begich</strong> on this profile. He wins every matchup, making him the Condorcet winner. His elimination illustrates <em>center squeeze</em>. It describes a pattern of support, without locating him on a political spectrum. See <a href="name.html">how the same result arises on nine simple ballots</a>.</p>
+<h2 id="did-a-losing-candidate-change-who-won">Did a losing candidate change who won?</h2>
+<p>Remove Palin and preserve every voter's order of the other two names. Begich wins 87,859–79,451. With Palin present, Peltola wins. That is a <strong>spoiler effect</strong> under this fixed-ranking test. <a href="fairvote.html">FairVote uses a narrower definition</a> tied to splitting a majority bloc. A real campaign with different candidates might have changed turnout or preferences.</p>
+<p>A related incentive is visible here. If 5,164 voters who preferred Palin to Begich to Peltola had instead put Begich first and Palin second, Begich would have 58,974 first votes, Palin 53,809 and Peltola 75,799. Palin would drop out and those voters' second choice would beat their last choice. This is a possible incentive to compromise. It does not establish how anyone actually voted or what they could have predicted.</p>
+<h2 id="how-common-is-this">How common is this?</h2>
+<p><a href="https://arxiv.org/pdf/2301.12075#page=12">An examination of 182 U.S. contests, sections 6–7 and Table 7</a>, studied elections without an initial majority. Of the 181 with a head-to-head winner, instant runoff missed that winner in <strong>two</strong>, Alaska and <a href="reversals.html">Burlington</a>. Most of the time the results agreed. The same paper found <strong>95 of 182</strong> winners short of a majority of the original count under its definition. These measure very different shortcomings.</p>
+<p>Do not mix this race with the <a href="https://www.elections.alaska.gov/results/22GENR/US%20REP.pdf">November 2022 general election</a>. For teaching, the <a href="https://realrcv.equal.vote/?/alaska22">Equal Vote walkthrough</a> illustrates the mechanism on a reduced scale. The calculations here use the full aggregate profile. Try <a href="alternatives.html">changing the scores for STAR</a> or <a href="reversals.html">raising the winner on some ballots</a>.</p>
+<div class="next"><span class="eyebrow">Read next</span><a href="maine.html">Maine’s “one third” of which ballots? →</a></div>
+</article></div></main>
+<footer><div class="frame"><div><b>RCV-IRV Library</b><p>An independent guide to single-winner instant runoff.</p></div>
+<nav aria-label="More"><a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">Terminology</a><a href="https://github.com/masiarek/rcv-irv-library">GitHub</a><a href="https://github.com/masiarek/rcv-irv-library/issues">Suggest a correction</a></nav></div></footer>
+</body></html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spoiled, rejected or still counting? · RCV-IRV Library</title>
+<meta name="description" content="Check the claim of seven times as many errors against the San Francisco figures.">
+<link rel="canonical" href="https://masiarek.github.io/rcv-irv-library/marks.html"><meta name="theme-color" content="#124e47">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="library.css">
+<script defer src="library.js"></script></head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame mast">
+<a class="brand" href="index.html"><img src="mark.svg" width="34" height="34" alt="">RCV-IRV Library</a>
+<nav aria-label="Main"><a href="index.html#guides">All guides</a><a href="fairvote.html">FairVote claims</a><a href="audits.html">Local counts</a><a href="glossary.html">Glossary</a></nav>
+</div></header>
+<main id="main"><div class="frame article">
+<aside><div class="rail"><a class="back" href="index.html#guides">← All guides</a>
+<nav aria-label="In this guide"><p class="eyebrow">In this guide</p><a href="#three-meanings-of-spoiled">Three meanings of “spoiled”</a><a href="#did-one-study-find-seven-times-as-many-spoiled-ballots">Did one study find seven times as many spoiled ballots?</a><a href="#is-there-stronger-evidence-of-a-usability-cost">Is there stronger evidence of a usability cost?</a></nav>
+<a class="source" href="https://github.com/masiarek/rcv-irv-library/blob/main/guides/marks.md">Page source ↗</a></div></aside>
+<article>
+<div class="kicker"><span>Ballot limits and exhaustion</span> <span>3 min read</span></div>
+<h1>Spoiled, rejected or still counting?</h1><p class="intro">A wrong mark, a replaced paper ballot and a vote missing from the last round are three different things. Combining them into one error rate can mislead readers.</p>
+<h2 id="three-meanings-of-spoiled">Three meanings of “spoiled”</h2>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Stage</th>
+<th scope="col">What happened</th>
+<th scope="col">How to describe it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Before casting</td>
+<td>The voter returned a damaged or mismarked paper and received a replacement.</td>
+<td>Spoiled and replaced. The original stays outside the count.</td>
+</tr>
+<tr>
+<td>After casting</td>
+<td>Officials could not count a vote under the applicable rules. Some writers call this a spoilt vote.</td>
+<td>Specify rejection of the whole ballot or invalidity in one contest. Other races can still count.</td>
+</tr>
+<tr>
+<td>Verification exercise</td>
+<td>A voter challenges an encrypted ballot so its contents can be checked.</td>
+<td>Challenged and excluded from the tally. This is a deliberate check, distinct from a marking mistake.</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="https://www.elections.ca/res/loi/jud/jud_e.pdf#page=28">Elections Canada’s recount handbook, page 28</a> distinguishes returned papers from rejected ballots. The <a href="https://electionguard.vote/overview/Glossary/">ElectionGuard glossary</a> explains the technical use of “spoiled” for a challenge.</p>
+<p>In <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a> a valid first choice can count even when an overvote blocks a later transfer. A completely valid ballot can also <a href="exhaustion.html">run out of choices</a>. Calling either paper “thrown away” erases what actually happened in earlier rounds.</p>
+<h2 id="did-one-study-find-seven-times-as-many-spoiled-ballots">Did one study find seven times as many spoiled ballots?</h2>
+<p>The <a href="https://rangevoting.org/SPRates.html">San Francisco comparison, Tables 1 and 2</a> gives <strong>overvote</strong> totals for different offices in 2004. Using the printed totals gives the following rates.</p>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Contests</th>
+<th style="text-align: right;">Overvotes</th>
+<th style="text-align: right;">Denominator</th>
+<th style="text-align: right;">Rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ranked supervisor races, top rank</td>
+<td style="text-align: right;">1,347</td>
+<td style="text-align: right;">223,837</td>
+<td style="text-align: right;">0.602%</td>
+</tr>
+<tr>
+<td>Selected choose-one races</td>
+<td style="text-align: right;">1,062</td>
+<td style="text-align: right;">1,294,721</td>
+<td style="text-align: right;">0.082%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The ratio is about <strong>7.34</strong>. The absolute difference is about <strong>0.52 percentage points</strong>. Neither figure measures all spoiled ballots. The second denominator combines contests, so one person can contribute many times. The second table also describes an incomplete count. Different offices and completion dates make a universal multiplier hard to defend.</p>
+<p>There are arithmetic problems in the source. The seven overvote entries sum to 1,346. In District 1, 30,721 minus 1,934 is 28,787, while the table prints 27,787. Check the <a href="https://sfelections.org/results/20041102w/index.html">city’s election archive</a> before reusing individual figures.</p>
+<h2 id="is-there-stronger-evidence-of-a-usability-cost">Is there stronger evidence of a usability cost?</h2>
+<p>Yes. <a href="https://link.springer.com/article/10.1007/s11109-025-10028-4">Pettigrew and Radley, Figure 4</a> compared attempts to vote in ranked and non-ranked races on the same ballots across six election events. They reported average rejection rates of <strong>0.04%</strong> for non-ranked races and <strong>0.35%</strong> in the first ranked round. The final-round figure of <strong>0.53%</strong> covers only races requiring several rounds.</p>
+<p>This is a meaningful difference even though the percentages are small. The paper also finds that about nine in ten votes with an improper mark still made the final tally. An unusual mark, a rejected vote and an intentionally blank contest require separate counts. For practical examples, compare <a href="reports.html">one skipped rank with two</a>.</p>
+<div class="next"><span class="eyebrow">Read next</span><a href="alaska.html">Alaska eliminated the head-to-head winner →</a></div>
+</article></div></main>
+<footer><div class="frame"><div><b>RCV-IRV Library</b><p>An independent guide to single-winner instant runoff.</p></div>
+<nav aria-label="More"><a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">Terminology</a><a href="https://github.com/masiarek/rcv-irv-library">GitHub</a><a href="https://github.com/masiarek/rcv-irv-library/issues">Suggest a correction</a></nav></div></footer>
+</body></html>

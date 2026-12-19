@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can a candidate win by losing support? · RCV-IRV Library</title>
+<meta name="description" content="Try three sizes of the same election. Move two voters, stay home or reverse every ranking.">
+<link rel="canonical" href="https://masiarek.github.io/rcv-irv-library/paradoxes.html"><meta name="theme-color" content="#124e47">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="library.css">
+<script defer src="library.js"></script></head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame mast">
+<a class="brand" href="index.html"><img src="mark.svg" width="34" height="34" alt="">RCV-IRV Library</a>
+<nav aria-label="Main"><a href="index.html#guides">All guides</a><a href="fairvote.html">FairVote claims</a><a href="audits.html">Local counts</a><a href="glossary.html">Glossary</a></nav>
+</div></header>
+<main id="main"><div class="frame article">
+<aside><div class="rail"><a class="back" href="index.html#guides">← All guides</a>
+<nav aria-label="In this guide"><p class="eyebrow">In this guide</p><a href="#count-one-column-at-a-time">Count one column at a time</a><a href="#move-two-voters-in-the-smallest-election">Move two voters in the smallest election</a><a href="#test-all-three-sizes">Test all three sizes</a><a href="#divide-the-57-voters-into-precincts">Divide the 57 voters into precincts</a></nav>
+<a class="source" href="https://github.com/masiarek/rcv-irv-library/blob/main/guides/paradoxes.md">Page source ↗</a></div></aside>
+<article>
+<div class="kicker"><span>Elections and counterexamples</span> <span>4 min read</span></div>
+<h1>Can a candidate win by losing support?</h1><p class="intro">Yes. Moving some voters away from a losing candidate can change who leaves first. The same candidate can then win the final. We can reproduce this with only 29 voters and three complete rankings.</p>
+<p><a href="https://rangevoting.org/CompleteIdioticIRV.html">Warren D. Smith’s example</a> uses 57 voters and suggests two smaller versions. Here are all three, independently counted under ordinary <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a>. In each exercise, start again from the original ballots.</p>
+<h2 id="count-one-column-at-a-time">Count one column at a time</h2>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Ballots</th>
+<th style="text-align: right;">57 voters</th>
+<th style="text-align: right;">40 voters</th>
+<th style="text-align: right;">29 voters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A &gt; B &gt; C</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>B &gt; C &gt; A</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td>C &gt; A &gt; B</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>First out</td>
+<td style="text-align: right;">C</td>
+<td style="text-align: right;">C</td>
+<td style="text-align: right;">C</td>
+</tr>
+<tr>
+<td>A beats B</td>
+<td style="text-align: right;">33–24</td>
+<td style="text-align: right;">23–17</td>
+<td style="text-align: right;">17–12</td>
+</tr>
+</tbody>
+</table></div>
+<p>B leads on first choices. C has the fewest and every C ballot moves to A. In the 57-voter column, A beats B 33–24, B beats C 42–15 and C beats A 39–18. The other columns have the same cycle. No candidate beats every rival.</p>
+<h2 id="move-two-voters-in-the-smallest-election">Move two voters in the smallest election</h2>
+<p>Suppose two of B's twelve supporters now prefer C to B. They change <strong>B &gt; C &gt; A</strong> to <strong>C &gt; B &gt; A</strong>, keeping A last. Now A has 9, B has 10 and C has 10. A leaves. The nine A ballots go to B, who wins <strong>19–10</strong>. B lost first choices and went from loser to winner.</p>
+<p>Now restore the original 29 ballots. Five voters raise A from last to first, keeping B ahead of C. The first totals become A 14, B 7 and C 8. B leaves, sending all seven votes to C. <strong>A loses 14–15 after gaining five first choices.</strong></p>
+<h2 id="test-all-three-sizes">Test all three sizes</h2>
+<p>A <strong>monotonicity failure</strong> occurs when greater support hurts a candidate, or less support helps. The table also checks three other changes. Each cell gives the number of affected ballots where relevant and the new result.</p>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Change to the original election</th>
+<th scope="col">57 voters</th>
+<th scope="col">40 voters</th>
+<th scope="col">29 voters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lower B from first to second on B &gt; C &gt; A</td>
+<td>4 changed, B wins 38–19</td>
+<td>2 changed, B wins 27–13</td>
+<td>2 changed, B wins 19–10</td>
+</tr>
+<tr>
+<td>Raise A from last to first on B &gt; C &gt; A</td>
+<td>10 changed, C wins 29–28</td>
+<td>7 changed, C wins 21–19</td>
+<td>5 changed, C wins 15–14</td>
+</tr>
+<tr>
+<td>Those same voters stay home</td>
+<td>10 absent, C wins 29–18</td>
+<td>7 absent, C wins 21–12</td>
+<td>5 absent, C wins 15–9</td>
+</tr>
+<tr>
+<td>Remove B from all ballots</td>
+<td>C wins 39–18</td>
+<td>C wins 28–12</td>
+<td>C wins 20–9</td>
+</tr>
+<tr>
+<td>Reverse every ranking</td>
+<td>A wins 39–18</td>
+<td>A wins 28–12</td>
+<td>A wins 20–9</td>
+</tr>
+</tbody>
+</table></div>
+<p>The voters who stay home prefer C to A. By sitting out they get a winner they like better. This is a <strong>participation failure</strong>, often called a <em>no-show paradox</em>. Removing the losing candidate B changes the winner, a common test for a <strong>spoiler</strong>. Reversing every preference and still electing A shows a failure of <strong>reversal symmetry</strong>.</p>
+<p>Each example is a test of possibility. The column counts are designed to expose the behavior. They say nothing about its frequency. Compare <a href="reversals.html">documented election profiles</a>.</p>
+<h2 id="divide-the-57-voters-into-precincts">Divide the 57 voters into precincts</h2>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Precinct</th>
+<th style="text-align: right;">A &gt; B &gt; C</th>
+<th style="text-align: right;">B &gt; C &gt; A</th>
+<th style="text-align: right;">C &gt; A &gt; B</th>
+<th scope="col">Local result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>East</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">7</td>
+<td>B wins 12–7</td>
+</tr>
+<tr>
+<td>North</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">8</td>
+<td>B wins 11–8</td>
+</tr>
+<tr>
+<td>South</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0</td>
+<td>B wins 10–9</td>
+</tr>
+<tr>
+<td>All</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">15</td>
+<td>A wins 33–24</td>
+</tr>
+</tbody>
+</table></div>
+<p>East and North eliminate A. South already has a majority for B with A on nine votes, B on ten and C on zero. There is no elimination there. Together they eliminate C. This shows why <a href="audits.html">local winners cannot replace the combined count</a>. It is a different test from asking <a href="pairs.html">whether compact local summaries can be added</a>.</p>
+<div class="next"><span class="eyebrow">Read next</span><a href="alternatives.html">What if two candidates are equally good? →</a></div>
+</article></div></main>
+<footer><div class="frame"><div><b>RCV-IRV Library</b><p>An independent guide to single-winner instant runoff.</p></div>
+<nav aria-label="More"><a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">Terminology</a><a href="https://github.com/masiarek/rcv-irv-library">GitHub</a><a href="https://github.com/masiarek/rcv-irv-library/issues">Suggest a correction</a></nav></div></footer>
+</body></html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can more support make a winner lose? · RCV-IRV Library</title>
+<meta name="description" content="Test monotonicity in Alaska and San Francisco, then examine center squeeze in Burlington.">
+<link rel="canonical" href="https://masiarek.github.io/rcv-irv-library/reversals.html"><meta name="theme-color" content="#124e47">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="library.css">
+<script defer src="library.js"></script></head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame mast">
+<a class="brand" href="index.html"><img src="mark.svg" width="34" height="34" alt="">RCV-IRV Library</a>
+<nav aria-label="Main"><a href="index.html#guides">All guides</a><a href="fairvote.html">FairVote claims</a><a href="audits.html">Local counts</a><a href="glossary.html">Glossary</a></nav>
+</div></header>
+<main id="main"><div class="frame article">
+<aside><div class="rail"><a class="back" href="index.html#guides">← All guides</a>
+<nav aria-label="In this guide"><p class="eyebrow">In this guide</p><a href="#upward-reversal-in-alaska">Upward reversal in Alaska</a><a href="#downward-reversal-in-san-francisco">Downward reversal in San Francisco</a><a href="#burlington-and-the-compromise-candidate">Burlington and the compromise candidate</a><a href="#does-adding-a-backup-hurt-my-favorite">Does adding a backup hurt my favorite?</a></nav>
+<a class="source" href="https://github.com/masiarek/rcv-irv-library/blob/main/guides/reversals.md">Page source ↗</a></div></aside>
+<article>
+<div class="kicker"><span>Elections and counterexamples</span> <span>2 min read</span></div>
+<h1>Can more support make a winner lose?</h1><p class="intro">Yes. Raising a candidate can change who gets eliminated first. The winner may then face a rival who can beat them. Lowering a loser can reverse the effect.</p>
+<p><strong>Monotonicity</strong> is the expectation that moving a winner higher on some ballots while preserving everyone else's relative order should never cost that candidate the election. These are hypothetical changes to published counts. They show what <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a> can do. They supply no evidence that voters tried to engineer the outcome.</p>
+<h2 id="upward-reversal-in-alaska">Upward reversal in Alaska</h2>
+<p>In the <a href="alaska.html">August 2022 special election</a>, Peltola won. In a <a href="https://arxiv.org/pdf/2209.04764#page=3">researchers’ experiment, page 3</a>, change 6,000 Palin-only rankings to Peltola first, Palin second. Everyone else stays in place.</p>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">First choices</th>
+<th style="text-align: right;">Reported</th>
+<th style="text-align: right;">After raising Peltola</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Peltola</td>
+<td style="text-align: right;">75,799</td>
+<td style="text-align: right;">81,799</td>
+</tr>
+<tr>
+<td>Palin</td>
+<td style="text-align: right;">58,973</td>
+<td style="text-align: right;">52,973</td>
+</tr>
+<tr>
+<td>Begich</td>
+<td style="text-align: right;">53,810</td>
+<td style="text-align: right;">53,810</td>
+</tr>
+</tbody>
+</table></div>
+<p>Now Palin goes out. Peltola gains 3,652 transfers and reaches 85,451. Begich takes 34,049 and reaches 87,859. <strong>Peltola loses after gaining support.</strong> The new opponent is the key.</p>
+<h2 id="downward-reversal-in-san-francisco">Downward reversal in San Francisco</h2>
+<p><a href="https://arxiv.org/pdf/2301.12075#page=4">Graham-Squire and McCune, Table 2</a> examine District 7 in 2020 after four candidates have left. In their three-candidate profile, Engardio has 14,119, Melgar 11,652 and Nguyen 10,855. Nguyen leaves. Melgar beats Engardio 18,561–16,370.</p>
+<p>Move Engardio <strong>down</strong> one place on 800 ballots that rank Engardio, Nguyen, Melgar. The new totals are Engardio 13,319, Nguyen 11,655 and Melgar 11,652. Just three votes separate the bottom two. Now Melgar leaves. Of those ballots, 4,050 transfer to Engardio, 5,708 to Nguyen and 1,894 stop. <strong>Engardio wins 17,369–17,363</strong> despite losing support.</p>
+<p>This is a recount of the paper's reduced profile. The <a href="https://www.sfelections.org/results/20201103/data/20201201/d7/20201201_d7_detail.pdf">city’s official results</a> describe the actual election.</p>
+<h2 id="burlington-and-the-compromise-candidate">Burlington and the compromise candidate</h2>
+<p>In the <a href="https://arxiv.org/pdf/2301.12075#page=9">2009 mayoral reconstruction, Table 4</a>, the last three are Wright with 3,297, Kiss with 2,982 and Montroll with 2,554. Montroll drops out. In this reduced dataset Kiss beats Wright 4,314–4,064.</p>
+<p>Compare the same preferences directly. Montroll beats Kiss 4,067–3,477 and Wright 4,597–3,668. The method eliminated the candidate who could win either contest. This demonstrates <strong>center squeeze</strong> without any hypothetical voter changing a mark. It is a different test from monotonicity.</p>
+<h2 id="does-adding-a-backup-hurt-my-favorite">Does adding a backup hurt my favorite?</h2>
+<p>Under ordinary instant runoff, simply adding valid lower choices beneath an unchanged first choice cannot hurt that favorite. The ballot stays with the favorite until that person is eliminated or the count ends. This property is called <strong>later-no-harm</strong>. Reordering names can change who gets eliminated. That is why later-no-harm can hold even while monotonicity fails.</p>
+<p><a href="https://arxiv.org/pdf/2301.12075#page=12">Table 7 of the U.S. study</a> reports upward and downward vulnerabilities in 1.6% and 1.1% respectively of its 182 contests. These are properties of the observed profiles under hypothetical changes. They do not estimate attempts at manipulation.</p>
+<div class="next"><span class="eyebrow">Read next</span><a href="paradoxes.html">Can a candidate win by losing support? →</a></div>
+</article></div></main>
+<footer><div class="frame"><div><b>RCV-IRV Library</b><p>An independent guide to single-winner instant runoff.</p></div>
+<nav aria-label="More"><a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">Terminology</a><a href="https://github.com/masiarek/rcv-irv-library">GitHub</a><a href="https://github.com/masiarek/rcv-irv-library/issues">Suggest a correction</a></nav></div></footer>
+</body></html>

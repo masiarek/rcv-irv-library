@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why “ranked choice voting” gets confusing · RCV-IRV Library</title>
+<meta name="description" content="Separate the ranked ballot from the way it is counted. Try equal ranks.">
+<link rel="canonical" href="https://masiarek.github.io/rcv-irv-library/name.html"><meta name="theme-color" content="#124e47">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="library.css">
+<script defer src="library.js"></script></head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame mast">
+<a class="brand" href="index.html"><img src="mark.svg" width="34" height="34" alt="">RCV-IRV Library</a>
+<nav aria-label="Main"><a href="index.html#guides">All guides</a><a href="fairvote.html">FairVote claims</a><a href="audits.html">Local counts</a><a href="glossary.html">Glossary</a></nav>
+</div></header>
+<main id="main"><div class="frame article">
+<aside><div class="rail"><a class="back" href="index.html#guides">← All guides</a>
+<nav aria-label="In this guide"><p class="eyebrow">In this guide</p><a href="#same-nine-ballots-three-winners">Same nine ballots, three winners</a><a href="#what-if-i-like-two-candidates-equally">What if I like two candidates equally?</a><a href="#names-you-may-encounter">Names you may encounter</a><a href="#other-ways-to-count-rankings">Other ways to count rankings</a></nav>
+<a class="source" href="https://github.com/masiarek/rcv-irv-library/blob/main/guides/name.md">Page source ↗</a></div></aside>
+<article>
+<div class="kicker"><span>Start here</span> <span>4 min read</span></div>
+<h1>Why “ranked choice voting” gets confusing</h1><p class="intro">You can like ranked ballots and object to the way instant runoff counts them. Ask two questions. What can voters mark? How do those marks select the winner?</p>
+<p>My view is that <strong>equal ranks make a ranked ballot more useful</strong>. They let a voter say exactly where a preference ends. The biggest weakness in instant runoff is the elimination rule. It can remove the one candidate a majority would choose over every rival.</p>
+<p>This library uses <strong>RCV</strong> for the family of ranked choice methods. <strong><a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a></strong> means a single winner chosen by instant runoff voting. It is our shorthand. In a U.S. election guide, “RCV” alone often means this particular count. Always check the local definition.</p>
+<h2 id="same-nine-ballots-three-winners">Same nine ballots, three winners</h2>
+<p>Here is a complete election you can count on paper. Every voter ranks all three candidates. No ballot exhausts.</p>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Voters</th>
+<th scope="col">First</th>
+<th scope="col">Second</th>
+<th scope="col">Third</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>Ava</td>
+<td>Cam</td>
+<td>Ben</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Ben</td>
+<td>Cam</td>
+<td>Ava</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Cam</td>
+<td>Ben</td>
+<td>Ava</td>
+</tr>
+</tbody>
+</table></div>
+<ol>
+<li><strong>Choose-one plurality elects Ava</strong> if everyone votes for their first choice. She leads 4–3–2.</li>
+<li><strong>RCV-IRV elects Ben.</strong> Cam starts last and drops out. Both Cam voters prefer Ben to Ava. Ben wins 5–4.</li>
+<li><strong><a href="https://www.equal.vote/ranked_robin">Ranked Robin</a> elects Cam.</strong> Compare each pair using the whole order. Cam beats Ava 5–4 and Ben 6–3. Ben beats Ava 5–4. Cam has two wins, Ben one, Ava none.</li>
+</ol>
+<p>Cam is the <strong>Condorcet winner</strong>, the candidate who would beat every rival one on one. The elimination rule discards Cam before either of those matchups can decide the election. This is a strong reason to prefer Ranked Robin if the goal is to elect such a candidate whenever one exists. <a href="alaska.html">Alaska shows why it matters</a>.</p>
+<h2 id="what-if-i-like-two-candidates-equally">What if I like two candidates equally?</h2>
+<p>A <strong>strict ranking</strong> puts one name ahead of the other. An <strong>equal rank</strong> lets you say “I like Ava and Cam equally, and I prefer both to Ben.” Standard U.S. instant runoff ballots generally require distinct ranks. Under <a href="https://www.elections.alaska.gov/doc/mp/2022/2022Primary%26SpecialGeneral.pdf#page=16">Alaska’s 2022 instructions, page 16</a>, marking two names at the same rank creates an overvote that can stop the count there.</p>
+<p><a href="https://masiarek.github.io/star-voting-library/05_Ranked_Robin/01_Learn/ranked_robin.html">Ranked Robin</a> permits equal ranks. On a <strong>separate</strong> ballot marked <strong>Ava = Cam &gt; Ben</strong>, here is everything the count learns.</p>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Matchup</th>
+<th scope="col">What this ballot adds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ava against Ben</td>
+<td>One preference for Ava</td>
+</tr>
+<tr>
+<td>Cam against Ben</td>
+<td>One preference for Cam</td>
+</tr>
+<tr>
+<td>Ava against Cam</td>
+<td>No preference between them</td>
+</tr>
+</tbody>
+</table></div>
+<p>The voter can support both favorites without inventing a difference between them. There is at most one vote in any given matchup. Allowing a tie changes what a voter can say. Comparing all pairs changes what the count uses. Cam won on the original nine <em>strict</em> ballots without needing any ties.</p>
+<h2 id="names-you-may-encounter">Names you may encounter</h2>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Label</th>
+<th scope="col">What to look for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ranked choice voting in the U.S.</td>
+<td>Often single-winner instant runoff, sometimes a broader group including multi-seat rules. See <a href="https://fairvote.org/ranked-choice-voting-faq/">FairVote’s FAQ</a>.</td>
+</tr>
+<tr>
+<td>Alternative Vote (AV)</td>
+<td>The <a href="https://www.parliament.uk/about/how/elections-and-voting/voting-systems/">UK Parliament guide</a> describes this count for several parliamentary offices. The UK uses other methods too.</td>
+</tr>
+<tr>
+<td>Preferential voting</td>
+<td>Australia's <a href="https://www.aec.gov.au/media/2025/05-17.htm">House of Representatives count</a> excludes the lowest candidate and redistributes preferences. The Senate has different rules.</td>
+</tr>
+<tr>
+<td>Hare, or instant runoff with successive elimination</td>
+<td>Remove the candidate with the fewest current first choices. The label alone leaves <a href="rules.html">ties, skips and batch elimination</a> unspecified.</td>
+</tr>
+<tr>
+<td>Single transferable vote (STV)</td>
+<td>Usually a multi-seat proportional count with a quota and transfers of surplus votes. Check the number of seats.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The name was already in use in <a href="https://archive.fairvote.org/rcv/brochures/SF_Research_IRV_Success.pdf#page=1">San Francisco’s 2004 election</a>. A later change in an organization's marketing would not establish where the name originated. Celeste Landry’s <a href="https://lwvbc.clubexpress.com/content.aspx?page_id=5&amp;club_id=629866&amp;item_id=63120">What Is RCV Anyway?</a> documents how even advocates draw different boundaries.</p>
+<h2 id="other-ways-to-count-rankings">Other ways to count rankings</h2>
+<ul>
+<li><strong>Borda</strong> assigns points by position. With two, one and zero points on our nine ballots, Cam gets 11, Ava 8 and Ben 8.</li>
+<li><strong>Bucklin</strong> adds support at successively deeper ranks until a majority threshold is reached. Specify what happens if several candidates reach it together.</li>
+<li><strong>Coombs</strong> uses last-place opposition for elimination. <a href="https://pref-voting.readthedocs.io/en/stable/iterative_methods.html">Compare the elimination rules</a>.</li>
+<li><strong>Ranked Robin, Ranked Pairs, Schulze and Condorcet Minimax</strong> all elect a candidate who beats every rival when one exists. They can differ when preferences form a cycle. See <a href="alternatives.html">alternatives</a>.</li>
+</ul>
+<p><strong>Approval</strong> asks whom you approve. <strong>STAR Voting</strong> asks for scores in stars. Neither requires ranking names in order. A criticism of how instant runoff eliminates candidates needs its own evidence before applying it to another rule.</p>
+<p>For a deeper discussion of polarization and the limits of estimating a political center from voters’ rankings, see <a href="https://illinoislawreview.org/wp-content/uploads/2024/11/Atkinson-Foley-Ganz.pdf">Atkinson, Foley and Ganz</a>. Winning every head-to-head comparison alone does not tell us a candidate’s ideology.</p>
+<div class="next"><span class="eyebrow">Read next</span><a href="rules.html">What happens in each round? →</a></div>
+</article></div></main>
+<footer><div class="frame"><div><b>RCV-IRV Library</b><p>An independent guide to single-winner instant runoff.</p></div>
+<nav aria-label="More"><a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">Terminology</a><a href="https://github.com/masiarek/rcv-irv-library">GitHub</a><a href="https://github.com/masiarek/rcv-irv-library/issues">Suggest a correction</a></nav></div></footer>
+</body></html>

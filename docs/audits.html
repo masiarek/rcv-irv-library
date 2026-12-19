@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which votes can a precinct count locally? · RCV-IRV Library</title>
+<meta name="description" content="Add two precinct sheets. Separate tabulation, reporting delays and paper audits.">
+<link rel="canonical" href="https://masiarek.github.io/rcv-irv-library/audits.html"><meta name="theme-color" content="#124e47">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="library.css">
+<script defer src="library.js"></script></head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame mast">
+<a class="brand" href="index.html"><img src="mark.svg" width="34" height="34" alt="">RCV-IRV Library</a>
+<nav aria-label="Main"><a href="index.html#guides">All guides</a><a href="fairvote.html">FairVote claims</a><a href="audits.html" aria-current="page">Local counts</a><a href="glossary.html">Glossary</a></nav>
+</div></header>
+<main id="main"><div class="frame article">
+<aside><div class="rail"><a class="back" href="index.html#guides">← All guides</a>
+<nav aria-label="In this guide"><p class="eyebrow">In this guide</p><a href="#try-two-precincts">Try two precincts</a><a href="#what-has-to-be-centralized">What has to be centralized?</a><a href="#check-the-precinct-sheets">Check the precinct sheets</a><a href="#what-can-other-methods-send">What can other methods send?</a><a href="#can-a-late-ballot-delay-the-result">Can a late ballot delay the result?</a><a href="#what-makes-checking-easier">What makes checking easier?</a></nav>
+<a class="source" href="https://github.com/masiarek/rcv-irv-library/blob/main/guides/audits.md">Page source ↗</a></div></aside>
+<article>
+<div class="kicker"><span>Alternatives and verification</span> <span>8 min read</span></div>
+<h1>Which votes can a precinct count locally?</h1><p class="intro"><strong>Single-winner STAR Voting and Ranked Robin can both be counted locally.</strong> Each precinct can publish a short table. Anyone can check the addition and reproduce the result. <a href="pairs.html">Ranked Pairs</a> has the same advantage.</p>
+<p>Ben wins both precincts. Count the same ballots together and Ben comes last. This is the practical difficulty behind the debate over central tabulation.</p>
+<p>A <strong>precinct</strong> is a local voting district. <strong>Precinct summability</strong> asks whether each precinct can count once, publish a compact set of numbers and have anyone add corresponding numbers to recover the overall result. For <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a>, or instant runoff, the next transfer depends on <strong>who was eliminated across the whole contest</strong>.</p>
+<h2 id="try-two-precincts">Try two precincts</h2>
+<p>The 26 voters here are invented. Each arrow points to the next preference. Treat the precincts as parts of one contest. The local runoffs below illustrate a tempting mistake.</p>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Ranking</th>
+<th style="text-align: right;">North</th>
+<th style="text-align: right;">South</th>
+<th style="text-align: right;">Together</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ava → Ben → Cam</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Ben → Ava → Cam</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Ben → Cam → Ava</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Cam → Ben → Ava</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+</tbody>
+</table></div>
+<div class="flow">
+<div class="branch">
+<section><h3>North · 13 voters</h3><p>Ava 6 · Ben 4 · Cam 3</p><p>Cam leaves. Three votes move to Ben.</p><p class="blue"><b>Ben wins locally, 7–6</b></p></section>
+<section><h3>South · 13 voters</h3><p>Ava 3 · Ben 4 · Cam 6</p><p>Ava leaves. Three votes move to Ben.</p><p class="blue"><b>Ben wins locally, 7–6</b></p></section>
+</div>
+<p class="fork">Add the original first choices from both precincts</p>
+<p class="red"><b>Ava 9 · Ben 8 · Cam 9</b>Ben leaves first. Five of his ballots move to Ava, three to Cam. <strong>Ava wins the election 14–12.</strong></p>
+</div>
+
+<p>The local finals feature different opponents. Adding Ben's two sevens would count transfers he never receives in the actual race. Even the <strong>combined first totals</strong> leave something out. Change just the five Ben → Ava → Cam ballots to Ben → Cam → Ava. Those first totals stay 9, 8 and 9, but Cam now wins 17–9.</p>
+<p>This is a test of <strong>consistency</strong>. Does the same winner in both parts win the whole? It fails here. That fact alone tells us nothing conclusive about the size of the summaries we can add. <a href="pairs.html">Ranked Pairs shows why</a>.</p>
+<p>This example extends <a href="https://rangevoting.org/IrvNonAdd.html">a two-district illustration</a> by filling every rank. In the original, eight Ben-only ballots exhaust after he leaves. Ava and Cam tie 9–9. Here all 26 stay active and the combined winner is clear.</p>
+<h2 id="what-has-to-be-centralized">What has to be centralized?</h2>
+<p>Everyone must agree on the same elimination for the next round. There are several ways to do this.</p>
+<ul>
+<li><strong>Gather rankings centrally.</strong> A central tabulator can replay transfers from digital rankings called cast vote records. <a href="https://mgaleg.maryland.gov/cmte_testimony/2025/wam/1a7bJhJjI-_nY6NL1lEaoIiiIxoCQJdz7.pdf#page=13">Section 4 of this implementation guide</a> describes that workflow. <a href="https://www.elections.alaska.gov/ballot-counting-process/counting-system-and-schedule/">Alaska</a> reports first choices from local counting locations and conducts subsequent counts at the Director's Office.</li>
+<li><strong>Keep the ballots local.</strong> Add first choices across locations and announce that Ben is out. North reports four transfers to Ava. South reports one to Ava and three to Cam. The totals reproduce 14–12. <a href="https://www.presidentialelection.ie/wp-content/uploads/2025/08/information-note-for-candidates-at-presidential-elections.pdf#page=11">Ireland's presidential count</a> uses local counts coordinated by a national returning officer.</li>
+<li><strong>Send counts of each ranking pattern.</strong> Our four-row table suffices here. With ten candidates there are 10! = 3,628,800 possible complete strict orders before considering partial rankings. Most will be absent in a small contest. Sending only patterns that occur can still reveal distinctive individual rankings.</li>
+</ul>
+<p>So local processing can start immediately. <strong>The cost is keeping the detailed ranking information or coordinating repeated rounds.</strong> A physical count at one site is a design choice. The example proves that adding local winners or first totals is insufficient. For the formal question of how summary size grows with the number of candidates, see the <a href="https://electowiki.org/wiki/Summability_criterion">summability criterion</a>.</p>
+<h2 id="check-the-precinct-sheets">Check the precinct sheets</h2>
+<p>First count who is preferred in each pair. <strong>Ranked Robin</strong> uses these three rows. For a second exercise with <strong>STAR Voting</strong>, suppose each voter gives their favorite five stars, second choice three stars and last choice zero. Because the scores preserve every comparison, STAR can reuse the same three rows. It also needs the three score totals below.</p>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">What the precinct reports</th>
+<th style="text-align: right;">North</th>
+<th style="text-align: right;">South</th>
+<th style="text-align: right;">Sum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ben vs Ava</td>
+<td style="text-align: right;">7–6</td>
+<td style="text-align: right;">10–3</td>
+<td style="text-align: right;">17–9</td>
+</tr>
+<tr>
+<td>Ben vs Cam</td>
+<td style="text-align: right;">10–3</td>
+<td style="text-align: right;">7–6</td>
+<td style="text-align: right;">17–9</td>
+</tr>
+<tr>
+<td>Ava vs Cam</td>
+<td style="text-align: right;">10–3</td>
+<td style="text-align: right;">4–9</td>
+<td style="text-align: right;">14–12</td>
+</tr>
+<tr>
+<td>Ava's stars</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">60</td>
+</tr>
+<tr>
+<td>Ben's stars</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">94</td>
+</tr>
+<tr>
+<td>Cam's stars</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">39</td>
+<td style="text-align: right;">54</td>
+</tr>
+</tbody>
+</table></div>
+<p>Check Ben's 47 stars in North. Four voters give him five stars, and the other nine give him three. That makes 4 × 5 + 9 × 3 = 47.</p>
+<p><strong>Ranked Robin elects Ben</strong> because he wins both matchups. <strong>STAR advances Ben and Ava</strong> on scores of 94 and 60. The Ben–Ava row gives Ben the automatic runoff, 17–9. These assumed stars are one illustration. <a href="alternatives.html">Other scores can produce different finalists</a>.</p>
+<h2 id="what-can-other-methods-send">What can other methods send?</h2>
+<p>For ten candidates, count the numbers needed to decide an ordinary untied election. Additional reporting, tie and ballot-accounting rules may require more.</p>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Method</th>
+<th scope="col">Add these local totals</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Choose-one plurality or Approval</td>
+<td>10 counts, one per candidate. Approval allows multiple selections.</td>
+</tr>
+<tr>
+<td>Ranked Robin or Ranked Pairs</td>
+<td>45 pairs. For each pair, report both directions, giving 90 counts.</td>
+</tr>
+<tr>
+<td>Single-winner STAR Voting</td>
+<td>10 star totals and the same 90 directional counts based on higher scores. Include the ballot count to recover equal support in each pair.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <strong>preference matrix</strong> is the set of two-way comparisons. With all those comparisons, the central office never needs to request another count to identify the runoff winner. During a hand count, precincts could instead wait for the two STAR finalists and compare just that pair in a second pass. See the <a href="https://www.starvoting.org/audit">STAR counting guide</a>.</p>
+<h2 id="can-a-late-ballot-delay-the-result">Can a late ballot delay the result?</h2>
+<p>A close early elimination can change which later comparisons matter. Add two new Ben → Ava → Cam ballots to the original 26. Ben now has 10 first choices. Ava and Cam tie for last at nine, so a tie rule is needed before transfers. Both possible finals favor Ben. The old 14–12 tally cannot simply absorb two votes for Ben.</p>
+<p>First-choice totals and provisional rounds can be published before the last ballot arrives. The elimination order may have to be recomputed. Replaying an electronic count differs from physically rescanning every ballot. Deadlines, transport and adjudication of ambiguous marks also affect timing. A particular delay needs evidence about that election.</p>
+<p><a href="https://www.maine.gov/sos/sites/maine.gov.sos/files/content/assets/RCVTabulationExplainer.2020.pdf">Maine’s 2020 explainer</a> describes couriers bringing ballots or memory devices to Augusta. That can add time even when software runs quickly. The state also <a href="https://www.maine.gov/sos/elections-voting/election-results-data/election-results-2018">published records for the 2018 election</a>. Check a particular contest before drawing conclusions about public access.</p>
+<p><strong>North Carolina in 2010</strong> used a special rule in certain judicial races. <a href="https://www.nccivitas.org/files/IRV%20Info%20Sheet%202010.pdf">Voter instructions</a> allowed three ranks and advanced the leading two first-choice candidates together. <a href="https://fairvote.org/press/instant_runoff_tallies_start_in_court_of_appeals_superior_court_races/">FairVote reported</a> that the November 2 vote was canvassed on November 23 and runoff counting began November 29. Equipment and local procedures varied. That schedule cannot tell us how long a modern successive-elimination count would take.</p>
+<h2 id="what-makes-checking-easier">What makes checking easier?</h2>
+<p><strong>Addition is easy to audit informally.</strong> Start from the local sheets above. Check that every pair accounts for the same 13 ballots in each precinct, including a column for ties if necessary. Add the stars, identify the finalists and find the correct runoff row. Someone can repeat those steps with a pencil.</p>
+<p><strong>The harder question is whether the precinct sheets match the paper.</strong> A wrong count in one precinct can add up perfectly. For STAR, a close second-versus-third score gap can matter as much as the runoff margin. For Ranked Robin, a close head-to-head result could change who has the most wins.</p>
+<p>Recomputing a report checks arithmetic. An outcome audit uses independent evidence, usually a trustworthy paper trail. A <strong>risk-limiting audit</strong> has a specified minimum chance of correcting a wrong reported outcome, potentially by expanding to a full hand count.</p>
+<p>Verifying Ava's two-vote final margin would miss the most important question here. Was Ben really last in round one? A close early elimination can require substantial work even if the final margin looks comfortable.</p>
+<p><a href="https://arxiv.org/abs/1903.08804">RAIRE</a> develops statements about the count that can be tested against paper ballots to rule out other winners. <a href="https://assets.bouldercounty.gov/wp-content/uploads/2025/03/2024-boulder-county-clerk-and-recorder-public-accountability-and-services-report.pdf#page=2">Boulder County describes its 2023 audit</a> of a ranked choice contest. Audits are possible. Judge any actual implementation by its evidence, procedures and published checks. Counting at a particular location by itself establishes neither security nor fraud.</p>
+<div class="next"><span class="eyebrow">Read next</span><a href="pairs.html">Can precincts count Ranked Pairs locally? →</a></div>
+</article></div></main>
+<footer><div class="frame"><div><b>RCV-IRV Library</b><p>An independent guide to single-winner instant runoff.</p></div>
+<nav aria-label="More"><a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">Terminology</a><a href="https://github.com/masiarek/rcv-irv-library">GitHub</a><a href="https://github.com/masiarek/rcv-irv-library/issues">Suggest a correction</a></nav></div></footer>
+</body></html>

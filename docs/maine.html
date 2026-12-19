@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maine’s “one third” of which ballots? · RCV-IRV Library</title>
+<meta name="description" content="Trace 8,253 inactive ballots through the 2018 House count. Which majority did the winner earn?">
+<link rel="canonical" href="https://masiarek.github.io/rcv-irv-library/maine.html"><meta name="theme-color" content="#124e47">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="library.css">
+<script defer src="library.js"></script></head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame mast">
+<a class="brand" href="index.html"><img src="mark.svg" width="34" height="34" alt="">RCV-IRV Library</a>
+<nav aria-label="Main"><a href="index.html#guides">All guides</a><a href="fairvote.html">FairVote claims</a><a href="audits.html">Local counts</a><a href="glossary.html">Glossary</a></nav>
+</div></header>
+<main id="main"><div class="frame article">
+<aside><div class="rail"><a class="back" href="index.html#guides">← All guides</a>
+<nav aria-label="In this guide"><p class="eyebrow">In this guide</p><a href="#rebuild-the-count">Rebuild the count</a><a href="#three-questions-three-denominators">Three questions, three denominators</a><a href="#majority-of-what">Majority of what?</a><a href="#why-numbers-in-a-sandwich-illustration-differ">Why numbers in a sandwich illustration differ</a></nav>
+<a class="source" href="https://github.com/masiarek/rcv-irv-library/blob/main/guides/maine.md">Page source ↗</a></div></aside>
+<article>
+<div class="kicker"><span>Elections and counterexamples</span> <span>2 min read</span></div>
+<h1>Maine’s “one third” of which ballots?</h1><p class="intro">About one third of the ballots held by the two eliminated candidates had no valid transfer. That was 2.85% of the votes active in the first round.</p>
+<p>The 2018 U.S. House race in Maine's Second District illustrates a common error in criticism of <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a>, or instant runoff. The denominator can change several times in the same paragraph. These numbers follow the court's account in <a href="https://law.justia.com/cases/federal/district-courts/maine/medce/1%3A2018cv00465/55219/64/">Baber v. Dunlap, pages 4–6</a>.</p>
+<h2 id="rebuild-the-count">Rebuild the count</h2>
+<p>Of <strong>296,077</strong> ballots, 6,453 had no valid initial vote under the applicable rules. That left 289,624 votes for candidates.</p>
+<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Candidate</th>
+<th style="text-align: right;">First count</th>
+<th style="text-align: right;">Change</th>
+<th style="text-align: right;">Final</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bruce Poliquin</td>
+<td style="text-align: right;">134,184</td>
+<td style="text-align: right;">+4,747</td>
+<td style="text-align: right;">138,931</td>
+</tr>
+<tr>
+<td>Jared Golden</td>
+<td style="text-align: right;">132,013</td>
+<td style="text-align: right;">+10,427</td>
+<td style="text-align: right;">142,440</td>
+</tr>
+<tr>
+<td>Tiffany Bond</td>
+<td style="text-align: right;">16,552</td>
+<td style="text-align: right;">−16,552</td>
+<td style="text-align: right;">Out</td>
+</tr>
+<tr>
+<td>William Hoar</td>
+<td style="text-align: right;">6,875</td>
+<td style="text-align: right;">−6,875</td>
+<td style="text-align: right;">Out</td>
+</tr>
+<tr>
+<td>Active votes</td>
+<td style="text-align: right;">289,624</td>
+<td style="text-align: right;">−8,253</td>
+<td style="text-align: right;">281,371</td>
+</tr>
+</tbody>
+</table></div>
+<p>Officials eliminated Bond and Hoar together. Follow their <strong>23,427 votes</strong>. Of those, 10,427 moved to Golden, 4,747 went to Poliquin and 8,253 stopped. Each voter who stayed with Poliquin or Golden also had one vote in the final.</p>
+<h2 id="three-questions-three-denominators">Three questions, three denominators</h2>
+<ul>
+<li>How many of the votes needing a transfer stopped? <strong>8,253 / 23,427 = 35.23%.</strong></li>
+<li>How many initially active votes stopped? <strong>8,253 / 289,624 = 2.85%.</strong></li>
+<li>How many ballots lacked a final vote, including initial blanks and invalid marks? <strong>14,706 / 296,077 = 4.97%.</strong></li>
+</ul>
+<p>The same winner had <strong>50.62% of the final active votes</strong> and <strong>49.18% of the initially active votes</strong>. Golden's lead of 3,509 was smaller than the number that stopped transferring. That raises a question about missing preferences. It does not tell us which finalist those voters wanted.</p>
+<h2 id="majority-of-what">Majority of what?</h2>
+<p>A majority means <strong>more than half</strong>. The smallest whole number over half of 296,077 is 148,039. For 281,371 it is 140,686. A fixed 51% threshold gives the wrong answer.</p>
+<p>The <strong>majority criterion</strong> asks whether a candidate with more than half the initial first choices must win. Standard instant runoff passes that test. A different question is whether <em>every</em> winner eventually receives more than half the initial votes. Maine shows why that guarantee fails. A third question asks who would beat every opponent <a href="alaska.html">head-to-head</a>.</p>
+<h2 id="why-numbers-in-a-sandwich-illustration-differ">Why numbers in a sandwich illustration differ</h2>
+<p>The <a href="https://thefga.org/wp-content/uploads/2023/05/Ranked-Choice-Voting-explainer-one-pager-4-6-2023.pdf">Foundation for Government Accountability illustration, pages 1–2</a> uses 8,273 newly exhausted votes and a 138,911 runner-up tally. Those differ by 20 from the corresponding figures in the court account. It also prints 148,040 for a majority of 296,077. Use a single dated source for each calculation. A teaching illustration cannot settle a discrepancy in election returns.</p>
+<div class="next"><span class="eyebrow">Read next</span><a href="reversals.html">Can more support make a winner lose? →</a></div>
+</article></div></main>
+<footer><div class="frame"><div><b>RCV-IRV Library</b><p>An independent guide to single-winner instant runoff.</p></div>
+<nav aria-label="More"><a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">Terminology</a><a href="https://github.com/masiarek/rcv-irv-library">GitHub</a><a href="https://github.com/masiarek/rcv-irv-library/issues">Suggest a correction</a></nav></div></footer>
+</body></html>
