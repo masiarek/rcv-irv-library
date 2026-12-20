@@ -12,6 +12,8 @@ For other organizations’ wording, see [Utah Ranked Choice Voting](utah.md) and
 
 ## Does my next choice get my vote?
 
+[Change one voter’s third choice](exhaustion.md#change-one-ballot) and follow the count. FairVote’s [glossary](https://fairvote.org/resources/glossary/) defines inactivity in terms of whether a ballot counts for anyone in the current round. A vote for a losing finalist is still active.
+
 **False as an unconditional promise.** In the opening answer about how counting works, [FairVote’s FAQ](https://fairvote.org/ranked-choice-voting-faq/) says that when your first choice has no chance, “your vote counts for your next choice.” That leaves out two conditions. The count must continue, and a usable choice must remain.
 
 - Write **Cam → Dee → Ava**. Dee leaves before Cam. If Ava is still in when Cam goes out, your third choice gets your vote.

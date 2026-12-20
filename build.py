@@ -1,5 +1,6 @@
 """Build the static library in docs/ from Markdown, counts and small local assets."""
 
+from hashlib import sha256
 from html import escape
 from pathlib import Path
 import re
@@ -11,6 +12,9 @@ BASE = Path(__file__).resolve().parent
 DEST = BASE / "docs"
 REPO = "https://github.com/masiarek/rcv-irv-library"
 SITE = "https://masiarek.github.io/rcv-irv-library/"
+ASSET_VERSION = sha256(
+    (BASE / "web/library.css").read_bytes() + (BASE / "web/library.js").read_bytes()
+).hexdigest()[:12]
 TERMS = "https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html"
 GROUPS = [
     (
@@ -145,6 +149,34 @@ for slug in INDEX:
 assert set(INDEX) == {p.stem for p in (BASE / "guides").glob("*.md")}
 
 
+def ballot_paths():
+    """Change only the highlighted red ballot, then recount all 18 ballots."""
+    focus, original = CASES["red"]
+    buttons, panels = [], []
+    for ranking, label, note in (
+        ("CDE", "Eli third", "Dee and Eli are out. No valid choice remains."),
+        ("CDA", "Ava third", "Skip Dee. Ava receives the vote at rank three."),
+        ("CDEAB", "Rank all five", "Skip Dee and Eli. Ava receives the vote at rank four."),
+    ):
+        groups = original.copy()
+        groups[ranking] = groups.pop(focus)
+        rounds = count(groups)
+        votes, inactive, _ = rounds[-1]
+        active = sum(votes.values())
+        path = " → ".join(NAMES[c] for c in ranking)
+        steps = "".join(
+            f'<li>Round {i}<strong>{NAMES.get(top(ranking, tally), "Inactive")}</strong></li>'
+            for i, (tally, _, _) in enumerate(rounds, 1)
+        )
+        buttons.append(f'<button type="button" data-pick="{ranking}">{label}</button>')
+        panels.append(f"""<div class="one-ballot" data-rule="{ranking}">
+<strong>{path}</strong><ol>{steps}</ol>
+{note}<p><strong>Ava {votes["A"]} · Ben {votes["B"]}</strong> · {inactive} exhausted<br>
+Ava has {votes["A"]} of {active} active votes ({votes["A"] / active:.1%}).</p></div>""")
+    return f"""<div class="choices" role="group" aria-label="Change one ballot" data-start="{focus}" hidden>
+{"".join(buttons)}</div><div aria-live="polite">{"".join(panels)}</div>"""
+
+
 def trace(color):
     focus, groups = CASES[color]
     legend = " → ".join(NAMES[c] for c in focus)
@@ -185,8 +217,8 @@ def shell(slug, title, desc, main):
 <title>{escape(title)} · {label}</title>
 <meta name="description" content="{escape(desc)}">
 <link rel="canonical" href="{SITE}{path}"><meta name="theme-color" content="#124e47">
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="library.css">
-<script defer src="library.js"></script></head>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="library.css?v={ASSET_VERSION}">
+<script defer src="library.js?v={ASSET_VERSION}"></script></head>
 <body class="{"home" if home else "reading"}">
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="frame mast">
@@ -205,6 +237,8 @@ def guide(slug):
     group, desc = INDEX[slug]
     md = Markdown(extensions=["tables", "toc", "sane_lists"])
     html = md.convert(body)
+    if "<!-- ballot-paths -->" in html:
+        html = html.replace("<!-- ballot-paths -->", ballot_paths())
     for widget in (
         "limit",
         "eleven",

@@ -6,6 +6,8 @@ In [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/con
 
 ## Alaska’s sample, one mark at a time
 
+An empty rank and an eliminated candidate are different. [Change one ballot and follow its path](exhaustion.md#change-one-ballot) to see a transfer past an eliminated choice. The examples below deal with marks on the ballot itself.
+
 These examples use the [2022 Alaska guide, pages 16–17](https://www.elections.alaska.gov/doc/mp/2022/2022Primary%26SpecialGeneral.pdf#page=16). A dash means a blank rank.
 
 | Marks in order | What happens |
