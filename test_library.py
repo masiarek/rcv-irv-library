@@ -2,7 +2,7 @@
 
 from collections import Counter
 from html.parser import HTMLParser
-from itertools import combinations
+from itertools import combinations, permutations
 from pathlib import Path
 from urllib.parse import urlsplit
 import unittest
@@ -295,6 +295,22 @@ class Counts(unittest.TestCase):
             p[order] = p.pop(focus)
             self.check(p, dict(A=10, B=8))
 
+    def test_change_one_ballot(self):
+        focus, original = counts.CASES["red"]
+        for order in ("CDE", "CDA", "CDEAB"):
+            p = original.copy()
+            p[order] = p.pop(focus)
+            inactive = int(order == "CDE")
+            self.assertEqual(results(p), {"EDC": (dict(A=10 - inactive, B=8), inactive)})
+            trail = [counts.top(order, row) for row, _, _ in counts.count(p)]
+            self.assertEqual(trail, ["C", "C", "C", None if inactive else "A"])
+
+    def test_full_ranking_has_a_continuing_choice(self):
+        for ranking in permutations("ABCDE"):
+            for size in range(1, 6):
+                for live in combinations("ABCDE", size):
+                    self.assertEqual(counts.top(ranking, live), min(live, key=ranking.index))
+
     def test_ten_voters(self):
         p = Counter("ABC ACD ADC BAD BDC CAB CBA CDA DBC DCA".split())
         self.assertEqual(
@@ -484,6 +500,11 @@ class Site(unittest.TestCase):
             for widget in (root.parent / "web").glob("*.html"):
                 self.assertNotIn(f"<!-- {widget.stem} -->", html)
         self.assertIn("https://youtu.be/Vte4nly_Neg", pages["post-its.html"].paths)
+        example = (root / "exhaustion.html").read_text()
+        self.assertNotIn("<!-- ballot-paths -->", example)
+        for order in ("CDE", "CDA", "CDEAB"):
+            self.assertIn(f'data-pick="{order}"', example)
+            self.assertIn(f'data-rule="{order}"', example)
         for file in ["name.html", "index.html"]:
             self.assertIn("https://bettervoting.com/jxq634/results", pages[file].paths)
 

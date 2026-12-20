@@ -12,6 +12,9 @@ if (picker) {
       }
     });
   }
+  if (picker.dataset.start) {
+    picker.querySelector(`[data-pick="${picker.dataset.start}"]`).click();
+  }
 }
 
 const field = document.querySelector("#search");

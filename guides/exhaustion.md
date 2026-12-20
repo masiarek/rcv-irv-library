@@ -4,7 +4,7 @@ Your ballot can count for three rounds and have no say between the finalists. It
 
 In [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html), the instant runoff version of ranked choice voting, each ballot supports **one candidate at a time**. If that candidate leaves and counting continues, look for the next valid choice still in the race. Keep looking past candidates who are already out. If no usable name remains, the ballot is **exhausted** in that contest.
 
-[Follow the 20 Post-its in Equal Vote’s video](post-its.md) or [see how an exhausted ballot changes the majority threshold](majority.md).
+[Change one ballot](#change-one-ballot) · [Follow the 20 Post-its in Equal Vote’s video](post-its.md) · [Check the majority threshold](majority.md)
 
 ## One ballot, two endings
 
@@ -16,6 +16,14 @@ Imagine you rank Cam first and Dee second. Eli goes out, then Dee, then Cam. Ava
 | Cam → Dee → **Ava** | Skip Dee. Your ballot transfers to Ava. |
 
 **An eliminated second choice alone does not exhaust a ballot.** That missing condition changes the meaning of many short explanations. Even a transfer straight to fourth place is possible if second and third have both left.
+
+## Change one ballot
+
+Keep 17 ballots fixed. On the remaining ballot, put Cam first and Dee second. Choose who comes next. In all three counts Eli leaves first, then Dee, then Cam. Watch the **fourth round**.
+
+<!-- ballot-paths -->
+
+With three spaces, the voter can fill the form and still miss both finalists. With five spaces, this voter can keep the same first three choices and still reach Ava. The [red example](#red) shows the other 17 ballots. This exercise changes only the marks shown here.
 
 ## Four ballots to follow
 
@@ -68,6 +76,19 @@ This voter wants to support **only Eli**. Eli goes out first. The ballot counts 
 **Every candidate ranked correctly? No, under the rule above.** As long as a candidate remains, the ballot contains a highest remaining name. Lower rankings may still never receive an allocation. A short ballot can also stay active to the end, as blue shows.
 
 **Are blue and yellow the same?** No. Blue adds one vote to the losing finalist. Yellow adds none to either finalist. [See all four ways to settle a tie with ten voters](truncation.md) and why three full ranks cannot run out in a four-candidate race before a two-person final.
+
+## Which number belongs in a report?
+
+Ask two questions separately.
+
+1. **Did this ballot support a finalist?** In blue, Ben’s eight votes include this voter. In red, the highlighted ballot contributes to neither finalist. Only the latter drops out of the final denominator.
+2. **Did every ranking become an active vote?** In blue, Cam never received this voter’s backing. A head-to-head comparison of Cam against Ava can use that preference. One ballot can have several unused rankings while still counting in every round.
+
+In the [nine-ballot example](https://masiarek.github.io/election-search/spatial.html#a-small-example-of-center-squeeze), B beats both rivals head-to-head and leaves first. All nine ballots count in the final. **Center squeeze can happen with zero exhaustion.** [BetterVoting · BV2317](https://bettervoting.com/322jt2/results) · [Full tabulation](https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2317_322jt2_tabulated.txt)
+
+**Could the exhausted ballots have changed the result?** In red, a vote for Ben would tie the final at 9–9. A vote for Ava makes it 10–8. Even if more ballots exhausted than the margin of victory, the number alone cannot tell us who would have won. We need to specify the missing choices and whether the same two finalists would have survived.
+
+[See the ballot diagram and the STAR comparison](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/exhausted_ballots_301.html) · [How to read a round report](reports.md)
 
 ## Was a vote wasted?
 
