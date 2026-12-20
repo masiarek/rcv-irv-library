@@ -2,10 +2,21 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>I filled every space. Did my vote count? · RCV-IRV Library</title>
-<meta name="description" content="A two-minute video proposal for Equal Vote. Add a fifth color and show how a ballot can run out of choices even when every space is filled.">
+<meta name="description" content="Watch a follow-up to the Post-it video. Fill all three spaces, add a fifth color and try adding Purple fourth.">
 <link rel="canonical" href="https://masiarek.github.io/rcv-irv-library/post-it-follow-up.html"><meta name="theme-color" content="#124e47">
 <link rel="icon" href="mark.svg"><link rel="stylesheet" href="library.css?v=c785e61ecbc5">
-<style>.handout a:first-child {display:inline-block;color:white;background:var(--green);font:650 16px/1.4 var(--sans);padding:10px 16px;border-radius:6px;text-decoration:none}
+<style>.films {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr));gap:10px;font:650 18px/1.35 var(--sans);scroll-margin-top:1em}
+.films a {border:1px solid var(--rule);border-radius:9px;padding:13px 16px;background:#edf4ef}
+.films a:last-child {background:var(--green);color:white}
+.films a:hover {box-shadow:0 0 0 2px var(--rust)}
+.films span {display:block;margin-top:6px;font-size:14px;font-weight:400}
+video {display:block;width:100%;aspect-ratio:16/9;background:var(--ink);margin-top:14px;border-radius:9px}
+.resources {font:16px/1.7 var(--sans)}
+.one-ballot li {background:#d6edff}
+.one-ballot li strong {color:#154a71}
+[data-rule="CDEA"] li:last-child {background:#e2cdff;box-shadow:inset 0 -3px #724799}
+[data-rule="CDEA"] li:last-child strong {color:#55307a}
+.handout a:first-child {display:inline-block;color:white;background:var(--green);font:650 16px/1.4 var(--sans);padding:10px 16px;border-radius:6px;text-decoration:none}
 .handout a:first-child:hover {background:#873e26}
 .reveal {border:1px solid var(--rule);border-radius:10px;overflow:hidden;font:16px/1.45 var(--sans);margin:1.6em 0}
 .reveal figcaption {padding:13px 17px;font-weight:650;background:var(--green);color:white}
@@ -35,16 +46,21 @@ article td:nth-child(odd) {font-weight:650}
 }
 @page {size:letter;margin:.46in .55in}
 @media print {
+  video,.resources,.one-ballot,.one-ballot[hidden] {display:none!important}
+  .films {font-size:9pt;grid-template-columns:1fr 1fr}
+  .films a,.films a:last-child {padding:3pt;color:var(--link);background:none;border:0}
+  .films span {display:none}
   body {background:white;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .mast,.kicker,.handout,.skip,.next,footer {display:none}
   header {border:0}
   .article {padding:0}
-  article {font:10.5pt/1.28 var(--sans);max-width:none}
-  article>p,article>ul {max-width:none;margin:6pt 0}
+  #change-one-ballot,#change-one-ballot+p {display:none}
+  article {font:10pt/1.24 var(--sans);max-width:none}
+  article>p,article>ul {max-width:none;margin:4pt 0}
   article>h1 {font-size:28pt;line-height:1.06;margin:8pt 0}
   article h1::before,#the-two-minute-script::before {content:"RCV-IRV LIBRARY   /   1 OF 2   /   VIDEO PROPOSAL FOR THE EQUAL VOTE COALITION";display:block;color:var(--rust);font:700 9pt/1.4 var(--sans);white-space:pre;letter-spacing:.06em;padding-bottom:7pt;margin-bottom:10pt;border-bottom:1.5pt solid var(--rule)}
   article .intro {font-size:13pt;line-height:1.3;margin:7pt 0}
-  article h2 {font-size:16pt;padding:0;margin:11pt 0 4pt;border:0;color:var(--green)}
+  article h2 {font-size:15pt;padding:0;margin:8pt 0 4pt;border:0;color:var(--green)}
   article li {margin:4pt 0}
   .reveal {font-size:10pt;margin:9pt 0}
   .reveal figcaption {font-size:10pt;padding:5pt 9pt}
@@ -71,11 +87,23 @@ article td:nth-child(odd) {font-weight:650}
 </div></header>
 <main id="main"><div class="frame article">
 <aside><div class="rail"><a class="back" href="index.html#guides">← All guides</a>
-<nav aria-label="In this guide"><p class="eyebrow">In this guide</p><a href="#what-the-first-video-gives-us">What the first video gives us</a><a href="#why-add-a-fifth-color">Why add a fifth color?</a><a href="#set-up-the-18-stacks">Set up the 18 stacks</a><a href="#the-two-minute-script">The two-minute script</a><a href="#notes-for-the-crew">Notes for the crew</a></nav>
+<nav aria-label="In this guide"><p class="eyebrow">In this guide</p><a href="#what-the-first-video-gives-us">What the first video gives us</a><a href="#why-add-a-fifth-color">Why add a fifth color?</a><a href="#change-one-ballot">Change one ballot</a><a href="#set-up-the-18-stacks">Set up the 18 stacks</a><a href="#the-two-minute-script">The two-minute script</a><a href="#notes-for-the-crew">Notes for the crew</a></nav>
 <a class="source" href="https://github.com/masiarek/rcv-irv-library/blob/main/guides/post-it-follow-up.md">Page source ↗</a></div></aside>
 <article>
 <div class="kicker"><span>Ballot limits and exhaustion</span> <span>5 min read</span></div>
-<h1>I filled every space. Did my vote count?</h1><p class="intro">A proposed two-minute follow-up to the Equal Vote Coalition’s <a href="https://youtu.be/Vte4nly_Neg">Post-it video</a>. Keep the colored notes. Add a fifth color. Give the audience a moment to predict where one vote will go.</p>
+<h1>I filled every space. Did my vote count?</h1><p class="intro">Three ballots run out of choices in the original video. All three have room left. In this independent follow-up, a voter uses every space and still misses both finalists.</p>
+<div class="films" id="watch">
+<a href="https://www.youtube.com/watch?v=Vte4nly_Neg">1 · Original on YouTube<span>Equal Vote Coalition · 20 voters · 4 colors</span></a>
+<a href="post-it-follow-up.mp4">2 · Watch the follow-up<span>RCV-IRV Library · 18 voters · 5 colors</span></a>
+</div>
+
+<video controls playsinline preload="none" poster="post-it-follow-up.jpg" aria-label="I filled every space. Did my vote count?">
+<source src="post-it-follow-up.mp4" type="video/mp4">
+<track label="English" kind="captions" srclang="en" src="post-it-follow-up.vtt" default>
+</video>
+
+<p class="resources"><a href="#change-one-ballot">Try the five colors</a> · <a href="post-it-follow-up.txt">Read the transcript</a> · <a href="post-its.html#count-the-stacks">Replay the original</a></p>
+
 <p class="handout"><a href="post-it-follow-up.pdf">Download the proposal and script (PDF)</a> · <a href="#the-two-minute-script">Read the script</a></p>
 
 <p>In <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html">RCV-IRV</a>, or instant runoff voting, a ballot becomes <strong>exhausted</strong> when the count continues and the ballot has no valid choice left in the race. <strong>What made it stop?</strong></p>
@@ -86,6 +114,7 @@ article td:nth-child(odd) {font-weight:650}
 <li><strong><a href="https://youtu.be/Vte4nly_Neg?t=135">2:15 · Still active</a></strong> — The Green → Blue → Pink ballot counts for Green through the final. Green loses. The vote counted, and the backup went unused.</li>
 </ul>
 <p>Freeze <a href="https://youtu.be/Vte4nly_Neg?t=112">the final count</a>. <strong>9 Purple + 8 Green + 3 exhausted = 20 ballots.</strong></p>
+<p><strong>What if all 20 voters filled all three spaces?</strong> In one hypothetical replay, the Pink voter adds Purple next, and both Blue → Pink voters put Purple third. Fill any remaining spaces with distinct colors. Pink and Blue still leave in that order. Purple wins 12–8 with zero exhausted ballots. We invented the extra choices. <a href="post-its.html#fill-every-space">Try filling the blanks differently</a>.</p>
 <h2 id="why-add-a-fifth-color">Why add a fifth color?</h2>
 <p>Ranking <a href="https://youtu.be/Vte4nly_Neg?t=22">three of four colors</a> leaves out only one. At least one finalist must be on that ballot. With <strong>five colors and a three-rank limit</strong>, a voter can fill every space and miss both finalists.</p>
 <figure class="reveal">
@@ -103,8 +132,21 @@ article td:nth-child(odd) {font-weight:650}
 </figure>
 
 <p><strong>Ask before revealing Purple.</strong> Only the voter can say they wanted a fourth choice. Skip the eliminated names and keep looking. Purple wins both times. What changes is whether this voter has a say in the final.</p>
+<h2 id="change-one-ballot">Change one ballot</h2>
+<p>Keep 17 ballots fixed. On your stack, put <strong>Blue → Pink → Gold</strong>. Gold leaves first, then Pink, then Blue. Switch from <strong>Gold third</strong> to <strong>Add Purple fourth</strong> and watch round four.</p>
+<div class="choices" role="group" aria-label="Change one ballot" data-start="CDE" hidden>
+<button type="button" data-pick="CDE">Gold third</button><button type="button" data-pick="CDEA">Add Purple fourth</button></div><div aria-live="polite"><div class="one-ballot" data-rule="CDE">
+<strong>Blue → Pink → Gold</strong><ol><li>Round 1<strong>Blue</strong></li><li>Round 2<strong>Blue</strong></li><li>Round 3<strong>Blue</strong></li><li>Round 4<strong>Exhausted</strong></li></ol>
+Pink and Gold are out. No valid choice remains.<p><strong>Purple 9 · Green 8</strong> · 1 exhausted<br>
+Purple has 9 of 17 active votes (52.9%).</p></div><div class="one-ballot" data-rule="CDEA">
+<strong>Blue → Pink → Gold → Purple</strong><ol><li>Round 1<strong>Blue</strong></li><li>Round 2<strong>Blue</strong></li><li>Round 3<strong>Blue</strong></li><li>Round 4<strong>Purple</strong></li></ol>
+Skip Pink and Gold. The vote reaches Purple at rank four.<p><strong>Purple 10 · Green 8</strong> · 0 exhausted<br>
+Purple has 10 of 18 active votes (55.6%).</p></div></div>
+
+<p class="resources"><a href="https://bettervoting.com/373gyv/results">BetterVoting · BV2340</a> · <a href="https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2340_373gyv_tabulated.txt">Full tabulation</a></p>
+
 <h2 id="set-up-the-18-stacks">Set up the 18 stacks</h2>
-<p><a href="exhaustion.html#change-one-ballot">Rehearse</a> by switching from <strong>Eli third</strong> to <strong>Add Ava fourth</strong>. On the <a href="exhaustion.html#red">practice ballots</a>, Ava is Purple, Ben is Green, Cam is Blue, Dee is Pink and Eli is Gold. Change only the stack in bold.</p>
+<p>In this new election everyone initially has three spaces. Offer everyone a fourth. Only the voter with the <strong>bold</strong> stack uses it.</p>
 <div class="scroll" role="region" aria-label="Table" tabindex="0"><table>
 <thead>
 <tr>
@@ -161,7 +203,7 @@ article td:nth-child(odd) {font-weight:650}
 <p><strong>Host</strong> “Of these three ballots, two ran out of names. One counted for a finalist. Next time you see an exhaustion total, ask two questions. How much room did voters have? And what can the marks actually tell us?”</p>
 <h2 id="notes-for-the-crew">Notes for the crew</h2>
 <p>Write the color names on the notes. A ranking limit and an earlier elimination can affect the same ballot. Count it once. Save <a href="rules.html">overvotes and skipped ranks</a> for a separate episode because local rules vary.</p>
-<p><a href="post-its.html#count-the-stacks">Replay the original board</a> · <a href="exhaustion.html#change-one-ballot">Change one ballot</a> · <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/exhausted_ballots_301.html">STAR Voting Library discussion</a></p>
+<p><a href="post-its.html#count-the-stacks">Replay the original board</a> · <a href="#change-one-ballot">Change one ballot</a> · <a href="https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/exhausted_ballots_301.html">STAR Voting Library discussion</a> · <a href="https://masiarek.github.io/star-voting-library/voting_lab/index.html">Voting labs</a></p>
 <div class="next"><span class="eyebrow">Read next</span><a href="majority.html">An artificial majority? Ask which votes count →</a></div>
 </article></div></main>
 <footer><div class="frame"><div><b>RCV-IRV Library</b><p>An independent guide to single-winner instant runoff.</p></div>

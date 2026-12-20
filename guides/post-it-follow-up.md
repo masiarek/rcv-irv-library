@@ -1,6 +1,18 @@
 # I filled every space. Did my vote count?
 
-A proposed two-minute follow-up to the Equal Vote Coalition’s [Post-it video](https://youtu.be/Vte4nly_Neg). Keep the colored notes. Add a fifth color. Give the audience a moment to predict where one vote will go.
+Three ballots run out of choices in the original video. All three have room left. In this independent follow-up, a voter uses every space and still misses both finalists.
+
+<div class="films" id="watch">
+<a href="https://www.youtube.com/watch?v=Vte4nly_Neg">1 · Original on YouTube<span>Equal Vote Coalition · 20 voters · 4 colors</span></a>
+<a href="post-it-follow-up.mp4">2 · Watch the follow-up<span>RCV-IRV Library · 18 voters · 5 colors</span></a>
+</div>
+
+<video controls playsinline preload="none" poster="post-it-follow-up.jpg" aria-label="I filled every space. Did my vote count?">
+<source src="post-it-follow-up.mp4" type="video/mp4">
+<track label="English" kind="captions" srclang="en" src="post-it-follow-up.vtt" default>
+</video>
+
+<p class="resources"><a href="#change-one-ballot">Try the five colors</a> · <a href="post-it-follow-up.txt">Read the transcript</a> · <a href="post-its.html#count-the-stacks">Replay the original</a></p>
 
 <p class="handout"><a href="post-it-follow-up.pdf">Download the proposal and script (PDF)</a> · <a href="#the-two-minute-script">Read the script</a></p>
 
@@ -13,6 +25,8 @@ In [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/con
 - **[2:15 · Still active](https://youtu.be/Vte4nly_Neg?t=135)** — The Green → Blue → Pink ballot counts for Green through the final. Green loses. The vote counted, and the backup went unused.
 
 Freeze [the final count](https://youtu.be/Vte4nly_Neg?t=112). **9 Purple + 8 Green + 3 exhausted = 20 ballots.**
+
+**What if all 20 voters filled all three spaces?** In one hypothetical replay, the Pink voter adds Purple next, and both Blue → Pink voters put Purple third. Fill any remaining spaces with distinct colors. Pink and Blue still leave in that order. Purple wins 12–8 with zero exhausted ballots. We invented the extra choices. [Try filling the blanks differently](post-its.md#fill-every-space).
 
 ## Why add a fifth color?
 
@@ -34,9 +48,17 @@ Ranking [three of four colors](https://youtu.be/Vte4nly_Neg?t=22) leaves out onl
 
 **Ask before revealing Purple.** Only the voter can say they wanted a fourth choice. Skip the eliminated names and keep looking. Purple wins both times. What changes is whether this voter has a say in the final.
 
+## Change one ballot
+
+Keep 17 ballots fixed. On your stack, put **Blue → Pink → Gold**. Gold leaves first, then Pink, then Blue. Switch from **Gold third** to **Add Purple fourth** and watch round four.
+
+<!-- color-paths -->
+
+<p class="resources"><a href="https://bettervoting.com/373gyv/results">BetterVoting · BV2340</a> · <a href="https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2340_373gyv_tabulated.txt">Full tabulation</a></p>
+
 ## Set up the 18 stacks
 
-[Rehearse](exhaustion.md#change-one-ballot) by switching from **Eli third** to **Add Ava fourth**. On the [practice ballots](exhaustion.md#red), Ava is Purple, Ben is Green, Cam is Blue, Dee is Pink and Eli is Gold. Change only the stack in bold.
+In this new election everyone initially has three spaces. Offer everyone a fourth. Only the voter with the **bold** stack uses it.
 
 | Stacks | Colors from top to bottom | Stacks | Colors from top to bottom |
 | --- | --- | --- | --- |
@@ -96,4 +118,4 @@ Ranking [three of four colors](https://youtu.be/Vte4nly_Neg?t=22) leaves out onl
 
 Write the color names on the notes. A ranking limit and an earlier elimination can affect the same ballot. Count it once. Save [overvotes and skipped ranks](rules.md) for a separate episode because local rules vary.
 
-[Replay the original board](post-its.md#count-the-stacks) · [Change one ballot](exhaustion.md#change-one-ballot) · [STAR Voting Library discussion](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/exhausted_ballots_301.html)
+[Replay the original board](post-its.md#count-the-stacks) · [Change one ballot](#change-one-ballot) · [STAR Voting Library discussion](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/exhausted_ballots_301.html) · [Voting labs](https://masiarek.github.io/star-voting-library/voting_lab/index.html)

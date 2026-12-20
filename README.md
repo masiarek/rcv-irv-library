@@ -18,7 +18,7 @@ A critical guide to single-winner [RCV-IRV](https://masiarek.github.io/star-voti
 - [Equal ranks, Ranked Robin and STAR Voting](guides/alternatives.md) · [Local counting and audits](guides/audits.md) · [Ranked Pairs](guides/pairs.md)
 - [Majority of which votes?](guides/majority.md) · [An examination of 182 elections](guides/majoritarian-failure.md)
 - [Equal Vote’s Post-it video and interactive count](guides/post-its.md) · [Instant runoff vs choose-one video](guides/claims.md)
-- [A proposed two-minute follow-up to the Post-it video](https://masiarek.github.io/rcv-irv-library/post-it-follow-up.html) · [Printable proposal and script](docs/post-it-follow-up.pdf)
+- [Original four-color video](https://youtu.be/Vte4nly_Neg) · [Five-color follow-up video](https://masiarek.github.io/rcv-irv-library/post-it-follow-up.html#watch) · [Try adding Purple fourth](https://masiarek.github.io/rcv-irv-library/post-it-follow-up.html#change-one-ballot) · [Printable proposal and script](docs/post-it-follow-up.pdf)
 
 ## How to read the evidence
 

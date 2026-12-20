@@ -6,7 +6,7 @@ In [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/con
 
 [Change one ballot](#change-one-ballot) · [Follow the 20 Post-its in Equal Vote’s video](post-its.md) · [Check the majority threshold](majority.md)
 
-For a group discussion, try the [two-minute Post-it script](post-it-follow-up.md#the-two-minute-script). Ask viewers to predict which votes reach the final.
+Watch the [original four-color video](https://youtu.be/Vte4nly_Neg) and the [five-color follow-up](post-it-follow-up.md#watch). Predict which votes reach the final.
 
 ## One ballot, two endings
 
@@ -20,6 +20,8 @@ Imagine you rank Cam first and Dee second. Eli goes out, then Dee, then Cam. Ava
 **An eliminated second choice alone does not exhaust a ballot.** That missing condition changes the meaning of many short explanations. Even a transfer straight to fourth place is possible if second and third have both left.
 
 ## Change one ballot
+
+Following the Post-its? [Try Blue → Pink → Gold and add Purple fourth](post-it-follow-up.md#change-one-ballot).
 
 Keep 17 ballots fixed. On the remaining ballot, put Cam first and Dee second. In every replay Eli leaves first, then Dee, then Cam. Switch from **Eli third** to **Add Ava fourth** and watch the fourth round.
 

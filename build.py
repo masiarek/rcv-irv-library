@@ -60,7 +60,7 @@ GROUPS = [
             ),
             (
                 "post-it-follow-up",
-                "A two-minute video proposal for Equal Vote. Add a fifth color and show how a ballot can run out of choices even when every space is filled.",
+                "Watch a follow-up to the Post-it video. Fill all three spaces, add a fifth color and try adding Purple fourth.",
             ),
             (
                 "majority",
@@ -153,31 +153,34 @@ for slug in INDEX:
 assert set(INDEX) == {p.stem for p in (BASE / "guides").glob("*.md")}
 
 
-def ballot_paths():
-    """Change only the highlighted red ballot, then recount all 18 ballots."""
+def ballot_paths(*, colors=False):
+    """Replay the same 18-ballot count with the labels used in each lesson."""
     focus, original = CASES["red"]
+    names = dict(A="Purple", B="Green", C="Blue", D="Pink", E="Gold") if colors else NAMES
     buttons, panels = [], []
     for ranking, label, note in (
-        ("CDE", "Eli third", "Dee and Eli are out. No valid choice remains."),
+        ("CDE", f"{names['E']} third", f"{names['D']} and {names['E']} are out. No valid choice remains."),
         ("CDA", "Ava third", "Skip Dee. Ava receives the vote at rank three."),
-        ("CDEA", "Add Ava fourth", "Keep the first three choices. Both backups are out, so the vote reaches Ava at rank four."),
+        ("CDEA", f"Add {names['A']} fourth", f"Skip {names['D']} and {names['E']}. The vote reaches {names['A']} at rank four."),
         ("CDEAB", "Rank all five", "Skip Dee and Eli. Ava receives the vote at rank four."),
     ):
+        if colors and ranking not in ("CDE", "CDEA"):
+            continue
         groups = original.copy()
         groups[ranking] = groups.pop(focus)
         rounds = count(groups)
         votes, inactive, _ = rounds[-1]
         active = sum(votes.values())
-        path = " → ".join(NAMES[c] for c in ranking)
+        path = " → ".join(names[c] for c in ranking)
         steps = "".join(
-            f'<li>Round {i}<strong>{NAMES.get(top(ranking, tally), "Inactive")}</strong></li>'
+            f'<li>Round {i}<strong>{names.get(top(ranking, tally), "Exhausted" if colors else "Inactive")}</strong></li>'
             for i, (tally, _, _) in enumerate(rounds, 1)
         )
         buttons.append(f'<button type="button" data-pick="{ranking}">{label}</button>')
         panels.append(f"""<div class="one-ballot" data-rule="{ranking}">
 <strong>{path}</strong><ol>{steps}</ol>
-{note}<p><strong>Ava {votes["A"]} · Ben {votes["B"]}</strong> · {inactive} exhausted<br>
-Ava has {votes["A"]} of {active} active votes ({votes["A"] / active:.1%}).</p></div>""")
+{note}<p><strong>{names["A"]} {votes["A"]} · {names["B"]} {votes["B"]}</strong> · {inactive} exhausted<br>
+{names["A"]} has {votes["A"]} of {active} active votes ({votes["A"] / active:.1%}).</p></div>""")
     return f"""<div class="choices" role="group" aria-label="Change one ballot" data-start="{focus}" hidden>
 {"".join(buttons)}</div><div aria-live="polite">{"".join(panels)}</div>"""
 
@@ -246,6 +249,8 @@ def guide(slug):
     html = md.convert(body)
     if "<!-- ballot-paths -->" in html:
         html = html.replace("<!-- ballot-paths -->", ballot_paths())
+    if "<!-- color-paths -->" in html:
+        html = html.replace("<!-- color-paths -->", ballot_paths(colors=True))
     for widget in (
         "limit",
         "eleven",
