@@ -105,6 +105,13 @@ class Counts(unittest.TestCase):
         self.assertEqual([n // 2 + 1 for n in [20, 19, 17, 19]], [11, 10, 9, 10])
         self.assertEqual(round(900 / 17, 1), 52.9)
         self.assertEqual(900 / 20, 45)
+        # Two hypothetical completions. K = Pink. Every stack uses three spaces.
+        for order, result in (("P", {"P": 12, "G": 8}), ("G", {"P": 9, "G": 11})):
+            ballots = dict(PGB=7, GBK=5, BGP=2, BPG=1, KGP=1, KPG=1)
+            ballots["BK" + order] = 2
+            ballots["KPG" if order == "P" else "KGP"] += 1
+            self.assertTrue(all(len(set(row)) == len(row) == 3 for row in ballots))
+            self.check(ballots, result, 0)
         variant = dict(P=7, GBK=6, BK=2, BGK=1, BP=1, KGP=1, KP=1, K=1)
         self.assertEqual(counts.count(variant)[1], (dict(P=8, B=4, G=7), 1, "B"))
         self.check(variant, dict(P=9, G=8), 3)
@@ -511,6 +518,16 @@ class Site(unittest.TestCase):
             for widget in (root.parent / "web").glob("*.html"):
                 self.assertNotIn(f"<!-- {widget.stem} -->", html)
         self.assertIn("https://youtu.be/Vte4nly_Neg", pages["post-its.html"].paths)
+        lesson = (root / "post-it-follow-up.html").read_text()
+        self.assertIn("post-it-follow-up.mp4", pages["post-it-follow-up.html"].paths)
+        self.assertEqual(lesson.count("data-pick="), 2)
+        for text in ("Blue → Pink → Gold → Purple", "Purple 9 · Green 8", "Purple 10 · Green 8"):
+            self.assertIn(text, lesson)
+        for ext in ("vtt", "jpg", "txt"):
+            self.assertTrue((root / ("post-it-follow-up." + ext)).stat().st_size)
+        for content in (lesson, (root / "post-it-follow-up.vtt").read_text(),
+                        (root / "post-it-follow-up.txt").read_text()):
+            self.assertNotRegex(content, r"\b(Ava|Ben|Cam|Dee|Eli)\b")
         example = (root / "exhaustion.html").read_text()
         self.assertNotIn("<!-- ballot-paths -->", example)
         for order in ("CDE", "CDA", "CDEA", "CDEAB"):

@@ -4,7 +4,7 @@
 
 [Watch *How does RCV work? – With Post-its!* on YouTube ↗](https://youtu.be/Vte4nly_Neg) · Equal Vote Coalition · 5 minutes
 
-[A proposed follow-up video](post-it-follow-up.md) adds a fifth color. Can a voter fill all three spaces and still miss both finalists?
+[Watch the independent follow-up · Five colors](post-it-follow-up.md#watch) · [Try the new election](post-it-follow-up.md#change-one-ballot)
 
 The team is picking a color. Each voter stacks up to three Post-its, favorite on top. The video calls the method RCV. The rule it demonstrates is **[RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html)**, or instant runoff. Only the top color still in the race counts on each stack. [Other rules can use the same rankings differently](name.md).
 
@@ -16,6 +16,24 @@ The team is picking a color. Each voter stacks up to three Post-its, favorite on
 2. **[Take off Pink · 1:23](https://youtu.be/Vte4nly_Neg?t=83)**. One stack reveals Green, another reveals Purple and one has nothing underneath. That last ballot is **[exhausted](exhaustion.md)**. Purple now has 8, Green 6 and Blue 5. Ten would win among the 19 active ballots.
 3. **[Take off Blue · 1:37](https://youtu.be/Vte4nly_Neg?t=97)**. Two votes move to Green and one moves to Purple. The other two voters listed Blue then Pink. Pink is already out. Those two ballots also exhaust.
 4. **[Count the final · 1:52](https://youtu.be/Vte4nly_Neg?t=112)**. Purple beats Green **9–8**. Each of the 20 ballots is accounted for. Nine is **52.9% of 17 active ballots** and **45% of the original 20**. A report that gives only the first percentage hides the change in the total. [Explore both majorities](majority.md).
+
+## Fill every space
+
+What if all 20 voters filled every space? Four colors and three distinct choices leave just one color out. At least one of the two finalists must appear on every such ballot.
+
+Keep every original mark. Try two **invented** ways to complete the three exhausted ballots. Fill the other blanks with different remaining colors. Those extra choices are never needed on these paths.
+
+| Next color on the Pink ballot and both Blue → Pink ballots | After Pink leaves | Final | Exhausted |
+| --- | --- | --- | --- |
+| None, as filmed | Purple 8 · Green 6 · Blue 5 | Purple 9 · Green 8 | 3 |
+| All three add Purple | Purple 9 · Green 6 · Blue 5 | Purple 12 · Green 8 | 0 |
+| All three add Green | Purple 8 · Green 7 · Blue 5 | Purple 9 · Green 11 | 0 |
+
+**Filling the spaces tells us everyone can still participate in the final.** It leaves open who wins. The original blanks tell us nothing about which new choices those voters would have made.
+
+[BetterVoting · BV2341](https://bettervoting.com/vbqj9g/results) · [Full tabulation](https://github.com/masiarek/election-search/blob/main/docs/cases_tabulated/bv2341_vbqj9g_tabulated.txt)
+
+Now [add a fifth color and keep three spaces](post-it-follow-up.md#change-one-ballot). Can a voter who uses every space still miss both finalists?
 
 ## Why didn’t my second choice count?
 
