@@ -13,7 +13,7 @@ Compare two invented forms with the **same nine names**. On the left, the rule a
 | Abby | — | 0 stars |
 | Ben | 5th | 1 star |
 | Carmen | 3rd | 3 stars |
-| DeAndre | 2nd | 4 stars |
+| David | 2nd | 4 stars |
 | Eric | 4th | 2 stars |
 | Francisco | — | 1 star |
 | Graham | 1st | 5 stars |
