@@ -297,13 +297,24 @@ class Counts(unittest.TestCase):
 
     def test_change_one_ballot(self):
         focus, original = counts.CASES["red"]
-        for order in ("CDE", "CDA", "CDEAB"):
+        # The proposed follow-up adds only Purple (A) as a fourth choice.
+        for order in ("CDE", "CDA", "CDEA", "CDEAB"):
             p = original.copy()
             p[order] = p.pop(focus)
             inactive = int(order == "CDE")
             self.assertEqual(results(p), {"EDC": (dict(A=10 - inactive, B=8), inactive)})
             trail = [counts.top(order, row) for row, _, _ in counts.count(p)]
             self.assertEqual(trail, ["C", "C", "C", None if inactive else "A"])
+
+    def test_three_slots_and_two_finalists(self):
+        for field in ("ABCD", "ABCDE"):
+            for finalists in combinations(field, 2):
+                # In a field of five, only the six orders of the other three miss both.
+                exhausted = sum(
+                    counts.top(order, finalists) is None
+                    for order in permutations(field, 3)
+                )
+                self.assertEqual(exhausted, 0 if len(field) == 4 else 6)
 
     def test_full_ranking_has_a_continuing_choice(self):
         for ranking in permutations("ABCDE"):
@@ -502,7 +513,7 @@ class Site(unittest.TestCase):
         self.assertIn("https://youtu.be/Vte4nly_Neg", pages["post-its.html"].paths)
         example = (root / "exhaustion.html").read_text()
         self.assertNotIn("<!-- ballot-paths -->", example)
-        for order in ("CDE", "CDA", "CDEAB"):
+        for order in ("CDE", "CDA", "CDEA", "CDEAB"):
             self.assertIn(f'data-pick="{order}"', example)
             self.assertIn(f'data-rule="{order}"', example)
         for file in ["name.html", "index.html"]:

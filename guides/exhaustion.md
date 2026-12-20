@@ -6,6 +6,8 @@ In [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/con
 
 [Change one ballot](#change-one-ballot) · [Follow the 20 Post-its in Equal Vote’s video](post-its.md) · [Check the majority threshold](majority.md)
 
+For a group discussion, try the [two-minute Post-it script](post-it-follow-up.md#the-two-minute-script). Ask viewers to predict which votes reach the final.
+
 ## One ballot, two endings
 
 Imagine you rank Cam first and Dee second. Eli goes out, then Dee, then Cam. Ava and Ben remain. Your third mark makes all the difference.
@@ -19,11 +21,11 @@ Imagine you rank Cam first and Dee second. Eli goes out, then Dee, then Cam. Ava
 
 ## Change one ballot
 
-Keep 17 ballots fixed. On the remaining ballot, put Cam first and Dee second. Choose who comes next. In all three counts Eli leaves first, then Dee, then Cam. Watch the **fourth round**.
+Keep 17 ballots fixed. On the remaining ballot, put Cam first and Dee second. In every replay Eli leaves first, then Dee, then Cam. Switch from **Eli third** to **Add Ava fourth** and watch the fourth round.
 
 <!-- ballot-paths -->
 
-With three spaces, the voter can fill the form and still miss both finalists. With five spaces, this voter can keep the same first three choices and still reach Ava. The [red example](#red) shows the other 17 ballots. This exercise changes only the marks shown here.
+With three spaces, the voter can fill the form and still miss both finalists. A fourth space lets this voter keep the same first three choices and reach Ava. Ranking Ben fifth leaves this result unchanged. The [red example](#red) shows the other 17 ballots.
 
 ## Four ballots to follow
 

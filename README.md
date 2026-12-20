@@ -18,6 +18,7 @@ A critical guide to single-winner [RCV-IRV](https://masiarek.github.io/star-voti
 - [Equal ranks, Ranked Robin and STAR Voting](guides/alternatives.md) · [Local counting and audits](guides/audits.md) · [Ranked Pairs](guides/pairs.md)
 - [Majority of which votes?](guides/majority.md) · [An examination of 182 elections](guides/majoritarian-failure.md)
 - [Equal Vote’s Post-it video and interactive count](guides/post-its.md) · [Instant runoff vs choose-one video](guides/claims.md)
+- [A proposed two-minute follow-up to the Post-it video](https://masiarek.github.io/rcv-irv-library/post-it-follow-up.html) · [Printable proposal and script](docs/post-it-follow-up.pdf)
 
 ## How to read the evidence
 
@@ -49,5 +50,7 @@ python3 -m venv .venv
 ```
 
 Visit [the local preview](http://127.0.0.1:8000/). Include regenerated pages with any changes to their source.
+
+After editing the Post-it video proposal, rebuild the library and run `uv run --no-project --with playwright python -B tools/print_proposal.py`. This optional print step uses Google Chrome and Poppler’s `pdfinfo`. Check that the ballot setup and shooting script each fit on one page. Links in the PDF point to the public guides.
 
 [Suggest a correction](https://github.com/masiarek/rcv-irv-library/issues) with the page, statement and relevant source or calculation. Use invented ballots or published aggregate tables. Please keep personal information out of examples.
