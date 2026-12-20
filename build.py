@@ -59,6 +59,10 @@ GROUPS = [
                 "Watch Equal Vote’s Post-it video, follow 20 ballots and try the alternate final between Blue and Purple.",
             ),
             (
+                "post-it-follow-up",
+                "A two-minute video proposal for Equal Vote. Add a fifth color and show how a ballot can run out of choices even when every space is filled.",
+            ),
+            (
                 "majority",
                 "How can 55% be 46.2%? Test an artificial majority, the majority criterion and Oregon’s ballot title.",
             ),
@@ -156,6 +160,7 @@ def ballot_paths():
     for ranking, label, note in (
         ("CDE", "Eli third", "Dee and Eli are out. No valid choice remains."),
         ("CDA", "Ava third", "Skip Dee. Ava receives the vote at rank three."),
+        ("CDEA", "Add Ava fourth", "Keep the first three choices. Both backups are out, so the vote reaches Ava at rank four."),
         ("CDEAB", "Rank all five", "Skip Dee and Eli. Ava receives the vote at rank four."),
     ):
         groups = original.copy()
@@ -206,6 +211,8 @@ def shell(slug, title, desc, main):
     home = slug == "index"
     label = "RCV-IRV Library"
     path = "" if home else slug + ".html"
+    style = BASE / "web" / f"{slug}.css"
+    page_style = f"<style>{style.read_text()}</style>" if style.is_file() else ""
 
     def link(key, text):
         page = ' aria-current="page"' if key == slug else ""
@@ -218,7 +225,7 @@ def shell(slug, title, desc, main):
 <meta name="description" content="{escape(desc)}">
 <link rel="canonical" href="{SITE}{path}"><meta name="theme-color" content="#124e47">
 <link rel="icon" href="mark.svg"><link rel="stylesheet" href="library.css?v={ASSET_VERSION}">
-<script defer src="library.js?v={ASSET_VERSION}"></script></head>
+{page_style}<script defer src="library.js?v={ASSET_VERSION}"></script></head>
 <body class="{"home" if home else "reading"}">
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="frame mast">

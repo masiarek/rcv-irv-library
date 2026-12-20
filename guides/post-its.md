@@ -4,6 +4,8 @@
 
 [Watch *How does RCV work? – With Post-its!* on YouTube ↗](https://youtu.be/Vte4nly_Neg) · Equal Vote Coalition · 5 minutes
 
+[A proposed follow-up video](post-it-follow-up.md) adds a fifth color. Can a voter fill all three spaces and still miss both finalists?
+
 The team is picking a color. Each voter stacks up to three Post-its, favorite on top. The video calls the method RCV. The rule it demonstrates is **[RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html)**, or instant runoff. Only the top color still in the race counts on each stack. [Other rules can use the same rankings differently](name.md).
 
 ## Count the stacks
