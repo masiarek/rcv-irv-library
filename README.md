@@ -54,3 +54,7 @@ Visit [the local preview](http://127.0.0.1:8000/). Include regenerated pages wit
 After editing the Post-it video proposal, rebuild the library and run `uv run --no-project --with playwright python -B tools/print_proposal.py`. This optional print step uses Google Chrome and Poppler’s `pdfinfo`. Check that the ballot setup and shooting script each fit on one page. Links in the PDF point to the public guides.
 
 [Suggest a correction](https://github.com/masiarek/rcv-irv-library/issues) with the page, statement and relevant source or calculation. Use invented ballots or published aggregate tables. Please keep personal information out of examples.
+
+## Licence
+
+Free to use, change and republish under the [MIT licence](https://github.com/masiarek/rcv-irv-library/blob/main/LICENSE). Linked videos and quoted sources belong to their owners.
